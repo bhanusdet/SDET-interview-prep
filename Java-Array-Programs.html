@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-arr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 Java Array Programs - SDET Interview Collection</title>
+    <title>Java Array Programs - SDET Interview Collection</title>
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -368,36 +368,30 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🚀 Java Array Programs</h1>
-            <p>SDET Interview Collection - 20 Essential Programming Problems</p>
-            <div class="stats">
-                <div class="stat-item">
-                    <span class="stat-number">20</span>
-                    <span class="stat-label">Programs</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">Interview Ready</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">Optimized</span>
-                    <span class="stat-label">Solutions</span>
-                </div>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Arrays: 20 little puzzles</h1>
+                <p>A story, a guess, some scrambled code. Then, and only then, the solution.</p>
             </div>
+            <div class="hero-art" data-hero="arr" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <!-- Index View -->
         <div class="index-view" id="indexView">
             <div class="search-container">
-                <input type="text" class="search-box" placeholder="🔍 Search programs... (e.g., 'two sum', 'array rotation', 'binary search')" id="searchBox">
+                <input type="text" class="search-box" placeholder="Search programs... (e.g., 'two sum', 'array rotation', 'binary search')" id="searchBox">
             </div>
 
             <div class="toc">
-                <h2>📋 Program Index</h2>
+                <h2>Program Index</h2>
                 <div class="toc-grid" id="tocGrid">
                     <div class="toc-item" onclick="showProgram(1)">
                         <div class="program-number">1.</div>
@@ -519,10 +513,10 @@
         </div>
 
         <div class="tips-section">
-            <h2>🎯 SDET Interview Tips</h2>
+            <h2>SDET Interview Tips</h2>
             <div class="tips-grid">
                 <div class="tip-card">
-                    <h3>🕒 Time & Space Complexity</h3>
+                    <h3>Time & Space Complexity</h3>
                     <ul>
                         <li>Always discuss complexity before coding</li>
                         <li>Consider multiple approaches and trade-offs</li>
@@ -530,7 +524,7 @@
                     </ul>
                 </div>
                 <div class="tip-card">
-                    <h3>🚨 Edge Cases</h3>
+                    <h3>Edge Cases</h3>
                     <ul>
                         <li>Null arrays</li>
                         <li>Empty arrays</li>
@@ -539,7 +533,7 @@
                     </ul>
                 </div>
                 <div class="tip-card">
-                    <h3>🔄 Common Patterns</h3>
+                    <h3>Common Patterns</h3>
                     <ul>
                         <li><strong>Two Pointers:</strong> For sorted arrays, palindromes</li>
                         <li><strong>Sliding Window:</strong> For subarrays, strings</li>
@@ -548,7 +542,7 @@
                     </ul>
                 </div>
                 <div class="tip-card">
-                    <h3>💻 Code Quality</h3>
+                    <h3>Code Quality</h3>
                     <ul>
                         <li>Handle edge cases gracefully</li>
                         <li>Use meaningful variable names</li>
@@ -560,7 +554,7 @@
         </div>
 
         <div class="footer">
-            <h2>💡 Master Array Programming!</h2>
+            <h2>Master Array Programming!</h2>
             <p>Practice these 20 essential programs to ace your SDET interviews</p>
         </div>
     </div>
@@ -1134,19 +1128,19 @@ private static void reverseArrayRange(int[] arr, int start, int end) {
             
             const content = `
                 <div class="problem-statement">
-                    <h3>🎯 Problem</h3>
+                    <h3>Problem</h3>
                     <p>${data.problem}</p>
                 </div>
                 <div class="approach">
-                    <h3>💡 Approach</h3>
+                    <h3>Approach</h3>
                     <p>${data.approach}</p>
                 </div>
                 <div class="code-container">
                     <div class="code-header">Java Solution</div>
-                    <div class="code">${data.code}</div>
+                    <div class="code">${String(data.code).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
                 </div>
                 <div class="key-points">
-                    <h3>🔑 Key Points</h3>
+                    <h3>Key Points</h3>
                     <ul>
                         ${data.points.map(point => `<li>${point}</li>`).join('')}
                     </ul>
@@ -1200,5 +1194,7 @@ private static void reverseArrayRange(int[] arr, int start, int end) {
             showIndex();
         });
     </script>
+    <script>window.STORIES = [["mia", "Find the tallest and the shortest person in a queue. Would you walk past everybody twice?", "Why do we start `max` with arr[0], and not with 0?", "If all numbers are negative, 0 would win. And 0 is not even in the array."], ["sam", "Two people at the ends of a bench swap seats. Then the next two. Then the next two.", "The array has 5 elements. What happens to the middle one?", "Nothing. The two pointers meet there, and the loop stops."], ["cat", "I call names from a list. The second time I hear \"Priya\", I know.", "Could you find duplicates without extra memory?", "Sort first, then compare neighbours. It takes O(n log n) and changes the order of the array."], ["mia", "The list is sorted, so twins always stand next to each other. Handy!", "Why does this trick fail on an unsorted array?", "Twins can be far apart, so comparing neighbours misses them."], ["sam", "Tickets 1 to 100 were printed, and one is missing. I could look for it... or just add everything up.", "What can go wrong with the sum when n is very large?", "It can be too big for an int and silently give a wrong number. Use long, or the XOR trick."], ["mia", "I hold a 7 and I need 10. I don't ask everyone in the room. I ask the list at the door: \"Has a 3 come in?\"", "Why look in the map before you add the current number?", "Otherwise a number could pair with itself: target 10, one single 5, and you'd say 5 + 5."], ["cat", "Two sorted queues, one door. Look at the two people in front, and let the smaller one in.", "One queue is empty now. What do you do with the other?", "Copy the rest as it is. It is already sorted."], ["sam", "Real guests move to the front seats. Empty chairs go to the back.", "Should the other numbers keep their order?", "Yes, in the usual version of this question. Say so to the interviewer before you code."], ["mia", "Who is on both guest lists?", "Why use a HashSet instead of two loops?", "Looking in a HashSet takes about the same time for any size. O(n + m) instead of O(n × m)."], ["sam", "Two guest lists, one party. Nobody gets two invitations.", "A HashSet forgets the order. What keeps it?", "A LinkedHashSet remembers the order in which things arrived."], ["cat", "Everyone sits in a circle and moves k chairs to the right.", "The array has 5 elements and k is 7. How far do you really move?", "2, because 7 % 5 = 2. A full circle changes nothing."], ["mia", "You are on a hill in thick fog. Which way is a top? Take the step that goes up.", "The array is not sorted. How can binary search still work here?", "If the right neighbour is higher, there must be a peak on the right side. So you can forget the left half."], ["sam", "I stretch a window over the numbers. Too small? Stretch. Too big? Let go on the left.", "When does the sliding window stop working?", "With negative numbers. Then stretching can make the sum smaller. Use prefix sums and a map."], ["cat", "Every vote cancels one vote for somebody else. Who is still standing at the end?", "Is the last one standing always the majority?", "Only if a majority exists. If you are not sure, count again to check."], ["mia", "If your past only pulls you down, let it go and start fresh. (Also true for arrays.)", "All numbers are negative: -5, -2, -9. What is the answer?", "-2, the largest single number. It works only if you start from arr[0], not from 0."], ["sam", "A sorted pack of cards was cut once. It looks like a mess, but one half is always still in order.", "How do you know which half is in order?", "If arr[left] <= arr[mid], the left half is sorted (when there are no duplicates). Otherwise the right half is."], ["cat", "Who is the first guest that came alone?", "Why do we walk through the array twice?", "After the first walk you know all the counts. The second walk finds the first one with count 1, in the original order."], ["mia", "Three boxes: red to the left, blue to the right, and white stays in the middle.", "After a swap with the right side, why don't we move `mid`?", "The number that just arrived from the right was never checked. Look at it first."], ["sam", "I want the bronze medal, not the full list of all runners.", "A min-heap with k numbers: why min, if we want the largest?", "The smallest is on top and easy to throw out. In the end the k largest stay, and the top one is your answer."], ["cat", "Walk along the line. The first person who is shorter than the one before ends the game.", "Is an empty array sorted?", "Yes. Nothing is in the wrong place. Say this out loud, interviewers like it."]];</script>
+    <script src="theme.js"></script>
 </body>
 </html>

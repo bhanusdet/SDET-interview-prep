@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-exc">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🛡️ Java Exception Handling MCQs - Interactive Quiz</title>
+    <title>Java Exception Handling MCQs - Interactive Quiz</title>
     <style>
         :root {
             --primary-color: #c0392b;
@@ -395,16 +395,22 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🛡️ Java Exception Handling MCQs - Interactive Quiz</h1>
-            <p>Master Java exception handling through interactive questions with navigation controls.</p>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill"></div>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Exceptions: things that fly</h1>
+                <p>35 questions about try, catch and the mess in between.</p>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
             </div>
+            <div class="hero-art" data-hero="exc" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <div class="content">
             <div id="questionContainer">
@@ -412,7 +418,7 @@
             </div>
 
             <div class="completion-message" id="completionMessage">
-                <h3>🎉 Congratulations!</h3>
+                <h3>You did it!</h3>
                 <p>You've completed all 35 questions!</p>
                 <p>Great job on finishing the MCQ collection.</p>
                 <button class="restart-button" onclick="restartQuiz()">Start Over</button>
@@ -949,7 +955,7 @@
                 const isSelected = userAnswers[index] === i;
                 optionsHtml += `
                     <div class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${i})" data-option-index="${i}">
-                        ${option}
+                        ${String(option).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}
                     </div>
                 `;
             });
@@ -958,9 +964,9 @@
             let codeHtml = '';
             if (question.code && question.code.trim()) {
                 const escapedCode = question.code
+                    .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/&/g, '&amp;');
+                    .replace(/>/g, '&gt;');
                 codeHtml = `<div class="code-block">${escapedCode}</div>`;
             }
             
@@ -969,8 +975,8 @@
                     <div class="question-header">
                         <div class="question-number">Question ${index + 1} of ${questionsData.length}</div>
                     </div>
-                    <div class="question-title">${question.title}</div>
-                    ${question.text ? `<div class="question-text">${question.text}</div>` : ''}
+                    <div class="question-title">${String(question.title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                    ${question.text ? `<div class="question-text">${String(question.text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>` : ''}
                     ${codeHtml}
                     <div class="options" id="optionsContainer">
                         ${optionsHtml}
@@ -978,11 +984,11 @@
                     <button class="show-answer-button" onclick="toggleAnswer()">Show Answer</button>
                     <div class="answer-section" id="answerSection">
                         <div class="answer">
-                            <div class="answer-label">Answer: ${question.answer}</div>
+                            <div class="answer-label">Answer: ${String(question.answer).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
                         </div>
                         <div class="explanation">
                             <div class="explanation-label">Explanation:</div>
-                            ${question.explanation}
+                            ${String(question.explanation).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}
                         </div>
                     </div>
                 </div>
@@ -1155,6 +1161,7 @@
 
         // Keyboard navigation
         document.addEventListener('keydown', function(e) {
+            if (e.key === ' ' && e.target.closest('button')) return; // Space presses the button
             if (e.key === 'ArrowLeft') {
                 previousQuestion();
             } else if (e.key === 'ArrowRight') {
@@ -1174,5 +1181,7 @@
         // Initialize the quiz when page loads
         document.addEventListener('DOMContentLoaded', initializeQuiz);
     </script>
+    <script>window.BREAKS = {"0": "\n<div class=\"scene\"><h4>Before we start <small><\/small><\/h4>\n<div class=\"say\"><div class=\"face\" data-who=\"sam\" data-n=\"0\">Sam<\/div><p>Exceptions are easy. try, catch, done.<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"bot\" data-n=\"1\">JVM<\/div><p>Is that so? What runs first: the return, or finally?<\/p><\/div>\n<div class=\"say\"><div class=\"face\" data-who=\"sam\" data-n=\"0\">Sam<\/div><p>...let's do the quiz.<\/p><\/div>\n<\/div>\n", "9": "\n<div class=\"sticky\"><b>Coffee break:<\/b> Catch the small one first, then the big one. The other way round does not compile.<\/div>\n", "18": "\n<div class=\"scene\"><h4>Coffee break <small>return vs finally<\/small><\/h4>\n<div class=\"say\"><div class=\"face\" data-who=\"return\" data-n=\"0\">return<\/div><p>I have the answer. I'm leaving the method!<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"finally\" data-n=\"1\">finally<\/div><p>Not before I'm done.<\/p><\/div>\n<div class=\"say\"><div class=\"face\" data-who=\"return\" data-n=\"0\">return<\/div><p>And if you have a return too?<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"finally\" data-n=\"1\">finally<\/div><p>Then mine wins, and yours is forgotten. That's why nobody should put a return in me.<\/p><\/div>\n<\/div>\n", "27": "\n<div class=\"scene pencil\"><h4>Your turn<\/h4><p>Two resources are opened in try-with-resources: first A, then B. Which one is closed first?<\/p><p class=\"ans\">B. They are closed in the opposite order, like taking off your shoes before your socks.<\/p><\/div>\n"};</script>
+    <script src="theme.js"></script>
 </body>
 </html>

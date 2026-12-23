@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-oop">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 Java OOPs MCQs - Interactive Quiz</title>
+    <title>Java OOPs MCQs - Interactive Quiz</title>
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -387,16 +387,22 @@
         }
     
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🚀 Java OOPs MCQs - Interactive Quiz</h1>
-            <p>Navigate through Java Object-Oriented Programming questions one at a time with interactive features.</p>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill"></div>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>OOP: who runs which method?</h1>
+                <p>93 tricky questions. Guess first, then see who was right: you or the JVM.</p>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
             </div>
+            <div class="hero-art" data-hero="oop" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <div class="content">
             <div id="questionContainer">
@@ -404,7 +410,7 @@
             </div>
 
             <div class="completion-message" id="completionMessage">
-                <h3>🎉 Congratulations!</h3>
+                <h3>You did it!</h3>
                 <p>You've completed all 93 questions!</p>
                 <p>Great job on finishing the MCQ collection.</p>
                 <button class="restart-button" onclick="restartQuiz()">Start Over</button>
@@ -1149,28 +1155,28 @@
                 "text": "",
                 "code": "class A {\n    int value = 10;\n    A() {\n        System.out.println(\"A constructor, value = \" + value);\n        print();\n    }\n    void print() {\n        System.out.println(\"A print, value = \" + value);\n    }\n}\nclass B extends A {\n    int value = 20;\n    B() {\n        System.out.println(\"B constructor, value = \" + value);\n    }\n    void print() {\n        System.out.println(\"B print, value = \" + value);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new B();\n    }\n}",
                 "options": [
-                        "a) A constructor, value = 10",
-                        "b) A constructor, value = 10",
-                        "c) A constructor, value = 10",
+                        "a) A constructor, value = 10 / A print, value = 10 / B constructor, value = 20",
+                        "b) A constructor, value = 10 / B print, value = 0 / B constructor, value = 20",
+                        "c) A constructor, value = 10 / B print, value = 20 / B constructor, value = 20",
                         "d) Compilation error"
                 ],
-                "answer": "b)",
+                "answer": "b) A constructor, value = 10 / B print, value = 0 / B constructor, value = 20",
                 "explanation": "During A's constructor, B.print() is invoked (dynamic dispatch). At this point, B.value is not initialized yet, so it prints 0. Later, B's constructor assigns 20. Classic constructor chaining + polymorphism + initialization order trap.",
-                "correct_index": -1
+                "correct_index": 1
         },
         {
                 "title": "What is the output of this code?",
                 "text": "",
                 "code": "class Base {\n    String msg = \"Base\";\n    Base() {\n        show();\n    }\n    void show() {\n        System.out.println(msg);\n    }\n}\nclass Derived extends Base {\n    String msg = \"Derived\";\n    Derived() {\n        show();\n    }\n    void show() {\n        System.out.println(msg);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Derived();\n    }\n}",
                 "options": [
-                        "a) Base",
-                        "b) null",
-                        "c) Derived",
-                        "d) Base"
+                        "a) Base, Derived",
+                        "b) null, Derived",
+                        "c) Derived, Derived",
+                        "d) Base, Base"
                 ],
                 "answer": "b) null, Derived",
                 "explanation": "When Base constructor calls show(), it invokes Derived.show(). But Derived.msg is not yet initialized (defaults to null). Later, after initialization, second call prints \"Derived\". Tests field initialization order vs. polymorphism.",
-                "correct_index": -1
+                "correct_index": 1
         },
         {
                 "title": "What is the output of this code?",
@@ -1247,28 +1253,28 @@
                 "text": "",
                 "code": "class A {\n    static { System.out.println(\"A static\"); }\n    { System.out.println(\"A instance\"); }\n}\nclass B extends A {\n    static { System.out.println(\"B static\"); }\n    { System.out.println(\"B instance\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new B();\n        new B();\n    }\n}",
                 "options": [
-                        "a) A static",
-                        "b) A static",
-                        "c) A static",
+                        "a) A static, B static, A instance, B instance, A instance, B instance",
+                        "b) A static, A instance, B static, B instance, A instance, B instance",
+                        "c) A static, B static, A instance, B instance, A static, B static, A instance, B instance",
                         "d) Compilation error"
                 ],
-                "answer": "a)",
+                "answer": "a) A static, B static, A instance, B instance, A instance, B instance",
                 "explanation": "Static blocks run once per class load, instance blocks run every time an object is created. Classic class loading vs instance initialization.",
-                "correct_index": -1
+                "correct_index": 0
         },
         {
                 "title": "What is the output of this code?",
                 "text": "",
                 "code": "class Test {\n    public static void main(String[] args) {\n        String s1 = new String(\"Java\");\n        String s2 = \"Java\";\n        String s3 = s1.intern();\n        System.out.println(s1 == s2);\n        System.out.println(s2 == s3);\n    }\n}",
                 "options": [
-                        "a) true",
-                        "b) false",
-                        "c) true",
-                        "d) false"
+                        "a) true, true",
+                        "b) false, true",
+                        "c) true, false",
+                        "d) false, false"
                 ],
                 "answer": "b) false, true",
                 "explanation": "s1 points to heap object, s2 points to string pool. After intern(), s3 points to pool, same as s2. This checks string interning mechanism.",
-                "correct_index": -1
+                "correct_index": 1
         },
         {
                 "title": "1. What is the output of this code?",
@@ -1655,7 +1661,7 @@
                 "options": [
                         "a) Parent: 10 Child: 20 Super: 10 Child: 20 Super: 10",
                         "b) Parent: 10 Parent: 10 Child: 20 Super: 10",
-                        "c) Parent: 10 Child: 20 Super: 10 Child: 20 Super: 10",
+                        "c) Parent: 10 Child: 20 Super: 20 Child: 20 Super: 20",
                         "d) Parent: 10 Parent: 20 Child: 20 Super: 10"
                 ],
                 "answer": "a) Parent: 10 Child: 20 Super: 10 Child: 20 Super: 10",
@@ -1754,7 +1760,7 @@
                 const isSelected = userAnswers[index] === i;
                 optionsHtml += `
                     <div class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${i})" data-option-index="${i}">
-                        ${option}
+                        ${String(option).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}
                     </div>
                 `;
             });
@@ -1763,9 +1769,9 @@
             let codeHtml = '';
             if (question.code && question.code.trim()) {
                 const escapedCode = question.code
+                    .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/&/g, '&amp;');
+                    .replace(/>/g, '&gt;');
                 codeHtml = `<div class="code-block">${escapedCode}</div>`;
             }
             
@@ -1774,8 +1780,8 @@
                     <div class="question-header">
                         <div class="question-number">Question ${index + 1} of ${questionsData.length}</div>
                     </div>
-                    <div class="question-title">${question.title}</div>
-                    ${question.text ? `<div class="question-text">${question.text}</div>` : ''}
+                    <div class="question-title">${String(question.title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                    ${question.text ? `<div class="question-text">${String(question.text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>` : ''}
                     ${codeHtml}
                     <div class="options" id="optionsContainer">
                         ${optionsHtml}
@@ -1783,11 +1789,11 @@
                     <button class="show-answer-button" onclick="toggleAnswer()">Show Answer</button>
                     <div class="answer-section" id="answerSection">
                         <div class="answer">
-                            <div class="answer-label">Answer: ${question.answer}</div>
+                            <div class="answer-label">Answer: ${String(question.answer).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
                         </div>
                         <div class="explanation">
                             <div class="explanation-label">Explanation:</div>
-                            ${question.explanation}
+                            ${String(question.explanation).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}
                         </div>
                     </div>
                 </div>
@@ -1960,6 +1966,7 @@
 
         // Keyboard navigation
         document.addEventListener('keydown', function(e) {
+            if (e.key === ' ' && e.target.closest('button')) return; // Space presses the button
             if (e.key === 'ArrowLeft') {
                 previousQuestion();
             } else if (e.key === 'ArrowRight') {
@@ -1994,5 +2001,7 @@
         document.addEventListener('DOMContentLoaded', initializeQuiz);
     
     </script>
+    <script>window.BREAKS = {"0": "\n<div class=\"scene\"><h4>Before we start <small><\/small><\/h4>\n<div class=\"say\"><div class=\"face\" data-who=\"mia\" data-n=\"0\">Mia<\/div><p>93 questions? That's a lot.<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"cat\" data-n=\"1\">Semi<\/div><p>Do ten. Have a coffee. Do ten more. And say your reason out loud before you click.<\/p><\/div>\n<\/div>\n", "10": "\n<div class=\"sticky\"><b>Coffee break:<\/b> The variable type decides what you may call. The object type decides what runs.<\/div>\n", "20": "\n<div class=\"scene\"><h4>Coffee break <small>Who gets built first?<\/small><\/h4>\n<div class=\"say\"><div class=\"face\" data-who=\"Child\" data-n=\"0\">Child<\/div><p>I'm ready! Build me!<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"Parent\" data-n=\"1\">Parent<\/div><p>Me first. Always. My constructor runs before yours.<\/p><\/div>\n<div class=\"say\"><div class=\"face\" data-who=\"static block\" data-n=\"2\">static block<\/div><p>And I was finished before both of you were even created.<\/p><\/div>\n<\/div>\n", "30": "\n<div class=\"sticky\"><b>Coffee break:<\/b> Fields and static methods are not overridden. They are only hidden. The variable type decides which one you get.<\/div>\n", "40": "\n<div class=\"scene pencil\"><h4>Your turn<\/h4><p>Parent has a private method run(). Child writes its own run(). Is this overriding?<\/p><p class=\"ans\">No. The child can't see the private method, so it is simply a new method.<\/p><\/div>\n", "50": "\n<div class=\"scene\"><h4>Halfway! Now you are the compiler <small><\/small><\/h4>\n<div class=\"say\"><div class=\"face\" data-who=\"bot\" data-n=\"0\">JVM<\/div><p>From here on: only code. Read each line as I do.<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"sam\" data-n=\"1\">Sam<\/div><p>How do you read it?<\/p><\/div>\n<div class=\"say\"><div class=\"face\" data-who=\"bot\" data-n=\"0\">JVM<\/div><p>First: does it compile? Then: which object is it really? Only then: what does it print?<\/p><\/div>\n<\/div>\n", "60": "\n<div class=\"sticky\"><b>Coffee break:<\/b> Integer keeps ready-made objects from -128 to 127. So <code>==<\/code> works there, and surprises you at 128.<\/div>\n", "70": "\n<div class=\"scene pencil\"><h4>Your turn<\/h4><p>What is printed by: <code>String s = \"a\"; s.concat(\"b\"); System.out.println(s);<\/code><\/p><p class=\"ans\">a. The String does not change. concat returned a new String, and nobody kept it.<\/p><\/div>\n", "80": "\n<div class=\"scene\"><h4>Coffee break <small>Overload or override?<\/small><\/h4>\n<div class=\"say\"><div class=\"face\" data-who=\"mia\" data-n=\"0\">Mia<\/div><p>Who decides which method runs?<\/p><\/div>\n<div class=\"say r\"><div class=\"face\" data-who=\"Compiler\" data-n=\"1\">Compiler<\/div><p>If it is overloading: me, by the parameter types.<\/p><\/div>\n<div class=\"say\"><div class=\"face\" data-who=\"bot\" data-n=\"2\">JVM<\/div><p>If it is overriding: me, while the program is running.<\/p><\/div>\n<\/div>\n"};</script>
+    <script src="theme.js"></script>
 </body>
 </html>

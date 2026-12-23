@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-git">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -164,15 +164,20 @@
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
         @media print { .ask { display: none; } .term .step.todo { display: block; } .side, .nav-toggle, .copy, .foot, .catch { display: none; } .learn { display: block; } }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="header">
-        <div class="container">
-            <h1>Git at Work</h1>
-            <p>Your first weeks as a developer, in 11 short missions. Only the Git you use in a real job. Nothing to install.</p>
-            <a href="index.html">← All interview topics</a>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Git at Work</h1>
+                <p>Your first weeks as a developer, in 11 short missions. Only the Git you use in a real job. Nothing to install.</p>
+            </div>
+            <div class="hero-art" data-hero="git" aria-hidden="true"></div>
         </div>
     </div>
+
     <div class="container">
         <div class="nav-toggle">
             <button class="nav-btn" data-view="learn">Missions</button>
@@ -192,6 +197,7 @@
 <section class="lesson" id="join">
 <h2>1. Day 1: get the project</h2>
 <p class="sub">You joined a team. The code already exists.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>First day. New laptop, new team, 400 files. Where do I start?</p></div>
 <script type="text/plain" class="setup">mkdir -p ~/git-practice
 cd ~/git-practice
 git init -q --bare -b main shop-server.git
@@ -227,6 +233,7 @@ nothing to commit, working tree clean</span></span></pre></div>
 <section class="lesson" id="ticket">
 <h2>2. Your first ticket</h2>
 <p class="sub">SHOP-101: add a coupon feature.</p>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>Rule one: never touch main directly. Rule two: feed the cat.</p></div>
 <p>Never work directly on <code>main</code>. Update it, create a branch, then code.</p>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
 <span class="o">Already on &#x27;main&#x27;
@@ -267,6 +274,7 @@ index 0000000..b6f07cb
 <section class="lesson" id="pr">
 <h2>3. Open a pull request</h2>
 <p class="sub">Push, get reviewed, merge, clean up.</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>My code is finished! ...and now four people want to read it.</p></div>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git push -u origin feat/SHOP-101-coupon</span>
 <span class="o">To /home/you/git-practice/shop-server.git
  * [new branch]      feat/SHOP-101-coupon -&gt; feat/SHOP-101-coupon
@@ -313,6 +321,7 @@ Your branch is up to date with &#x27;origin/main&#x27;.</span></span></pre></div
 <section class="lesson" id="update">
 <h2>4. main moved on</h2>
 <p class="sub">Your branch is behind. Bring it up to date.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I only worked for two days. Why is my branch already old?</p></div>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch -c feat/SHOP-103-cart</span>
 <span class="o">Switched to a new branch &#x27;feat/SHOP-103-cart&#x27;</span></span><span class="step"><span class="c">echo &#x27;function addToCart() {}&#x27; &gt; cart.js</span></span><span class="step"><span class="c">git add cart.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-103 Add cart&quot;</span>
 <span class="o">[feat/SHOP-103-cart 90c491a] SHOP-103 Add cart
@@ -342,6 +351,7 @@ branch &#x27;feat/SHOP-103-cart&#x27; set up to track &#x27;origin/feat/SHOP-103
 <section class="lesson" id="conflict">
 <h2>5. Merge conflict</h2>
 <p class="sub">Two people changed the same line.</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD? Did I break Git?</p></div>
 <script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/feat/SHOP-103-cart -m "Merge PR: SHOP-103 cart" && git push -q)</script>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
 <span class="o">Switched to branch &#x27;main&#x27;
@@ -385,6 +395,7 @@ branch &#x27;feat/SHOP-104-slow-api&#x27; set up to track &#x27;origin/feat/SHOP
 <section class="lesson" id="rejected">
 <h2>6. Push rejected</h2>
 <p class="sub">A teammate pushed before you.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Rejected! And Git writes in all these strange sentences.</p></div>
 <script type="text/plain" class="setup">(cd ~/git-practice/ravi && git fetch -q && git switch -q feat/SHOP-104-slow-api && echo 'function retry() {}' > retry.js && git add . && git commit -q -m "SHOP-104 Add retry helper" && git push -q && git switch -q main)</script>
 <p>Ravi is helping on your branch. You both commit, and he pushes first.</p>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">echo &#x27;function showSlowMessage() {}&#x27; &gt; message.js</span></span><span class="step"><span class="c">git add message.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-104 Tell user the API is slow&quot;</span>
@@ -417,6 +428,7 @@ Successfully rebased and updated refs/heads/feat/SHOP-104-slow-api.</span></span
 <section class="lesson" id="urgent">
 <h2>7. Drop everything, bug in live!</h2>
 <p class="sub">Pause your work, fix it, come back.</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>My desk is full of half-done work, and now THIS?</p></div>
 <script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/feat/SHOP-104-slow-api -m "Merge PR: SHOP-104 slow API" && git push -q)</script>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
 <span class="o">Switched to branch &#x27;main&#x27;
@@ -466,6 +478,7 @@ Dropped refs/stash@{0} (e84c6943cb63d9341033e7d7ec63f1b5a2fc2a7a)</span></span><
 <section class="lesson" id="undo">
 <h2>8. Undo a mistake</h2>
 <p class="sub">Everyone needs this every week.</p>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>I walked over your keyboard. You may want this chapter.</p></div>
 <p>Only one question matters: <b>how far did the mistake get?</b> Click your situation.</p>
 <div id="undopick"></div>
 <h3>Try the common ones</h3>
@@ -497,6 +510,7 @@ branch &#x27;fix/revert-SHOP-108&#x27; set up to track &#x27;origin/fix/revert-S
 <section class="lesson" id="panic">
 <h2>9. "I lost my work!"</h2>
 <p class="sub">Two scary moments, two calm fixes.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>It's gone. Two days of work. I'm going to live in the forest.</p></div>
 <script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/fix/revert-SHOP-108 -m "Merge PR: revert SHOP-108" && git push -q)</script>
 <h3>1. I committed on main by mistake</h3>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
@@ -529,6 +543,7 @@ c179adc HEAD@{2}: reset: moving to origin/main</span></span><span class="step"><
 <section class="lesson" id="squash">
 <h2>10. Clean up before review</h2>
 <p class="sub">Nobody wants to review "wip" and "fix typo".</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>wip, wip2, fix, fix fix, final, FINAL. Nobody will notice, right?</p></div>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">echo &#x27;// wip&#x27; &gt;&gt; profile.js</span></span><span class="step"><span class="c">git commit -am &quot;wip&quot;</span>
 <span class="o">[feat/SHOP-109-profile 8f5f904] wip
  1 file changed, 1 insertion(+)</span></span><span class="step"><span class="c">echo &#x27;function editProfile() {}&#x27; &gt;&gt; profile.js</span></span><span class="step"><span class="c">git commit -am &quot;fix typo&quot;</span>
@@ -557,6 +572,7 @@ branch &#x27;feat/SHOP-109-profile&#x27; set up to track &#x27;origin/feat/SHOP-
 <section class="lesson" id="broke">
 <h2>11. Who broke it?</h2>
 <p class="sub">It worked yesterday. It fails today.</p>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>Someone broke it. I saw everything, but I'm a cat.</p></div>
 <script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && for n in 1 2 3 4 5 6 7 8; do echo "function step$n() {}" >> checkout.js; if [ $n = 5 ]; then perl -pi -e 's/timeout=20/timeout=2/' config.properties; fi; git add .; git commit -q -m "SHOP-12$n Update checkout step $n"; done; git push -q)</script>
 <h3>You know which file</h3>
 <div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
@@ -1114,5 +1130,6 @@ Your branch is up to date with &#x27;origin/main&#x27;.</span></span></pre></div
             $$('.cheat button').forEach(b => { b.classList.remove('seen'); on ? b.setAttribute('aria-label', 'Hidden command. Click to show it') : b.removeAttribute('aria-label'); });
         };
     </script>
+    <script src="theme.js"></script>
 </body>
 </html>

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en" class="sk t-sql">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL at Work - Practical Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 45px 0; text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 10px; }
+        .header p { font-size: 1.15rem; max-width: 640px; margin: 0 auto; }
+        .header a { color: white; display: inline-block; margin-top: 14px; }
+        .nav-toggle { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; gap: 12px; }
+        .nav-btn { background: #2471a3; color: white; border: none; padding: 11px 24px; border-radius: 25px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: inherit; }
+        .nav-btn:hover { background: #1f618d; }
+        .nav-btn.active { background: #2c3e50; }
+        button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #f39c12; outline-offset: 2px; }
+        .view { display: none; margin-bottom: 50px; }
+        .view.active { display: block; }
+        .intro { max-width: 760px; margin: 0 auto 25px; text-align: center; }
+
+        .learn { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; align-items: start; }
+        .side { position: sticky; top: 15px; background: white; border-radius: 10px; padding: 16px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-height: calc(100vh - 30px); overflow-y: auto; }
+        .side a { display: block; padding: 6px 10px; border-radius: 6px; color: #2c3e50; text-decoration: none; font-size: 0.93rem; }
+        .side a:hover { background: #ecf0f1; }
+        .side a.active { background: #2c3e50; color: white; }
+        .side a.done::after { content: ' ✓'; color: #1e8449; font-weight: bold; }
+        .side a.active.done::after { color: #7dcea0; }
+        .progress { padding: 0 10px 10px; font-size: 0.9rem; color: #555; }
+        .bar { height: 6px; background: #e0e6ed; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+        .bar div { height: 100%; width: 0; background: #27ae60; }
+        .pick { display: none; width: 100%; padding: 12px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; }
+
+        .lesson { display: none; background: white; border-radius: 10px; padding: 35px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .lesson.active { display: block; }
+        .lesson h2 { color: #2c3e50; font-size: 1.9rem; line-height: 1.25; }
+        .lesson .sub { color: #5d6d7e; border-bottom: 3px solid #3498db; padding-bottom: 12px; margin-bottom: 20px; }
+        .lesson h3 { color: #2c3e50; font-size: 1.25rem; margin: 30px 0 10px; }
+        .lesson > p, .lesson > ul { max-width: 74ch; margin-bottom: 14px; }
+        .lesson ul { padding-left: 22px; }
+        .lesson li { margin-bottom: 6px; }
+        .why { background: #eaf4fb; border-radius: 8px; padding: 14px 18px; }
+        .note, .warn { max-width: 74ch; border-radius: 8px; padding: 13px 18px; margin: 18px 0; }
+        .note { background: #e9f7ef; }
+        .warn { background: #fdedec; }
+        code { background: #ecf0f1; padding: 2px 6px; border-radius: 4px; font-family: Monaco, Consolas, monospace; font-size: 0.86em; color: #a93226; overflow-wrap: break-word; }
+        kbd { border: 1px solid #95a5a6; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-family: inherit; background: white; }
+        details { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 8px; padding: 12px 18px; margin: 12px 0; background: white; }
+        summary { cursor: pointer; font-weight: 600; color: #2c3e50; }
+        details p { margin-top: 10px; }
+
+        .term { position: relative; background: #2c3e50; border-radius: 8px; margin: 14px 0 18px; }
+        .term pre { color: #ecf0f1; padding: 16px 18px; font-family: Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; overflow-x: auto; }
+        .term:not(.plain) pre { padding-top: 40px; }
+        .term .c { color: #ffffff; font-weight: 600; }
+        .term .c::before { content: '$ '; color: #2ecc71; }
+        .term .o { color: #b9c6d0; }
+        .term .r { color: #f8c471; }
+        .copy { position: absolute; top: 8px; right: 8px; background: #46627f; color: white; border: none; border-radius: 5px; padding: 4px 12px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+        .copy:hover { background: #5d7b9a; }
+
+        .scroll { overflow-x: auto; margin: 14px 0 18px; }
+        table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 0.95rem; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e0e6ed; }
+        th { background: #ecf0f1; color: #2c3e50; }
+        td.ok { color: #1e8449; font-weight: 600; }
+        td.bad { color: #c0392b; font-weight: 600; }
+
+        .widget { border: 1px solid #d5dbdb; border-radius: 10px; padding: 18px; margin: 14px 0 18px; }
+        .places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .place { background: #ecf0f1; border-radius: 8px; padding: 12px; text-align: center; font-size: 0.9rem; }
+        .place b { display: block; }
+        .ver { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 15px; background: #616a6b; color: white; font-weight: 600; }
+        .ver.new { background: #1e8449; }
+        .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+        .btns button { background: white; border: 1px solid #2471a3; color: #1f618d; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-size: 0.9rem; font-family: inherit; }
+        .btns button:hover { background: #eaf4fb; }
+        .btns button[aria-pressed="true"] { background: #2471a3; color: white; }
+        .msg { min-height: 3.3em; }
+        .widget svg { width: 100%; min-width: 460px; display: block; }
+
+        .foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 35px; padding-top: 20px; border-top: 1px solid #e0e6ed; }
+        .foot button { background: #2471a3; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-family: inherit; }
+        .foot button:hover { background: #1f618d; }
+        .foot .mark { background: #1e8449; }
+        .foot .mark:hover { background: #196f3d; }
+        .foot button:disabled { visibility: hidden; }
+        .catch { font-size: 0.92rem; color: #555; margin-bottom: 14px; }
+        .catch button { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+        .card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #2c3e50; font-size: 1.12rem; line-height: 1.35; margin-bottom: 8px; }
+        .card .term pre { font-size: 0.8rem; }
+        .card a { color: #1f618d; }
+        .cheat div { padding: 8px 0; border-bottom: 1px solid #ecf0f1; }
+        .cheat div:last-child { border: none; }
+        .cheat button { background: #2c3e50; color: white; border: none; border-radius: 5px; padding: 5px 10px; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+        .cheat button:hover { background: #46627f; }
+        .cheat span { display: block; color: #555; font-size: 0.92rem; margin-top: 3px; }
+        .qa { max-width: 860px; margin: 0 auto; }
+        .qa h2 { color: #2c3e50; font-size: 1.4rem; margin: 30px 0 10px; }
+        .qa details { max-width: none; }
+
+        .term .step { display: block; }
+        .term .step.todo { display: none; }
+        .term .step.now { animation: show 0.25s; }
+        @keyframes show { from { opacity: 0; transform: translateY(4px); } }
+        .term.play pre:empty, .term.play.fresh pre { padding-bottom: 0; }
+        .ask { padding: 4px 18px 16px; }
+        .ask .hint { color: #f8c471; font-size: 0.85rem; margin-bottom: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Monaco, Consolas, monospace; }
+        .ask .hint b { color: #ecf0f1; font-weight: 400; }
+        .ask form { display: flex; gap: 8px; }
+        .ask input { flex: 1; min-width: 0; background: #1f2d3a; border: 1px solid #5d7b9a; border-radius: 6px; color: #fff; padding: 9px 12px; font-family: Monaco, Consolas, monospace; font-size: 0.88rem; }
+        .ask input::placeholder { color: #a9b7c3; }
+        .ask button { background: #1e8449; color: white; border: none; border-radius: 6px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+        .ask button:hover { background: #196f3d; }
+        .ask .all { background: none; padding: 6px 0 0; font-weight: 400; font-size: 0.85rem; color: #d6e4ef; text-decoration: underline; }
+        .ask .all:hover { background: none; }
+        .quiz { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+        .quiz button { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px 14px; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; font: inherit; cursor: pointer; }
+        .quiz button:hover:not(:disabled) { background: #eaf4fb; }
+        .quiz button.good { background: #e9f7ef; border-color: #1e8449; font-weight: 600; }
+        .quiz button.wrong { background: #fdedec; border-color: #c0392b; }
+        .why-ans { margin-top: 10px; }
+        .widget textarea { width: 100%; font-family: Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.6; padding: 12px; border: 1px solid #95a5a6; border-radius: 8px; background: #fdfefe; color: #2c3e50; }
+        .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; }
+        .files div { padding: 8px 10px; border-radius: 6px; background: #eaf4fb; overflow-wrap: anywhere; }
+        .files .off { background: #ecf0f1; color: #616a6b; text-decoration: line-through; }
+        .files small { display: block; font-family: -apple-system, 'Segoe UI', sans-serif; }
+        .win { color: #1e8449; font-weight: 600; }
+        .rows { display: grid; gap: 8px; }
+        .rows div { background: #ecf0f1; border-radius: 8px; padding: 8px 12px; min-height: 46px; }
+        .rows b { display: inline-block; min-width: 190px; font-size: 0.9rem; }
+        .chip { display: inline-block; background: #616a6b; color: white; border-radius: 12px; padding: 2px 10px; margin: 2px; font-size: 0.82rem; }
+        .chip.a { background: #1e8449; } .chip.r { background: #9c640c; }
+        .btns button.good { background: #1e8449; border-color: #1e8449; color: white; } .btns button.wrong { background: #c0392b; border-color: #c0392b; color: white; }
+        .btns button.dim { opacity: 0.45; }
+        .btns button:disabled { cursor: default; }
+        .flash { max-width: 620px; margin: 0 auto 20px; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .flash h2 { color: #2c3e50; font-size: 1.35rem; line-height: 1.35; margin: 10px 0 18px; }
+        .flash .btns { justify-content: center; }
+        .flash p { text-align: left; }
+        .flash .left { text-align: center; color: #555; font-size: 0.92rem; }
+        .search { display: block; width: 100%; max-width: 480px; margin: 0 auto 25px; padding: 12px 16px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 25px; }
+        .link { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+        .cheat.hide button:not(.seen) { color: transparent; }
+        [hidden] { display: none !important; }
+
+        .toast { position: fixed; top: 20px; right: 20px; background: #1e8449; color: white; padding: 10px 20px; border-radius: 5px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 10; }
+        .toast.show { opacity: 1; }
+
+        @media (max-width: 860px) {
+            .learn { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+            .side { position: static; max-height: none; padding: 14px; }
+            .side nav { display: none; }
+            .pick { display: block; }
+            .lesson { padding: 24px 18px; }
+            .header h1 { font-size: 2rem; }
+            .places { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+        @media print { .ask { display: none; } .term .step.todo { display: block; } .side, .nav-toggle, .copy, .foot, .catch { display: none; } .learn { display: block; } }
+
+        .sql { margin: 14px 0 20px; }
+        .sql textarea { display: block; width: 100%; resize: vertical; padding: 14px 16px; background: #23232b; color: #f6f1e0; border: 3px solid var(--ink); border-radius: 10px 10px 0 0; font-family: var(--type); font-size: 0.92rem; line-height: 1.6; tab-size: 2; }
+        .sql textarea::placeholder { color: #a5a5b0; }
+        .sql .bar2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 12px; background: var(--tint); border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 10px 10px; }
+        .sql .bar2 button { padding: 6px 18px; border: 2px solid var(--ink); border-radius: var(--wob); background: white; color: var(--ink); font-weight: 700; font-size: 0.98rem; cursor: pointer; }
+        .sql .bar2 button.go { background: var(--topic); }
+        .sql .bar2 button:hover { background: var(--mark); }
+        .sql .bar2 small { color: #44444c; margin-left: auto; }
+        .res { margin-top: 10px; }
+        .res .scroll { margin: 0 0 8px; max-height: 380px; overflow: auto; border: 2px solid var(--ink); border-radius: 6px; }
+        .res table, .peek table { min-width: 0; width: 100%; font-size: 0.92rem; }
+        .res th, .res td, .peek th, .peek td { padding: 5px 12px; white-space: nowrap; font-family: var(--type); font-size: 0.84rem; }
+        .res .nul, .peek .nul { color: #6a6a74; font-style: italic; }
+        .res .n { color: var(--grey); font-size: 0.92rem; margin-bottom: 8px; }
+        .res .err { background: #fdeae6; border: 2px solid var(--red); border-radius: 8px; padding: 10px 14px; color: #7d2013; }
+        .res .yes { background: #e6f5ea; border: 2px solid var(--green); border-radius: 8px; padding: 10px 14px; color: #145a2c; font-weight: 600; }
+        .res .did { font-family: var(--type); font-size: 0.86rem; margin-bottom: 8px; }
+        .sk .peek { max-width: none; background: var(--tint); }
+        .peek .scroll { max-height: 300px; overflow: auto; background: white; border: 2px solid var(--ink); }
+        .peek small { display: block; margin-top: 4px; }
+        .task > p { max-width: 74ch; }
+        .race div { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; align-items: center; margin: 10px 0; font-family: var(--hand); font-weight: 700; }
+        .race i { display: block; height: 26px; min-width: 4px; background: repeating-linear-gradient(115deg, var(--red) 0 5px, #ff8d7a 5px 10px); border: 2px solid var(--ink); border-radius: 4px; }
+        .race i.fast { background: #8fdc9f; }
+        .pickq { display: block; margin: 8px 0; }
+        .pickq select { width: 100%; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 8px; background: white; color: var(--ink); font-size: 0.95rem; }
+        .shoprow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-bottom: 12px; }
+        .shoprow div { border: 2px solid var(--ink); border-radius: 10px; padding: 12px 8px; background: white; }
+        .shoprow b { display: block; font-family: var(--hand); } .shoprow .big { font: 700 1.9rem/1.3 var(--hand); }
+        .shoprow .bad { background: #fdeae6; } .shoprow .good { background: #e6f5ea; }
+        .inj input { width: 100%; max-width: 320px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 8px; font: 1rem var(--type); }
+        .inj pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #23232b; color: #f6f1e0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; font: 0.88rem/1.6 var(--type); }
+        .inj pre mark { background: var(--mark); color: var(--ink); }
+        .sk .side a.done::after { color: var(--green); }
+        @media (max-width: 860px) { .sql textarea { font-size: 0.86rem; } .sql .bar2 small { display: none; } }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>SQL: ask the right question</h1>
+                <p>12 tickets from a normal week at work. Write real queries, right here. Nothing to install.</p>
+            </div>
+            <div class="hero-art" data-hero="sql" aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="nav-toggle">
+            <button class="nav-btn" data-view="learn">Missions</button>
+            <button class="nav-btn" data-view="fix">Help, it's wrong</button>
+            <button class="nav-btn" data-view="interview">Interview cards</button>
+            <button class="nav-btn" data-view="cheat">Cheat sheet</button>
+        </div>
+
+        <div id="learn" class="view">
+            <div class="learn">
+                <div class="side">
+                    <div class="progress"><span id="count"></span><div class="bar"><div id="fill"></div></div></div>
+                    <select class="pick" id="pick" aria-label="Choose a mission"><option value="look">1. Your first look</option><option value="null">2. The missing customers</option><option value="group">3. How did we do?</option><option value="join">4. Who bought what?</option><option value="double">5. The money doubled</option><option value="report">6. The February report</option><option value="window">7. The newest order of everyone</option><option value="change">8. Careful, this is production</option><option value="tables">9. A new feature needs a table</option><option value="slow">10. The page takes 9 seconds</option><option value="code">11. SQL inside your code</option><option value="race">12. Two people, one backpack</option></select>
+                    <nav aria-label="Missions"><a href="#look">1. Your first look</a><a href="#null">2. The missing customers</a><a href="#group">3. How did we do?</a><a href="#join">4. Who bought what?</a><a href="#double">5. The money doubled</a><a href="#report">6. The February report</a><a href="#window">7. The newest order of everyone</a><a href="#change">8. Careful, this is production</a><a href="#tables">9. A new feature needs a table</a><a href="#slow">10. The page takes 9 seconds</a><a href="#code">11. SQL inside your code</a><a href="#race">12. Two people, one backpack</a></nav>
+                </div>
+                <div>
+<section class="lesson" id="look">
+<h2>1. Your first look</h2>
+<p class="sub">Support asks: what happened to order 107?</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I have a database login, a ticket, and no idea.</p></div>
+<p>Tables are lists of rows. You say <strong>which columns</strong> you want, <strong>from which table</strong>, and <strong>which rows</strong>. Change the query and run it again. You can't break anything: every Run starts with a fresh shop.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT id, status, created_at
+FROM orders
+WHERE customer_id = 1
+ORDER BY created_at DESC;</textarea></div>
+<h3>Filters you use every day</h3>
+<ul><li><code>status IN ('paid', 'pending')</code>: one of these</li><li><code>price BETWEEN 100 AND 900</code>: both ends included</li><li><code>name LIKE '%k%'</code>: has a k somewhere. <code>%</code> means any text.</li><li><code>status &lt;&gt; 'paid'</code>: not equal</li></ul>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT name, price
+FROM products
+WHERE price BETWEEN 100 AND 900
+  AND name LIKE '%k%';</textarea></div>
+<p><code>DISTINCT</code> shows each value once. It's a fast way to learn what a column can contain.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT DISTINCT status FROM orders;</textarea></div>
+<h3>The bracket trap</h3>
+<p>You want customer 2's orders that are paid or pending. Why is customer 3 here?</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT id, customer_id, status
+FROM orders
+WHERE customer_id = 2 AND status = 'paid' OR status = 'pending';</textarea></div>
+<p><code>AND</code> is done before <code>OR</code>. Put brackets around the <code>OR</code> part and run it again.</p>
+<div class="scene pencil task" data-task="look-11"><h4>Your ticket</h4><p>Show the <code>id</code> and <code>created_at</code> of the <strong>3 newest paid orders</strong>, newest first.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="look-12"><h4>Your ticket</h4><p>Which customers use an email that ends with <code>@work.example</code>? Show <code>name</code> and <code>email</code>.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>You leave out ORDER BY. In which order do the rows come?</strong><button>By id</button><button>Oldest first</button><button data-ok>No promise. It can change any day</button><p class="why-ans" hidden>It often looks sorted by id, until the table grows. If the order matters, write ORDER BY.</p></div>
+<div class="sticky"><b>Stick this on your monitor:</b> On a real table, add <code>LIMIT 20</code> before your first look. Some tables have millions of rows.</div>
+</section>
+<section class="lesson" id="null">
+<h2>2. The missing customers</h2>
+<p class="sub">Marketing asks for everyone outside Delhi. Two people are not in the list.</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>Meera and Arjun exist. I had lunch with them!</p></div>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT name, city
+FROM customers
+WHERE city &lt;&gt; 'Delhi';</textarea></div>
+<p>Their city is <code>NULL</code>, which means <strong>unknown</strong>. Is unknown different from Delhi? The database says "I don't know", and leaves the row out.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT name, city
+FROM customers
+WHERE city &lt;&gt; 'Delhi' OR city IS NULL;</textarea></div>
+<h3>Show something nicer</h3>
+<p><code>COALESCE</code> takes the first value that is not NULL.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT name, COALESCE(city, 'not given') AS city
+FROM customers;</textarea></div>
+<h3>The NOT IN trap</h3>
+<p>One NULL in the list, and <code>NOT IN</code> returns nothing at all. This often happens with a query inside <code>NOT IN (...)</code>.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT name
+FROM customers
+WHERE city NOT IN ('Delhi', NULL);</textarea></div>
+<div class="scene pencil task" data-task="null-9"><h4>Your ticket</h4><p>Show the <code>name</code> of customers who gave no city.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>What does WHERE city = NULL return?</strong><button>The rows without a city</button><button data-ok>Never any rows</button><button>An error</button><p class="why-ans" hidden>Nothing is equal to unknown, not even unknown. Use IS NULL.</p></div>
+<div class="sticky"><b>Stick this on your monitor:</b> Use <code>IS NULL</code>, never <code>= NULL</code>. And ask of every filter: what happens to the empty ones?</div>
+</section>
+<section class="lesson" id="group">
+<h2>3. How did we do?</h2>
+<p class="sub">Your lead wants numbers, not rows.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I can count the rows by hand. There are only... four million.</p></div>
+<p><code>GROUP BY</code> makes one pile per value. Then you count or add up each pile.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT status, COUNT(*) AS orders
+FROM orders
+GROUP BY status
+ORDER BY orders DESC;</textarea></div>
+<h3>Three ways to count</h3>
+<p><code>COUNT(*)</code> counts rows. <code>COUNT(city)</code> skips NULLs. <code>COUNT(DISTINCT city)</code> counts different cities.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT COUNT(*) AS customers,
+       COUNT(city) AS with_city,
+       COUNT(DISTINCT city) AS cities
+FROM customers;</textarea></div>
+<h3>WHERE or HAVING?</h3>
+<p><code>WHERE</code> removes rows <strong>before</strong> the piles are made. <code>HAVING</code> removes piles <strong>afterwards</strong>. Here are the orders worth more than 1000:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT order_id, SUM(quantity * unit_price) AS total
+FROM order_items
+GROUP BY order_id
+HAVING SUM(quantity * unit_price) &gt; 1000
+ORDER BY total DESC;</textarea></div>
+<h3>You are the database</h3>
+<p>You write SELECT first, but it doesn't run first. Click the parts in the order they run.</p>
+<div class="widget" id="runorder"></div>
+<div class="scene pencil task" data-task="group-11"><h4>Your ticket</h4><p>Which customers have <strong>more than one paid order</strong>? Show <code>customer_id</code> and the number of paid orders.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="group-12"><h4>Your ticket</h4><p>How many pieces of each product did we sell? Show <code>product_id</code> and the pieces.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>SELECT customer_id, status, COUNT(*) FROM orders GROUP BY customer_id. What's wrong?</strong><button>Nothing</button><button data-ok>status is not in GROUP BY</button><button>COUNT(*) needs a column</button><p class="why-ans" hidden>One customer has many statuses, so which one should be shown? Add status to GROUP BY, or take it out.</p></div>
+</section>
+<section class="lesson" id="join">
+<h2>4. Who bought what?</h2>
+<p class="sub">The names are in one table, the orders in another.</p>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>Tables are like cats. Each one knows only its own business.</p></div>
+<p>A join puts rows side by side when the <code>ON</code> rule is true. Try the three you need.</p>
+<div class="widget" id="joinpic"></div>
+<p>Follow the ids from table to table. Short names such as <code>o</code> and <code>c</code> save typing.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT c.name, p.name AS product, i.quantity
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+JOIN order_items i ON i.order_id = o.id
+JOIN products p ON p.id = i.product_id
+WHERE o.id = 107;</textarea></div>
+<h3>Keep the ones with nothing</h3>
+<p><code>LEFT JOIN</code> keeps every row of the first table. Count <code>o.id</code>, not <code>*</code>: Fatima has one row, but no order in it.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT c.name, COUNT(o.id) AS orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY orders DESC, c.name;</textarea></div>
+<h3>The LEFT JOIN that isn't</h3>
+<p>You want <strong>all</strong> customers, with their pending order if there is one. Four customers are missing:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT c.name, o.id AS pending_order
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.status = 'pending';</textarea></div>
+<p><code>WHERE</code> runs after the join and throws the empty rows away. Change <code>WHERE</code> to <code>AND</code>, so the rule belongs to the join, and run it again.</p>
+<div class="scene pencil task" data-task="join-11"><h4>Your ticket</h4><p>Which customers have <strong>never ordered</strong>? Show the <code>name</code>.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="join-12"><h4>Your ticket</h4><p>Finance has a question: which <strong>paid</strong> orders have <strong>no successful payment</strong>? Show the order <code>id</code>.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>6 customers, 10 orders, every order has a customer. How many rows does the INNER JOIN return?</strong><button>6</button><button data-ok>10</button><button>60</button><p class="why-ans" hidden>One row for every matching pair, so one per order. A LEFT JOIN from customers gives 12, because two people have no order.</p></div>
+</section>
+<section class="lesson" id="double">
+<h2>5. The money doubled</h2>
+<p class="sub">The report says we earned twice as much. Nobody believes it.</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>I only joined one more table...</p></div>
+<p>Orders 101 and 107 were paid 490 and 1800. Look what the join says:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT o.id, SUM(p.amount) AS paid
+FROM orders o
+JOIN order_items i ON i.order_id = o.id
+JOIN payments p ON p.order_id = o.id AND p.status = 'success'
+WHERE o.id IN (101, 107)
+GROUP BY o.id;</textarea></div>
+<p>Take away the <code>SUM</code> and look at the rows. Each order has two items, so its one payment is <strong>copied next to each item</strong>.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT o.id, i.product_id, p.amount
+FROM orders o
+JOIN order_items i ON i.order_id = o.id
+JOIN payments p ON p.order_id = o.id AND p.status = 'success'
+WHERE o.id IN (101, 107);</textarea></div>
+<h3>The cure: add up first, then join</h3>
+<p><code>WITH</code> gives a query a name, so you can use it like a table. It also makes long queries easy to read.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">WITH items AS (
+  SELECT order_id, SUM(quantity * unit_price) AS total
+  FROM order_items
+  GROUP BY order_id
+), paid AS (
+  SELECT order_id, SUM(amount) AS total
+  FROM payments
+  WHERE status = 'success'
+  GROUP BY order_id
+)
+SELECT o.id, items.total, paid.total AS paid
+FROM orders o
+JOIN items ON items.order_id = o.id
+LEFT JOIN paid ON paid.order_id = o.id
+WHERE o.status = 'paid'
+ORDER BY o.id;</textarea></div>
+<p>Did you see order 108? The customer was really charged twice. Clean numbers show real bugs.</p>
+<h3>Only a yes or no? Use EXISTS</h3>
+<p>A join would show Asha three times, once per order. <code>EXISTS</code> only asks "is there one?"</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT c.name
+FROM customers c
+WHERE EXISTS (
+  SELECT 1 FROM orders o
+  WHERE o.customer_id = c.id AND o.status = 'paid'
+);</textarea></div>
+<div class="scene pencil task" data-task="double-11"><h4>Your ticket</h4><p>Which products cost more than the average product? Show the <code>name</code>.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="double-12"><h4>Your ticket</h4><p>Which orders got a <strong>different amount</strong> in successful payments than their items cost? Leave out orders without a successful payment. Show <code>order_id</code>, items total and paid total.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>Your join returns too many rows. A friend says: just add DISTINCT. Good idea?</strong><button>Yes, problem solved</button><button data-ok>No, find out why there are copies</button><p class="why-ans" hidden>DISTINCT hides the problem, and a SUM would still be wrong. Look at the rows and check each ON.</p></div>
+</section>
+<section class="lesson" id="report">
+<h2>6. The February report</h2>
+<p class="sub">Finance has one order more than you.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>It's from the 28th, in the evening. My query said "until the 28th"!</p></div>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT id, created_at
+FROM orders
+WHERE created_at BETWEEN '2026-02-01' AND '2026-02-28';</textarea></div>
+<p>A date without a time means <strong>midnight</strong>. Everything later on the 28th is lost. Start on the first day, and stop <strong>before</strong> the next month:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT id, created_at
+FROM orders
+WHERE created_at &gt;= '2026-02-01'
+  AND created_at &lt;  '2026-03-01';</textarea></div>
+<h3>One row per month</h3>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT DATE_TRUNC('month', created_at) AS month, COUNT(*) AS orders
+FROM orders
+GROUP BY DATE_TRUNC('month', created_at)
+ORDER BY month;</textarea></div>
+<p>This is PostgreSQL. In MySQL, write <code>DATE_FORMAT(created_at, '%Y-%m')</code>.</p>
+<h3>Many numbers in one row</h3>
+<p><code>CASE</code> is an if inside SQL. Count 1 for yes and 0 for no.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT COUNT(*) AS all_orders,
+       SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid,
+       SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled
+FROM orders;</textarea></div>
+<h3>The 0 percent bug</h3>
+<p>In PostgreSQL and SQL Server, a whole number divided by a whole number stays whole. Start with <code>100.0</code>.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT 7 / 9 AS oops,
+       ROUND(100.0 * 7 / 9, 1) AS percent;</textarea></div>
+<h3>Two lists, one under the other</h3>
+<p><code>JOIN</code> puts tables side by side. <code>UNION ALL</code> puts them under each other. This is Ravi's story, in order:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT 'order ' || status AS event, created_at AS happened_at
+FROM orders
+WHERE customer_id = 2
+UNION ALL
+SELECT 'payment ' || p.status, p.paid_at
+FROM payments p
+JOIN orders o ON o.id = p.order_id
+WHERE o.customer_id = 2
+ORDER BY happened_at;</textarea></div>
+<div class="scene pencil task" data-task="report-15"><h4>Your ticket</h4><p>How much money did we receive in <strong>January 2026</strong>? Only successful payments, one number.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="report-16"><h4>Your ticket</h4><p>What <strong>percent</strong> of all payments were successful? Round to 1 decimal.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>UNION or UNION ALL?</strong><button data-ok>UNION removes equal rows, UNION ALL keeps all</button><button>They are the same</button><button>UNION ALL is slower</button><p class="why-ans" hidden>Removing copies costs time, and can delete rows you wanted. Use UNION ALL unless you really want them removed.</p></div>
+<div class="sticky"><b>Stick this on your monitor:</b> Date ranges: <code>&gt;=</code> the start and <code>&lt;</code> the next start. And save times in UTC, because "today" is different in Delhi and London.</div>
+</section>
+<section class="lesson" id="window">
+<h2>7. The newest order of everyone</h2>
+<p class="sub">GROUP BY gives you the date, but not the rest of the row.</p>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>I don't want a pile. I want the fish on top of each pile.</p></div>
+<p>A <strong>window function</strong> looks at a group, but keeps every row. This one numbers the orders of each customer, newest first:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT customer_id, id, created_at,
+       ROW_NUMBER() OVER (
+         PARTITION BY customer_id
+         ORDER BY created_at DESC
+       ) AS rn
+FROM orders
+ORDER BY customer_id, rn;</textarea></div>
+<p>Number 1 is always the newest. But you can't write <code>WHERE rn = 1</code> in the same query, because WHERE runs before the numbers exist. Use <code>WITH</code>, and filter outside. That's your first task below.</p>
+<h3>When two are equal</h3>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT id, unit_price,
+       ROW_NUMBER() OVER (ORDER BY unit_price DESC, id) AS row_number,
+       RANK()       OVER (ORDER BY unit_price DESC) AS rank,
+       DENSE_RANK() OVER (ORDER BY unit_price DESC) AS dense_rank
+FROM order_items
+ORDER BY unit_price DESC, id;</textarea></div>
+<p>After two equal rows, <code>RANK</code> leaves a gap, like two gold medals and no silver. <code>DENSE_RANK</code> doesn't.</p>
+<h3>Running total, and the row before</h3>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT paid_at, amount,
+       SUM(amount) OVER (ORDER BY paid_at) AS total_so_far,
+       LAG(amount) OVER (ORDER BY paid_at) AS payment_before
+FROM payments
+WHERE status = 'success'
+ORDER BY paid_at;</textarea></div>
+<div class="scene pencil task" data-task="window-8"><h4>Your ticket</h4><p>Show the <strong>newest order of each customer</strong>: <code>customer_id</code> and order <code>id</code>.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="window-9"><h4>Your ticket</h4><p>The interview classic: what is the <strong>second highest</strong> product price? One number.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="window-10"><h4>Your ticket</h4><p>Find the double charge: which <code>order_id</code> has <strong>more than one successful payment</strong>?</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>You need the 3 best products of every category. Which tool?</strong><button>GROUP BY with LIMIT 3</button><button data-ok>ROW_NUMBER() with PARTITION BY category</button><button>ORDER BY category, price</button><p class="why-ans" hidden>LIMIT cuts the whole result, not each group. Number the rows inside each category, then keep 1 to 3.</p></div>
+</section>
+<section class="lesson" id="change">
+<h2>8. Careful, this is production</h2>
+<p class="sub">Your first UPDATE on real data.</p>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>My finger is on Enter. My heart is on the floor.</p></div>
+<p>This is what happens when you forget one line. Luckily, there is a <code>BEGIN</code>:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">BEGIN;
+UPDATE orders SET status = 'cancelled';
+ROLLBACK;</textarea></div>
+<p><strong>10 rows updated</strong>, when you wanted one. <code>ROLLBACK</code> took it back. After <code>COMMIT</code>, there is no undo.</p>
+<h3>The safe way</h3>
+<ul><li>Write a <code>SELECT</code> with the same <code>WHERE</code>. Are these the rows you mean?</li><li><code>BEGIN</code>, then the <code>UPDATE</code>.</li><li>Read the number of rows. Is it what you expected?</li><li>Yes: <code>COMMIT</code>. No: <code>ROLLBACK</code>.</li></ul>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT * FROM orders WHERE id = 109 AND status = 'pending';
+
+BEGIN;
+UPDATE orders SET status = 'cancelled'
+WHERE id = 109 AND status = 'pending';
+COMMIT;</textarea></div>
+<h3>Add and delete</h3>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">INSERT INTO products (id, name, price, stock)
+VALUES (7, 'Ruler', 60, 30), (8, 'Eraser', 20, 200);
+
+SELECT * FROM products WHERE id &gt; 5;</textarea></div>
+<p>Asha has orders, so the database refuses to delete her:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">DELETE FROM customers WHERE id = 1;</textarea></div>
+<p>Many teams don't delete at all. They fill a <code>deleted_at</code> column and hide those rows. This is called a <strong>soft delete</strong>.</p>
+<h3>Add it, or update it if it's there</h3>
+<p>This is an <strong>upsert</strong>. <code>EXCLUDED</code> is the row you tried to add. MySQL writes it as <code>ON DUPLICATE KEY UPDATE</code>.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">INSERT INTO products (id, name, price, stock)
+VALUES (5, 'Mug', 300, 10)
+ON CONFLICT (id) DO UPDATE
+SET stock = products.stock + EXCLUDED.stock;
+
+SELECT * FROM products WHERE id = 5;</textarea></div>
+<div class="scene pencil task" data-task="change-14"><h4>Your ticket</h4><p>The Mug (product 5) gets 50 more expensive. Change its <code>price</code>.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="change-15"><h4>Your ticket</h4><p>We stop selling the Sticker pack (product 6). Nobody ever bought it, so <strong>delete</strong> it.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>DELETE FROM orders; without WHERE. What happens?</strong><button>An error</button><button>The database asks if you're sure</button><button data-ok>It tries to delete every row</button><p class="why-ans" hidden>No question, no warning. Only rules such as foreign keys can stop it. That's why you BEGIN first.</p></div>
+<div class="sticky"><b>Stick this on your monitor:</b> <code>SELECT</code> first. <code>BEGIN</code> second. <code>UPDATE</code> third. Coffee last.</div>
+</section>
+<section class="lesson" id="tables">
+<h2>9. A new feature needs a table</h2>
+<p class="sub">Customers want to write product reviews.</p>
+<div class="say"><div class="face" data-who="bot" data-n="0">Robo</div><p>Tell me the rules once. I will never forget them. Never.</p></div>
+<p>The rules live in the table, so no code can break them, not even a script at midnight.</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">CREATE TABLE reviews (
+  id          INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  product_id  INT NOT NULL REFERENCES products (id),
+  customer_id INT NOT NULL REFERENCES customers (id),
+  stars       INT NOT NULL CHECK (stars BETWEEN 1 AND 5),
+  comment     TEXT,
+  created_at  TIMESTAMP NOT NULL,
+  UNIQUE (product_id, customer_id)
+);
+
+INSERT INTO reviews (product_id, customer_id, stars, created_at)
+VALUES (4, 1, 5, '2026-03-16 09:00');
+
+SELECT * FROM reviews;</textarea></div>
+<p>Now be a bad customer. Try 9 stars, product 99, or the same review twice.</p>
+<ul><li><code>PRIMARY KEY</code>: the id of the row, never empty, never twice</li><li><code>REFERENCES</code>: a foreign key. The other row must exist.</li><li><code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>: must be there, only once, must be true</li></ul>
+<h3>Pick the right type</h3>
+<div class="scroll"><table><tr><th>Data</th><th>Use</th><th>Why</th></tr><tr><td>Money</td><td><code>DECIMAL(10, 2)</code>, or whole cents</td><td><code>FLOAT</code> can't store 0.1 exactly</td></tr><tr><td>Moment in time</td><td><code>TIMESTAMPTZ</code> (PostgreSQL), saved in UTC</td><td>Text can't be sorted or compared safely</td></tr><tr><td>Phone, postcode</td><td><code>TEXT</code> or <code>VARCHAR</code></td><td>A number loses the 0 at the start</td></tr><tr><td>Yes or no</td><td><code>BOOLEAN</code></td><td>Not 'Y', 'yes' and '1' together</td></tr></table></div>
+<h3>Where does the key go?</h3>
+<ul><li><strong>One customer, many orders:</strong> put <code>customer_id</code> in <code>orders</code>, on the "many" side.</li><li><strong>Many orders, many products:</strong> you need a table in the middle. That's <code>order_items</code>.</li><li><strong>Store each fact once.</strong> The customer's name is in <code>customers</code>, not in every order.</li><li><strong>But keep history.</strong> <code>unit_price</code> is copied on purpose. Tomorrow's price must not change yesterday's bill.</li></ul>
+<h3>Change a table that's already live</h3>
+<p>This works on an empty table and fails on real data. Why?</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">ALTER TABLE customers ADD COLUMN phone TEXT NOT NULL;</textarea></div>
+<p>The old rows have no phone. In real life, do it in small steps, each one safe while the old code still runs:</p>
+<ul><li>Add the column, and let it be empty.</li><li>Release code that fills it for new rows.</li><li>Fill the old rows, in small batches.</li><li>Only then make it <code>NOT NULL</code>.</li></ul>
+<p>Each step is a <strong>migration file</strong> in Git (Flyway, Liquibase or your framework). Never edit a file that has already run. Write a new one.</p>
+<div class="scene pencil task" data-task="tables-14"><h4>Your ticket</h4><p>Create a table <code>coupons</code>. <code>code</code> is text and the primary key. <code>percent</code> is a whole number from 1 to 50, and must be there.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="scene pencil task" data-task="tables-15"><h4>Your ticket</h4><p>Add an optional text column <code>phone</code> to <code>customers</code>, without an error.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>One order can have many payments. Where does the foreign key go?</strong><button>orders.payment_id</button><button data-ok>payments.order_id</button><button>Both tables</button><p class="why-ans" hidden>Always on the many side. One order row has no space for five payment ids.</p></div>
+</section>
+<section class="lesson" id="slow">
+<h2>10. The page takes 9 seconds</h2>
+<p class="sub">It was fast with 100 rows. Now there are 100,000.</p>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>It works on my machine! My machine has 12 orders.</p></div>
+<p>An <strong>index</strong> is a sorted list, like the one at the back of a book. Without it, the database reads every row. Pick a query, then change the index:</p>
+<div class="widget" id="indexrace"></div>
+<h3>What the race shows</h3>
+<ul><li>Index the columns you use in <code>WHERE</code>, <code>JOIN</code> and <code>ORDER BY</code>.</li><li>In an index on two columns, the <strong>first column must be in your filter</strong>.</li><li>A function around the column switches the normal index off. So does <code>LIKE '%text'</code>, with a <code>%</code> at the start.</li><li>Every index makes writing slower. Add the ones you need, not all of them.</li></ul>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">CREATE INDEX idx_orders_customer_date
+ON orders (customer_id, created_at);</textarea></div>
+<p>PostgreSQL doesn't index foreign keys for you, so check yours. On a big live PostgreSQL table, use <code>CREATE INDEX CONCURRENTLY</code>, or writes have to wait.</p>
+<h3>Ask the database, don't guess</h3>
+<p>Put <code>EXPLAIN</code> in front of the query. This is PostgreSQL, shortened:</p>
+<div class="term plain"><pre>EXPLAIN SELECT * FROM orders WHERE customer_id = 42;
+
+-- before: reads the whole table
+Seq Scan on orders
+  Filter: (customer_id = 42)
+
+-- after: goes straight there
+Index Scan using idx_orders_customer_date on orders
+  Index Cond: (customer_id = 42)</pre></div>
+<div class="warn"><code>EXPLAIN ANALYZE</code> really <strong>runs</strong> the query to measure it. Don't put it in front of a DELETE.</div>
+<h3>Page 5000 is slow</h3>
+<p><code>OFFSET 100000</code> reads 100,000 rows and throws them away. Remember the last id you showed, and continue from there:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">SELECT id, created_at
+FROM orders
+WHERE id &lt; 106
+ORDER BY id DESC
+LIMIT 3;</textarea></div>
+<p>And ask only for the columns you need. <code>SELECT *</code> carries everything, and changes when someone adds a column.</p>
+<div class="scene pencil task" data-task="slow-14"><h4>Your ticket</h4><p>An index on <code>created_at</code> can't help this query. Write it <strong>without a function around the column</strong>. Show <code>id</code>.<br><code>SELECT id FROM orders WHERE DATE_TRUNC('month', created_at) = '2026-02-01'</code></p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>The index is on (customer_id, created_at). Which query can't use it well?</strong><button>WHERE customer_id = 42</button><button>WHERE customer_id = 42 AND created_at &gt; '2026-01-01'</button><button data-ok>WHERE created_at &gt; '2026-01-01'</button><p class="why-ans" hidden>It's like a phone book: sorted by last name, then first name. Try to find every "Anna".</p></div>
+</section>
+<section class="lesson" id="code">
+<h2>11. SQL inside your code</h2>
+<p class="sub">A customer can see everybody's orders. How?</p>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>You let strangers write your SQL. Brave.</p></div>
+<p>This search box glues the text into the query. It's meant to show only Asha's orders. Search for <code>101</code>, then for <code>101 OR 1=1</code>.</p>
+<div class="widget" id="inject"></div>
+<p>This is <strong>SQL injection</strong>. The cure is a parameter: the query and the value travel separately, so the value can never become SQL.</p>
+<div class="term plain"><pre>String sql = "SELECT id, status FROM orders WHERE customer_id = ? AND id = ?";
+
+try (Connection con = dataSource.getConnection();
+     PreparedStatement ps = con.prepareStatement(sql)) {
+    ps.setInt(1, customerId);
+    ps.setInt(2, orderId);
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+            System.out.println(rs.getInt("id") + " " + rs.getString("status"));
+        }
+    }
+}</pre></div>
+<p>The <code>try (...)</code> also gives the connection back to the pool. Forget that, and after a while the app says "too many connections" or just hangs.</p>
+<h3>51 trips for one page</h3>
+<p>Your code loads 50 orders, then asks for the customer of each one in a loop. That's 1 + 50 queries, and it's called the <strong>N+1 problem</strong>. Tools like Hibernate do it silently, so look at the SQL log. The cure is one query with a join.</p>
+<div class="scene pencil task" data-task="code-7"><h4>Your ticket</h4><p>Replace the loop with <strong>one query</strong>: the <code>id</code> of the 3 newest orders with the customer's <code>name</code>, newest first.</p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>A user types O'Brien and your page crashes. What's the right fix?</strong><button>Remove the quotes from the text</button><button data-ok>Use a parameter</button><button>Tell O'Brien to use another name</button><p class="why-ans" hidden>The crash is a sign of a possible SQL injection. A parameter fixes both.</p></div>
+<div class="sticky"><b>Stick this on your monitor:</b> Never build SQL with <code>+</code> and user input. Table and column names can't be parameters, so choose those from a fixed list in your code.</div>
+</section>
+<section class="lesson" id="race">
+<h2>12. Two people, one backpack</h2>
+<p class="sub">We sold one backpack to two customers.</p>
+<div class="say"><div class="face" data-who="bot" data-n="0">Robo</div><p>I did exactly what you said. Both times.</p></div>
+<p>There is one left. Play it badly first: let both people <strong>look</strong> before anyone buys.</p>
+<div class="widget" id="lastone"></div>
+<p>Reading first and writing later leaves a gap for someone else. Let one <code>UPDATE</code> do both, and check how many rows it changed. <strong>0 rows</strong> means: sold out.</p>
+<h3>All or nothing</h3>
+<p>Taking the stock and saving the order belong together. In a <strong>transaction</strong>, both happen or none. Here the second step fails, and in your code you catch that and roll back:</p>
+<div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">BEGIN;
+UPDATE products SET stock = stock - 1
+WHERE id = 4 AND stock &gt; 0;
+INSERT INTO orders (id, customer_id, status, created_at)
+VALUES (111, 99, 'paid', '2026-03-16 10:00');
+COMMIT;</textarea></div>
+<p>Customer 99 doesn't exist. Change it to 5 and run it again.</p>
+<h3>Locks, in three lines</h3>
+<ul><li>A row you change is <strong>locked</strong> until you commit. Others who want to change it wait.</li><li>So keep transactions short. Never call another service or wait for a user inside one.</li><li>Need to read, think, then write? <code>SELECT ... FOR UPDATE</code> locks the row while you think.</li></ul>
+<h3>Deadlock</h3>
+<p>You hold row 1 and want row 2. I hold row 2 and want row 1. The database stops one of us with an error. Always lock rows <strong>in the same order</strong>, and let your code try again.</p>
+<div class="scene pencil task" data-task="race-11"><h4>Your ticket</h4><p>Sell one Backpack (product 4), but only if there is stock. <strong>One statement.</strong></p><div class="sql"><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your answer" placeholder="Write your SQL here"></textarea></div></div>
+<div class="quiz"><strong>Money goes from account A to B. The app crashes in the middle, before COMMIT. What is saved?</strong><button>Only the first half</button><button data-ok>Nothing</button><button>Everything</button><p class="why-ans" hidden>Without COMMIT, the database undoes the work. That's the "all or nothing" promise.</p></div>
+</section>
+                </div>
+            </div>
+        </div>
+
+        <div id="fix" class="view">
+            <p class="intro">What went wrong? Type a word such as "missing", "slow" or "duplicate".</p>
+            <input class="search" type="search" id="find" placeholder="Search your problem" aria-label="Search your problem">
+            <div class="grid">
+<div class="card"><h3>My numbers are too high</h3><p>A join made copies. Take away the SUM, look at the rows, then add up before you join.</p><div class="term plain"><pre>WITH paid AS (
+  SELECT order_id, SUM(amount) AS total
+  FROM payments
+  GROUP BY order_id
+)
+SELECT o.id, paid.total
+FROM orders o
+JOIN paid ON paid.order_id = o.id;</pre></div><a href="#double">Practise this</a></div>
+<div class="card"><h3>Some rows are missing</h3><p>Look for NULL in your filter, a JOIN that should be a LEFT JOIN, or a LEFT JOIN with a rule in WHERE.</p><div class="term plain"><pre>SELECT name, city
+FROM customers
+WHERE city &lt;&gt; 'Delhi' OR city IS NULL;</pre></div><a href="#null">Practise this</a></div>
+<div class="card"><h3>The last day of the month is missing</h3><p>A date without time means midnight. Stop before the next month.</p><div class="term plain"><pre>SELECT id
+FROM orders
+WHERE created_at &gt;= '2026-02-01'
+  AND created_at &lt;  '2026-03-01';</pre></div><a href="#report">Practise this</a></div>
+<div class="card"><h3>'must appear in the GROUP BY clause'</h3><p>Every column in SELECT is either in GROUP BY, or inside COUNT, SUM, AVG, MIN or MAX.</p><div class="term plain"><pre>SELECT customer_id, status, COUNT(*)
+FROM orders
+GROUP BY customer_id, status;</pre></div><a href="#group">Practise this</a></div>
+<div class="card"><h3>'column reference is ambiguous'</h3><p>Two tables have this column. Say which one you mean.</p><div class="term plain"><pre>SELECT o.id, p.id AS payment_id
+FROM orders o
+JOIN payments p ON p.order_id = o.id;</pre></div><a href="#join">Practise this</a></div>
+<div class="card"><h3>My percentage is always 0</h3><p>Whole number divided by whole number. Start with 100.0.</p><div class="term plain"><pre>SELECT ROUND(100.0 * COUNT(city) / COUNT(*), 1) AS percent
+FROM customers;</pre></div><a href="#report">Practise this</a></div>
+<div class="card"><h3>The query is slow</h3><p>Put EXPLAIN in front. Does it read the whole table? Then check the index, and look for functions around the column.</p><a href="#slow">Practise this</a></div>
+<div class="card"><h3>The query hangs</h3><p>Perhaps someone holds a lock. Look at what is running: pg_stat_activity in PostgreSQL, SHOW PROCESSLIST in MySQL. Often it's a forgotten transaction in your own second window.</p><a href="#race">Practise this</a></div>
+<div class="card"><h3>'duplicate key value violates unique constraint'</h3><p>The row is already there. Skip it, or update it.</p><div class="term plain"><pre>INSERT INTO products (id, name, price, stock)
+VALUES (5, 'Mug', 300, 10)
+ON CONFLICT (id) DO NOTHING;</pre></div><a href="#change">Practise this</a></div>
+<div class="card"><h3>'violates foreign key constraint'</h3><p>You point to a row that doesn't exist, or you delete a row that others still need. Find those rows first.</p><div class="term plain"><pre>SELECT id FROM orders WHERE customer_id = 1;</pre></div><a href="#change">Practise this</a></div>
+<div class="card"><h3>I ran UPDATE without WHERE!</h3><p>Not committed yet? ROLLBACK now. Already committed? Stop, and tell your lead at once. A backup can bring the data back, and every minute counts.</p><a href="#change">Practise this</a></div>
+<div class="card"><h3>'deadlock detected'</h3><p>Two transactions waited for each other. Run yours again. If it happens often, lock the rows in the same order everywhere.</p><a href="#race">Practise this</a></div>
+<div class="card"><h3>'too many connections'</h3><p>Usually connections are not given back. Look for code that doesn't close them, and check the size of your pool.</p><a href="#code">Practise this</a></div>
+            </div>
+            <p class="intro" id="none" hidden>Nothing found. Try another word.</p>
+        </div>
+
+        <div id="interview" class="view">
+            <p class="intro">Say your answer out loud, then turn the card. Cards you miss come back until you know them.</p>
+            <div id="cards"></div>
+            <p class="intro"><button class="link" id="showall" aria-expanded="false">Show all questions as a list</button></p>
+            <div class="qa" id="qalist" hidden>
+<h2>Everyday SQL</h2><details><summary>WHERE or HAVING?</summary><p>WHERE filters rows before grouping. HAVING filters groups after it, so it can use COUNT or SUM.</p></details>
+<details><summary>INNER JOIN or LEFT JOIN?</summary><p>INNER keeps only matching rows. LEFT keeps every row of the first table, and fills the rest with NULL.</p></details>
+<details><summary>In which order does a query run?</summary><p>FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. That's why WHERE can't use a name made in SELECT.</p></details>
+<details><summary>How do you find duplicates?</summary><p>GROUP BY the columns that should be unique, then HAVING COUNT(*) &gt; 1.</p></details>
+<details><summary>How do you find the second highest salary?</summary><p>The MAX of everything below the MAX. For the Nth, use DENSE_RANK in a WITH query and filter on N.</p></details>
+<details><summary>RANK, DENSE_RANK or ROW_NUMBER?</summary><p>Equal rows: ROW_NUMBER still gives different numbers, RANK repeats and leaves a gap, DENSE_RANK repeats without a gap.</p></details>
+<details><summary>GROUP BY or a window function?</summary><p>GROUP BY makes one row per group. A window function keeps every row and adds the group's value to it.</p></details>
+<details><summary>What is special about NULL?</summary><p>It means unknown. Comparing with it is never true, so use IS NULL. COUNT(column) skips it.</p></details>
+<details><summary>DELETE, TRUNCATE or DROP?</summary><p>DELETE removes the rows you choose. TRUNCATE empties the whole table fast. DROP removes the table itself.</p></details>
+<h2>Design and speed</h2><details><summary>Primary key or unique?</summary><p>Both forbid duplicates. A table has one primary key, and it can't be NULL. It can have many unique rules.</p></details>
+<details><summary>What is an index, and what does it cost?</summary><p>A sorted structure that finds rows without reading the whole table. It uses space and makes every write a bit slower.</p></details>
+<details><summary>A query is slow. What do you do?</summary><p>Run EXPLAIN, look for full scans on big tables, check indexes and functions around columns, then measure again with real data sizes.</p></details>
+<details><summary>What is normalization?</summary><p>Store each fact once, in the table it belongs to. Sometimes you copy on purpose, for history or speed.</p></details>
+<details><summary>What is a view?</summary><p>A saved query that you use like a table. It stores no data itself, but it hides a long query behind a name.</p></details>
+<h2>Transactions and safety</h2><details><summary>What is ACID?</summary><p>Atomic: all or nothing. Consistent: the rules hold. Isolated: transactions don't disturb each other. Durable: committed data survives a crash.</p></details>
+<details><summary>Which problems do isolation levels prevent?</summary><p>Dirty read: seeing uncommitted data. Non-repeatable read: the same row changes between two reads. Phantom: new rows appear. PostgreSQL starts with READ COMMITTED, MySQL with REPEATABLE READ.</p></details>
+<details><summary>Optimistic or pessimistic locking?</summary><p>Pessimistic locks the row first, with SELECT ... FOR UPDATE. Optimistic checks a version column when it writes, and tries again if someone was faster.</p></details>
+<details><summary>How do you prevent SQL injection?</summary><p>Parameters for every value. Fixed lists for table and column names. And a database user with only the rights it needs.</p></details>
+<details><summary>What is the N+1 problem?</summary><p>One query for a list, then one more for each row. Fix it with a join, or one query with IN.</p></details>
+            </div>
+        </div>
+
+        <div id="cheat" class="view">
+            <p class="intro">The queries you need almost every day. Click one to copy it. <button class="link" id="testme" aria-pressed="false">Test me: hide the queries</button></p>
+            <div class="grid">
+<div class="card cheat"><h3>Read</h3><div><button>SELECT id, status FROM orders WHERE customer_id = 1;</button><span>Some rows, some columns</span></div>
+<div><button>SELECT * FROM orders ORDER BY created_at DESC LIMIT 5;</button><span>The newest five</span></div>
+<div><button>SELECT DISTINCT status FROM orders;</button><span>Which values exist?</span></div>
+<div><button>SELECT name FROM customers WHERE city IS NULL;</button><span>Find the empty ones</span></div>
+<div><button>SELECT name, COALESCE(city, 'not given') FROM customers;</button><span>Replace NULL</span></div>
+</div><div class="card cheat"><h3>Count and group</h3><div><button>SELECT status, COUNT(*) FROM orders GROUP BY status;</button><span>How many of each?</span></div>
+<div><button>SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) &gt; 2;</button><span>Only big groups</span></div>
+<div><button>SELECT SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) FROM orders;</button><span>Count only some</span></div>
+<div><button>SELECT COUNT(*) FROM orders WHERE created_at &gt;= '2026-02-01' AND created_at &lt; '2026-03-01';</button><span>One full month</span></div>
+</div><div class="card cheat"><h3>Join</h3><div><button>SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;</button><span>Side by side</span></div>
+<div><button>SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id;</button><span>Keep everyone</span></div>
+<div><button>SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;</button><span>Who has none?</span></div>
+<div><button>SELECT name FROM customers UNION ALL SELECT name FROM products;</button><span>One list under the other</span></div>
+</div><div class="card cheat"><h3>Find the special row</h3><div><button>WITH n AS (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) AS rn FROM orders o) SELECT * FROM n WHERE rn = 1;</button><span>Newest per group</span></div>
+<div><button>SELECT order_id, COUNT(*) FROM payments GROUP BY order_id HAVING COUNT(*) &gt; 1;</button><span>Duplicates</span></div>
+<div><button>SELECT name FROM products WHERE price &gt; (SELECT AVG(price) FROM products);</button><span>Compare with the average</span></div>
+</div><div class="card cheat"><h3>Change data</h3><div><button>INSERT INTO products (id, name, price, stock) VALUES (7, 'Ruler', 60, 30);</button><span>Add a row</span></div>
+<div><button>UPDATE products SET price = 320 WHERE id = 5;</button><span>Change a row</span></div>
+<div><button>DELETE FROM products WHERE id = 6;</button><span>Delete a row</span></div>
+<div><button>BEGIN; UPDATE products SET stock = 0 WHERE id = 5; ROLLBACK;</button><span>Try it, then undo it</span></div>
+</div><div class="card cheat"><h3>Tables and speed</h3><div><button>ALTER TABLE orders ADD COLUMN note TEXT;</button><span>New column</span></div>
+<div><button>CREATE INDEX idx_orders_customer ON orders (customer_id);</button><span>Make a filter fast</span></div>
+<div><button>CREATE UNIQUE INDEX uq_products_name ON products (name);</button><span>No duplicates</span></div>
+<div><button>EXPLAIN SELECT * FROM orders WHERE customer_id = 1;</button><span>How will it run?</span></div>
+</div>            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sql-engine.js"></script>
+    <script>
+        const TASKS = {"look-11": {"a": "SELECT id, created_at\nFROM orders\nWHERE status = 'paid'\nORDER BY created_at DESC\nLIMIT 3;", "ordered": 1}, "look-12": {"a": "SELECT name, email\nFROM customers\nWHERE email LIKE '%@work.example';"}, "null-9": {"a": "SELECT name\nFROM customers\nWHERE city IS NULL;"}, "group-11": {"a": "SELECT customer_id, COUNT(*) AS paid_orders\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id\nHAVING COUNT(*) > 1;"}, "group-12": {"a": "SELECT product_id, SUM(quantity) AS pieces\nFROM order_items\nGROUP BY product_id;"}, "join-11": {"a": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;"}, "join-12": {"a": "SELECT o.id\nFROM orders o\nLEFT JOIN payments p ON p.order_id = o.id AND p.status = 'success'\nWHERE o.status = 'paid' AND p.id IS NULL;"}, "double-11": {"a": "SELECT name\nFROM products\nWHERE price > (SELECT AVG(price) FROM products);"}, "double-12": {"a": "WITH items AS (\n  SELECT order_id, SUM(quantity * unit_price) AS total\n  FROM order_items GROUP BY order_id\n), paid AS (\n  SELECT order_id, SUM(amount) AS total\n  FROM payments WHERE status = 'success' GROUP BY order_id\n)\nSELECT items.order_id, items.total, paid.total\nFROM items\nJOIN paid ON paid.order_id = items.order_id\nWHERE items.total <> paid.total;"}, "report-15": {"a": "SELECT SUM(amount)\nFROM payments\nWHERE status = 'success'\n  AND paid_at >= '2026-01-01'\n  AND paid_at <  '2026-02-01';"}, "report-16": {"a": "SELECT ROUND(100.0 * SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) / COUNT(*), 1) AS percent\nFROM payments;"}, "window-8": {"a": "WITH numbered AS (\n  SELECT customer_id, id,\n         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) AS rn\n  FROM orders\n)\nSELECT customer_id, id\nFROM numbered\nWHERE rn = 1;"}, "window-9": {"a": "SELECT MAX(price)\nFROM products\nWHERE price < (SELECT MAX(price) FROM products);"}, "window-10": {"a": "SELECT order_id\nFROM payments\nWHERE status = 'success'\nGROUP BY order_id\nHAVING COUNT(*) > 1;"}, "change-14": {"a": "UPDATE products\nSET price = price + 50\nWHERE id = 5;", "check": "SELECT * FROM products ORDER BY id"}, "change-15": {"a": "DELETE FROM products\nWHERE id = 6;", "check": "SELECT * FROM products ORDER BY id"}, "tables-14": {"a": "CREATE TABLE coupons (\n  code    TEXT PRIMARY KEY,\n  percent INT NOT NULL CHECK (percent BETWEEN 1 AND 50)\n);", "good": ["INSERT INTO coupons (code, percent) VALUES ('NEW10', 10), ('MAX', 50), ('MIN', 1)"], "bad": [["INSERT INTO coupons (code, percent) VALUES ('A', 0)", "Your table accepts 0 percent."], ["INSERT INTO coupons (code, percent) VALUES ('A', 51)", "Your table accepts 51 percent."], ["INSERT INTO coupons (code, percent) VALUES ('A', NULL)", "Your table accepts a coupon without a percent."], ["INSERT INTO coupons (code, percent) VALUES ('A', 5), ('A', 6)", "Your table accepts the same code twice."]]}, "tables-15": {"a": "ALTER TABLE customers ADD COLUMN phone TEXT;", "check": "SELECT id, name, phone FROM customers ORDER BY id"}, "slow-14": {"a": "SELECT id\nFROM orders\nWHERE created_at >= '2026-02-01'\n  AND created_at <  '2026-03-01';", "ban": ["date_trunc|substring|cast|::|like", "There is still a function around created_at. Compare the column itself."]}, "code-7": {"a": "SELECT o.id, c.name\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nORDER BY o.created_at DESC\nLIMIT 3;", "ordered": 1}, "race-11": {"a": "UPDATE products\nSET stock = stock - 1\nWHERE id = 4 AND stock > 0;", "check": "SELECT * FROM products ORDER BY id", "also": ["UPDATE products SET stock = 0 WHERE id = 4", "It works while there is stock. But when the stock is 0, your statement fails or sells anyway. Add a check to WHERE."]}};
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+        const button = (text, f, cls) => { const b = make('button', cls, text); b.type = 'button'; b.onclick = f; return b; };
+
+        let toastTimer;
+        function toast(text) {
+            const t = $('#toast');
+            t.textContent = text;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+        function copyText(text) {
+            const fallback = () => {
+                const a = make('textarea');
+                a.value = text;
+                document.body.append(a);
+                a.select();
+                const ok = document.execCommand('copy');
+                a.remove();
+                toast(ok ? 'Copied' : 'Could not copy. Select the text instead.');
+            };
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied'), fallback);
+            else fallback();
+        }
+
+        // ---------- Results ----------
+        const shown = v => typeof v === 'number' ? String(Number(v.toFixed(4))) : String(v);
+        function table(cols, rows) {
+            const wrap = make('div', 'scroll'), t = make('table'), h = make('tr');
+            wrap.tabIndex = 0;
+            cols.forEach(c => { const x = make('th', '', c); x.scope = 'col'; h.append(x); });
+            t.append(h);
+            rows.forEach(r => { const tr = make('tr'); r.forEach(v => tr.append(v === null ? make('td', 'nul', 'NULL') : make('td', '', shown(v)))); t.append(tr); });
+            wrap.append(t);
+            return wrap;
+        }
+        const rowsText = n => n === 0 ? 'No rows.' : n + (n === 1 ? ' row' : ' rows');
+        function show(box, sql, db = PracticeDB.shop()) {
+            box.replaceChildren();
+            try {
+                const all = db.run(sql);
+                all.forEach(r => { if (r.rows) box.append(table(r.cols, r.rows), make('p', 'n', rowsText(r.rows.length))); else box.append(make('p', 'did', '✓ ' + r.msg)); });
+                return all;
+            } catch (e) { box.append(make('p', 'err', e.message)); return null; }
+        }
+
+        // ---------- Query boxes ----------
+        const lessons = $$('.lesson');
+        function sqlBox(el, act, label) {
+            const t = $('textarea', el), start = t.value, bar = make('div', 'bar2'), res = make('div', 'res');
+            res.setAttribute('aria-live', 'polite');
+            const size = () => { t.rows = Math.max(3, t.value.split('\n').length); };
+            const run = () => act(t.value, res);
+            bar.append(button(label, run, 'go'));
+            if (start) bar.append(button('Reset', () => { t.value = start; size(); res.replaceChildren(); }));
+            bar.append(make('small', '', 'or Ctrl / ⌘ + Enter'));
+            t.oninput = size;
+            t.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } };
+            size();
+            el.append(bar, res);
+            return { t, bar, res, size };
+        }
+        $$('.lesson > .sql').forEach(el => sqlBox(el, (sql, res) => show(res, sql), 'Run'));
+
+        // ---------- Tickets ----------
+        const same = (a, b, ordered) => {
+            const k = rows => { const l = rows.map(r => JSON.stringify(r.map(v => typeof v === 'number' ? Number(v.toFixed(6)) : v))); return ordered ? l : l.sort(); };
+            return JSON.stringify(k(a)) === JSON.stringify(k(b));
+        };
+        // Returns '' when the answer is right, otherwise a hint.
+        function judge(task, sql) {
+            const clean = sql.replace(/--[^\n]*/g, '');
+            if (task.ban && new RegExp(task.ban[0], 'i').test(clean)) return task.ban[1];
+            if (task.good) {
+                const db = PracticeDB.shop();
+                db.run(sql);
+                task.good.forEach(q => db.run(q));
+                for (const [q, why] of task.bad) { const d = PracticeDB.shop(); d.run(sql); let ok = false; try { d.run(q); } catch (e) { ok = true; } if (!ok) return why; }
+                return '';
+            }
+            if (task.check) {
+                const after = (q, before) => { const d = PracticeDB.shop(); if (before) d.run(before); d.run(q); if (d.saved) throw new Error('Your transaction is still open. Add COMMIT.'); return d.run(task.check)[0].rows; };
+                if (!same(after(sql), after(task.a), true)) return 'It ran, but the table doesn\'t look right yet. Did you change exactly the rows and columns from the ticket?';
+                if (task.also) { let ok = false; try { ok = same(after(sql, task.also[0]), after(task.a, task.also[0]), true); } catch (e) { /* not safe */ } if (!ok) return task.also[1]; }
+                return '';
+            }
+            const mine = PracticeDB.shop().run(sql).filter(r => r.rows).pop(), right = PracticeDB.shop().run(task.a)[0];
+            if (!mine) return 'This ticket needs a SELECT.';
+            if (mine.cols.length !== right.cols.length) return 'The ticket asks for ' + right.cols.length + (right.cols.length === 1 ? ' column' : ' columns') + '. You show ' + mine.cols.length + '.';
+            if (mine.rows.length !== right.rows.length) return 'You have ' + mine.rows.length + (mine.rows.length === 1 ? ' row' : ' rows') + '. It should be ' + right.rows.length + '.';
+            if (same(mine.rows, right.rows, task.ordered)) return '';
+            return same(mine.rows, right.rows, false) ? 'The right rows, in the wrong order. Check ORDER BY.' : 'The right size, but not the right values. Check the columns, their order, and your filters.';
+        }
+        $$('.task').forEach(el => {
+            const task = TASKS[el.dataset.task];
+            const box = sqlBox($('.sql', el), (sql, res) => {
+                if (!sql.trim()) { res.replaceChildren(make('p', 'err', 'Write a query first. Start with: ' + task.a.split(/\s/)[0])); return; }
+                if (!show(res, sql)) return;
+                let hint;
+                try { hint = judge(task, sql); } catch (e) { hint = e.message; }
+                res.prepend(make('p', hint ? 'err' : 'yes', hint || 'Ticket closed! That\'s right.'));
+                if (!hint) { if (!el.dataset.done && window.paperStars) window.paperStars(res); el.dataset.done = '1'; finish(el.closest('.lesson')); }
+            }, 'Check');
+            box.bar.insertBefore(button('Show an answer', () => { box.t.value = task.a; box.size(); }), $('small', box.bar));
+        });
+
+        // ---------- Quizzes ----------
+        $$('.quiz').forEach(q => $$('button', q).forEach(b => b.onclick = () => {
+            const ok = b.hasAttribute('data-ok');
+            b.classList.add(ok ? 'good' : 'wrong');
+            b.disabled = true;
+            if (!ok) { toast('Not that one. Try again.'); return; }
+            $$('button', q).forEach(x => x.disabled = true);
+            $('.why-ans', q).hidden = false;
+            q.dataset.done = '1';
+            finish(q.closest('.lesson'));
+        }));
+        function finish(l) { if ($$('.quiz, .task', l).every(x => x.dataset.done) && !done.includes(l.id)) setDone(l.id, true); }
+
+        // ---------- Views, missions and progress ----------
+        const views = $$('.view').map(v => v.id);
+        let done = [];
+        try { done = JSON.parse(localStorage.getItem('sql-at-work-done')) || []; } catch (e) { /* storage is off */ }
+        function drawProgress() {
+            const n = lessons.filter(l => done.includes(l.id)).length;
+            $('#count').textContent = n + ' of ' + lessons.length + ' missions done';
+            $('#fill').style.width = (100 * n / lessons.length) + '%';
+            $$('.side a').forEach(a => a.classList.toggle('done', done.includes(a.hash.slice(1))));
+            lessons.forEach(l => $('.mark', l).textContent = done.includes(l.id) ? 'Done ✓ (undo)' : 'Mark as done');
+        }
+        function setDone(id, on) {
+            done = done.filter(d => d !== id).concat(on ? id : []);
+            try { localStorage.setItem('sql-at-work-done', JSON.stringify(done)); } catch (e) { /* storage is off */ }
+            drawProgress();
+            if (on) toast(lessons.every(l => done.includes(l.id)) ? 'All missions done. The database trusts you!' : 'Mission complete');
+        }
+        function route() {
+            const id = location.hash.slice(1), lesson = lessons.find(l => l.id === id);
+            const view = lesson ? 'learn' : (views.includes(id) ? id : 'learn');
+            $$('.view').forEach(v => v.classList.toggle('active', v.id === view));
+            $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            if (view !== 'learn') return;
+            const current = lesson || lessons.find(l => !done.includes(l.id)) || lessons[0];
+            lessons.forEach(l => l.classList.toggle('active', l === current));
+            $$('.side a').forEach(a => a.classList.toggle('active', a.hash === '#' + current.id));
+            $('#pick').value = current.id;
+            $('.say', current).after(peek);
+        }
+        const go = id => { location.hash = id; };
+        window.addEventListener('hashchange', () => { route(); window.scrollTo(0, $('.nav-toggle').offsetTop - 15); });
+        $$('.nav-btn').forEach(b => b.onclick = () => go(b.dataset.view));
+        $('#pick').onchange = e => go(e.target.value);
+        lessons.forEach((l, i) => {
+            const foot = make('div', 'foot');
+            const prev = button('← Previous', () => go(lessons[i - 1].id)), next = button('Next →', () => go(lessons[i + 1].id));
+            prev.disabled = i === 0;
+            next.disabled = i === lessons.length - 1;
+            foot.append(prev, button('', () => setDone(l.id, !done.includes(l.id)), 'mark'), next);
+            l.append(foot);
+        });
+
+        // One "look at the tables" box, which moves to the open mission.
+        const peek = make('details', 'peek');
+        (function () {
+            const db = PracticeDB.shop(), keys = { orders: 'customer_id → customers', order_items: 'order_id → orders, product_id → products', payments: 'order_id → orders' };
+            const btns = make('div', 'btns'), box = make('div');
+            const pick = n => {
+                const r = db.run('SELECT * FROM ' + n)[0];
+                box.replaceChildren(table(r.cols, r.rows), make('small', '', keys[n] ? 'Points to: ' + keys[n] : 'Other tables point to this one.'));
+                $$('button', btns).forEach(b => b.setAttribute('aria-pressed', b.textContent === n));
+            };
+            Object.keys(db.tables).forEach(n => btns.append(button(n, () => pick(n))));
+            peek.append(make('summary', '', 'Look at the 5 tables of our little shop (today is 16 March 2026)'), btns, box);
+            pick('customers');
+        })();
+        drawProgress();
+        route();
+
+        const msgLine = () => { const p = make('p', 'msg'); p.setAttribute('aria-live', 'polite'); return p; };
+        const say = (p, text, win) => { p.textContent = text; p.classList.toggle('win', !!win); };
+
+        // ---------- Game: the order a query runs in ----------
+        (function () {
+            const box = $('#runorder'), msg = msgLine(), btns = make('div', 'btns');
+            const right = ['FROM + JOIN', 'WHERE', 'GROUP BY', 'HAVING', 'SELECT', 'ORDER BY', 'LIMIT'];
+            const why = ['First, get the tables.', 'Throw rows away.', 'Make the piles.', 'Throw piles away.', 'Only now choose the columns.', 'Sort what is left.', 'Cut. That\'s why WHERE can\'t use a name you make in SELECT.'];
+            let at = 0;
+            [4, 1, 6, 0, 3, 5, 2].forEach(i => {
+                const b = button(right[i], () => {
+                    if (i !== at) { say(msg, 'Not yet. ' + (at ? 'What comes after ' + right[at - 1] + '?' : 'Where do the rows come from?')); return; }
+                    b.classList.add('good'); b.disabled = true; b.textContent = ++at + '. ' + right[i];
+                    say(msg, why[i], at === right.length);
+                    if (at === right.length && window.paperStars) window.paperStars(btns);
+                });
+                btns.append(b);
+            });
+            say(msg, 'What does the database do first?');
+            box.append(btns, msg);
+        })();
+
+        // ---------- Picture: joins ----------
+        (function () {
+            const box = $('#joinpic'), btns = make('div', 'btns'), pic = make('div', 'scroll'), res = make('div', 'res'), msg = msgLine();
+            const base = 'SELECT c.name, o.id AS order_id\nFROM customers c\n';
+            const kinds = {
+                'JOIN': [base + 'JOIN orders o ON o.customer_id = c.id', 'Only pairs. Fatima and Arjun have no order, so they are gone.', r => r[1] !== null],
+                'LEFT JOIN': [base + 'LEFT JOIN orders o ON o.customer_id = c.id', 'Everyone from the left table stays. Fatima and Arjun get NULL.', () => true],
+                'LEFT JOIN ... IS NULL': [base + 'LEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL', 'Only the ones without a partner. Perfect for "who never ordered?"', r => r[1] === null]
+            };
+            const db = PracticeDB.shop(), all = db.run(kinds['LEFT JOIN'][0] + ' ORDER BY c.id, o.id')[0].rows;
+            const names = [...new Set(all.map(r => r[0]))], ids = all.map(r => r[1]).filter(Boolean);
+            const y1 = n => 30 + names.indexOf(n) * 48, y2 = i => 18 + ids.indexOf(i) * 29;
+            const draw = k => {
+                const [sql, text, keep] = kinds[k], on = all.filter(keep);
+                const node = (x, y, w, t, lit) => '<g opacity="' + (lit ? 1 : 0.28) + '"><rect x="' + x + '" y="' + (y - 13) + '" width="' + w + '" height="25" rx="6" fill="' + (lit ? '#ffe45c' : '#fff') + '" stroke="#1f1f24" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#1f1f24">' + t + '</text></g>';
+                pic.innerHTML = '<svg viewBox="0 0 460 306" role="img" aria-label="Customers on the left, orders on the right, with lines between them" style="max-width:600px">' +
+                    all.filter(r => r[1]).map(r => '<path d="M124 ' + y1(r[0]) + 'C220 ' + y1(r[0]) + ' 240 ' + y2(r[1]) + ' 336 ' + y2(r[1]) + '" fill="none" stroke="#1f1f24" stroke-width="' + (keep(r) ? 2.5 : 1.2) + '" opacity="' + (keep(r) ? 1 : 0.2) + '"/>').join('') +
+                    names.map(n => node(24, y1(n), 100, n, on.some(r => r[0] === n))).join('') + ids.map(i => node(336, y2(i), 90, i, on.some(r => r[1] === i))).join('') + '</svg>';
+                const r = db.run(sql + (k === 'LEFT JOIN ... IS NULL' ? '' : ' ORDER BY c.id, o.id'))[0];
+                res.replaceChildren(table(r.cols, r.rows));
+                $('.scroll', res).style.maxHeight = '210px';
+                say(msg, rowsText(r.rows.length) + '. ' + text);
+                $$('button', btns).forEach(b => b.setAttribute('aria-pressed', b.textContent === k));
+            };
+            Object.keys(kinds).forEach(k => btns.append(button(k, () => draw(k))));
+            box.append(btns, pic, msg, res);
+            draw('JOIN');
+        })();
+
+        // ---------- Game: with or without an index, on 100,000 made-up orders ----------
+        (function () {
+            const box = $('#indexrace'), N = 100000, data = [];
+            let seed = 11;
+            const rnd = n => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % n; };
+            for (let i = 0; i < N; i++) data.push([rnd(4000), rnd(730)]);
+            const mine = r => r[0] === 42, late = r => r[1] >= 550;
+            const count = f => data.filter(f).length;
+            // Each query: text, matching rows, and rows read with each index.
+            const Q = [
+                ["WHERE customer_id = 42", mine, { none: N, one: count(mine), two: count(mine) }],
+                ["WHERE customer_id = 42 AND created_at >= '2025-09-17'", r => mine(r) && late(r), { none: N, one: count(mine), two: count(r => mine(r) && late(r)) }],
+                ["WHERE created_at >= '2025-09-17'", late, { none: N, one: N, two: N }],
+                ["WHERE CAST(customer_id AS TEXT) = '42'", mine, { none: N, one: N, two: N }]
+            ];
+            const why = [
+                { none: 'It has to look at every single row.', one: 'Straight to customer 42.', two: 'Also good. customer_id is the first column of this index.' },
+                { none: 'It has to look at every single row.', one: 'It finds customer 42, then checks the date of each of those orders.', two: 'Perfect fit. It reads only the rows you want.' },
+                { none: 'It has to look at every single row.', one: 'This index knows nothing about dates.', two: 'The dates are only sorted inside each customer, so they don\'t help much here.' },
+                { none: 'It has to look at every single row.', one: 'The index sorts customer_id, not the text made from it. No help.', two: 'Same problem: a function around the column.' }
+            ];
+            const X = { none: 'No index', one: '(customer_id)', two: '(customer_id, created_at)' };
+            let q = 0, x = 'none';
+            const lab = make('label', 'pickq', 'SELECT * FROM orders ... '), sel = make('select'), btns = make('div', 'btns'), bars = make('div', 'race'), msg = msgLine();
+            Q.forEach((c, i) => { const o = make('option', '', c[0]); o.value = i; sel.append(o); });
+            sel.onchange = () => { q = +sel.value; draw(); };
+            lab.append(sel);
+            Object.keys(X).forEach(k => btns.append(button(X[k], () => { x = k; draw(); })));
+            const line = (name, n, fast) => { const d = make('div'), i = make('i', fast ? 'fast' : ''); i.style.width = Math.max(0.6, 100 * n / N) + '%'; d.append(make('span', '', name + ': ' + n.toLocaleString('en-US')), i); return d; };
+            const draw = () => {
+                const read = Q[q][2][x];
+                bars.replaceChildren(line('Rows read', read, read < N / 10), line('You need', count(Q[q][1]), true));
+                say(msg, why[q][x], read < N / 10);
+                $$('button', btns).forEach(b => b.setAttribute('aria-pressed', b.textContent === X[x]));
+            };
+            box.append(lab, btns, bars, msg);
+            draw();
+        })();
+
+        // ---------- Game: SQL injection, on the practice database ----------
+        (function () {
+            const box = $('#inject'), form = make('form', 'inj'), input = make('input'), pre = make('pre'), res = make('div', 'res'), btns = make('div', 'btns'), msg = msgLine();
+            input.setAttribute('aria-label', 'Order number');
+            input.value = '101';
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            let safe = false;
+            const modes = { 'Glued together': false, 'With a parameter': true };
+            const run = () => {
+                const v = input.value, head = 'SELECT id, customer_id, status FROM orders\nWHERE customer_id = 1 AND id = ';
+                pre.replaceChildren(head, make('mark', '', safe ? '?' : v), safe ? '\n\n-- value for ?: ' : '', safe ? make('mark', '', v) : '');
+                res.replaceChildren();
+                try {
+                    const r = PracticeDB.shop().run(head + (safe ? '?' : v), safe ? [v] : []).filter(y => y.rows).pop();
+                    if (r) res.append(table(r.cols, r.rows));
+                    const leak = r && r.rows.some(y => y[1] !== 1);
+                    say(msg, leak ? 'Oh no. You see the orders of other customers!' : r && r.rows.length ? 'Only Asha\'s order, as planned.' : 'Nothing found.', !leak);
+                } catch (e) { res.append(make('p', 'err', e.message)); say(msg, safe ? 'The trick is only a strange value now. No SQL, no leak.' : 'The typed text became part of the SQL. That is already a bad sign.', safe); }
+                $$('button', btns).forEach(b => b.setAttribute('aria-pressed', modes[b.textContent] === safe));
+            };
+            Object.keys(modes).forEach(k => btns.append(button(k, () => { safe = modes[k]; run(); })));
+            const go2 = make('button', 'btn', 'Search');
+            form.onsubmit = e => { e.preventDefault(); run(); };
+            form.append(btns, make('p', '', 'Asha searches for order number:'), input, ' ', go2, pre);
+            box.append(form, res, msg);
+            run();
+        })();
+
+        // ---------- Game: the last backpack ----------
+        (function () {
+            const box = $('#lastone'), row = make('div', 'shoprow'), modes = make('div', 'btns'), btns = make('div', 'btns'), msg = msgLine();
+            row.setAttribute('aria-live', 'polite');
+            let safe = false, stock, seen, sold;
+            const who = ['Asha', 'Ravi'];
+            const reset = () => { stock = 1; seen = {}; sold = []; say(msg, safe ? 'Let both of them press Buy.' : 'Let both look at the stock first. Then let both buy.'); draw(); };
+            const look = n => { seen[n] = stock; say(msg, n + ' sees: ' + stock + ' left.'); draw(); };
+            const buy = n => {
+                if (safe) {
+                    if (stock > 0) { stock--; sold.push(n); say(msg, 'UPDATE ... WHERE stock > 0 changed 1 row. ' + n + ' gets it.'); }
+                    else say(msg, 'The UPDATE changed 0 rows. ' + n + ' reads "Sorry, sold out". Nobody is lied to.', true);
+                } else if (seen[n] === undefined) { say(msg, 'The code looks first. Let ' + n + ' look at the stock.'); return; }
+                else if (seen[n] < 1) say(msg, n + ' saw 0, so no sale. This time it went well, by luck.');
+                else { stock = seen[n] - 1; sold.push(n); say(msg, sold.length > 1 ? 'Sold twice! ' + n + '\'s code still believed the old number.' : n + ' saw ' + seen[n] + ', so the code sells it and saves stock = ' + stock + '.'); }
+                draw();
+            };
+            const cell = (t, v, c) => { const d = make('div', c); d.append(make('b', '', t), make('span', 'big', v)); return d; };
+            const draw = () => {
+                row.replaceChildren(cell('Stock', stock), cell('Sold', sold.length, sold.length > 1 ? 'bad' : sold.length ? 'good' : ''), cell('Happy customers', Math.min(1, sold.length)));
+                btns.replaceChildren(...(safe ? [] : who.map(n => button(n + ' looks', () => look(n)))), ...who.map(n => { const b = button(n + ' buys', () => buy(n)); b.disabled = sold.includes(n); return b; }), button('Start again', reset));
+                $$('button', modes).forEach((b, i) => b.setAttribute('aria-pressed', !!i === safe));
+            };
+            modes.append(button('Look, then buy', () => { safe = false; reset(); }), button('One safe UPDATE', () => { safe = true; reset(); }));
+            box.append(modes, row, btns, msg);
+            reset();
+        })();
+
+        // ---------- Help: search ----------
+        $('#find').oninput = e => {
+            const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+            const cards = $$('#fix .card');
+            cards.forEach(c => { const t = c.textContent.toLowerCase(); c.hidden = !words.every(w => t.includes(w)); });
+            $('#none').hidden = cards.some(c => !c.hidden);
+        };
+
+        // ---------- Interview cards ----------
+        (function () {
+            const all = $$('#qalist details').map(d => [$('summary', d).textContent, $('p', d).textContent]);
+            const box = $('#cards');
+            box.className = 'flash';
+            let list;
+            const draw = turned => {
+                box.replaceChildren();
+                if (!list.length) { box.append(make('h2', '', 'You know them all. Go get that job!'), start('Again')); return; }
+                box.append(make('p', 'left', list.length + (list.length === 1 ? ' card' : ' cards') + ' left'), make('h2', '', list[0][0]));
+                const b = make('div', 'btns');
+                if (!turned) b.append(button('Turn the card', () => draw(true)));
+                else {
+                    box.append(make('p', '', list[0][1]));
+                    b.append(button('I knew it', () => { list.shift(); draw(); }), button('Ask me again later', () => { list.push(list.shift()); draw(); }));
+                }
+                box.append(b);
+                if (box.dataset.on) $('button', b).focus({ preventScroll: true });
+                box.dataset.on = '1';
+            };
+            const start = t => { const b = make('div', 'btns'); b.append(button(t, () => { list = [...all]; draw(); })); return b; };
+            list = [...all];
+            draw();
+            $('#showall').onclick = e => { const h = $('#qalist').hidden = !$('#qalist').hidden; e.target.textContent = h ? 'Show all questions as a list' : 'Hide the list'; e.target.setAttribute('aria-expanded', !h); };
+        })();
+
+        // ---------- Cheat sheet ----------
+        $$('.cheat button').forEach(b => b.onclick = () => {
+            if (b.closest('.hide') && !b.classList.contains('seen')) { b.classList.add('seen'); b.removeAttribute('aria-label'); } else copyText(b.textContent);
+        });
+        $('#testme').onclick = e => {
+            const on = e.target.getAttribute('aria-pressed') !== 'true';
+            e.target.setAttribute('aria-pressed', on);
+            e.target.textContent = on ? 'Show the queries' : 'Test me: hide the queries';
+            $$('.cheat').forEach(c => c.classList.toggle('hide', on));
+            $$('.cheat button').forEach(b => { b.classList.remove('seen'); if (on) b.setAttribute('aria-label', 'Hidden query. Click to show it.'); else b.removeAttribute('aria-label'); });
+        };
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

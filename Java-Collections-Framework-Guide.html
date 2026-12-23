@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-col">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Java Collections Framework - Complete Guide</title>
+    <title>Java Collections Framework - Complete Guide</title>
     <style>
         :root {
             --primary-color: #8e44ad;
@@ -363,13 +363,21 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header" id="top">
-            <h1>📚 Java Collections Framework - Complete Guide</h1>
-            <p>Comprehensive guide to Java Collections Framework with practical examples and detailed explanations.</p>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Collections: pick the right box</h1>
+                <p>Lists, sets and maps, and how not to pick the wrong one.</p>
+            </div>
+            <div class="hero-art" data-hero="col" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <div class="content">
 
@@ -378,6 +386,15 @@
                 <h3>Collections Hierarchy</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Meanwhile, at the office... <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>I need to keep a list of test users. I'll just use an ArrayList. I always do.</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Do you need each user once? Sorted? Found by email? From many threads?</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>...why is the cat asking good questions?</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Because picking the wrong collection is how slow test suites are born.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> In order, repeats allowed: List. No repeats: Set. Look up by key: Map. First come, first served: Queue.</div>
+
                 <h4>Collections Framework Structure</h4>
 <div class="code-block-text"><pre><code>
 Collection (Interface)
@@ -410,6 +427,16 @@ Map (Interface) - Key-value pairs, not part of Collection
                 <h3>List Implementations</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small>ArrayList vs LinkedList</small></h4>
+<div class="say"><div class="face" data-who="ArrayList" data-n="0">ArrayList</div><p>Seat number 500? Straight there. All my seats are numbered.</p></div>
+<div class="say r"><div class="face" data-who="LinkedList" data-n="1">LinkedList</div><p>I'm a treasure hunt. Each person tells you where the next one is.</p></div>
+<div class="say"><div class="face" data-who="ArrayList" data-n="0">ArrayList</div><p>So to reach number 500...</p></div>
+<div class="say r"><div class="face" data-who="LinkedList" data-n="1">LinkedList</div><p>...you ask hundreds of people. But adding at the front is instant!</p></div>
+<div class="say"><div class="face" data-who="ArrayList" data-n="0">ArrayList</div><p>How often does anyone do that?</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Not sure? ArrayList. It is right almost every time.</div>
+
                 <h4>ArrayList - Most Used in Test Automation</h4>
 <h5>When to Use:</h5>
 <ul>
@@ -571,6 +598,15 @@ public class TestStepManager {
                 <h3>Set Implementations</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>At the door of the Set club <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>One ticket for "admin@test.com", please.</p></div>
+<div class="say r"><div class="face" data-who="HashSet" data-n="1">HashSet</div><p>Already inside. No twins allowed. <code>add()</code> returns false.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>And where is he sitting?</p></div>
+<div class="say r"><div class="face" data-who="HashSet" data-n="1">HashSet</div><p>No idea. I don't do order. Ask LinkedHashSet for arrival order, or TreeSet for sorted order.</p></div>
+</div>
+
+<div class="scene pencil"><h4>Your turn</h4><p>You add "b", "a", "c", "a" to a TreeSet, and print it. What do you see?</p><p class="ans">[a, b, c]. Sorted, and the second "a" was turned away.</p></div>
+
                 <h4>HashSet - Unique Test Data</h4>
 <h5>When to Use:</h5>
 <ul>
@@ -751,6 +787,15 @@ public class OrderedTestManager {
                 <h3>Map Implementations</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>A day in the life of a HashMap <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>Give me the value for "timeout".</p></div>
+<div class="say r"><div class="face" data-who="HashMap" data-n="1">HashMap</div><p>I turn "timeout" into a number with <code>hashCode()</code>. That number picks the box.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>What if two keys land in the same box?</p></div>
+<div class="say r"><div class="face" data-who="HashMap" data-n="1">HashMap</div><p>Then I check each one with <code>equals()</code>. That's why the two methods must agree.</p></div>
+</div>
+
+<div class="scene silly"><h4>You may be wondering</h4><dl><dt>Can a HashMap have a null key?</dt><dd>Yes, one. ConcurrentHashMap allows no null at all, and TreeMap with natural order refuses null keys.</dd><dt>Is a Map a Collection?</dt><dd>It is part of the framework, but it does not extend the Collection interface.</dd></dl></div>
+
                 <h4>HashMap - Configuration & Test Data Storage</h4>
 <h5>When to Use:</h5>
 <ul>
@@ -982,6 +1027,8 @@ public class SortedConfigManager {
                 <h3>Performance Comparison</h3>
             </div>
             <div class="section-body">
+<div class="scene pencil"><h4>Your turn</h4><p>You check <code>contains()</code> a million times. List or HashSet?</p><p class="ans">HashSet. A list checks items one by one, O(n). A HashSet jumps to the right box, about O(1).</p></div>
+
                 <h4>Time Complexity Summary</h4>
 <div class="content-table-wrapper">
     <table class="content-table">
@@ -1009,6 +1056,13 @@ public class SortedConfigManager {
                 <h3>Thread Safety Summary</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Two threads, one HashMap <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>My parallel tests lose results. Only sometimes. Only on Fridays.</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p>Two threads wrote to the same plain HashMap at the same time.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>So I put a lock around everything?</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p>Or use ConcurrentHashMap. It lets many threads work without locking the whole map.</p></div>
+</div>
+
                 <h4>Thread-Safe Collections</h4>
 <ul>
 <li><strong>Vector</strong> (legacy, use ArrayList instead)</li>
@@ -1035,6 +1089,8 @@ CopyOnWriteArrayList&lt;String&gt; cowList = new CopyOnWriteArrayList&lt;&gt;();
                 <h3>Best Practices for SDET/QA</h3>
             </div>
             <div class="section-body">
+<div class="sticky"><b>Stick this on your monitor:</b> Write <code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code> and not <code>ArrayList&lt;String&gt; names</code>. Then you can change your mind later.</div>
+
                 <h4>1. Choose Right Collection Based on Use Case</h4>
 <div class="code-block-java"><pre><code>
 // For test data with frequent random access
@@ -1133,6 +1189,13 @@ testResults.clear(); // Help GC
                 <h3>Common Pitfalls to Avoid</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>The case of the exploding loop <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>I loop over the list, and remove the failed tests as I go. Then: boom!</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p><code>ConcurrentModificationException</code>. You sawed off the branch you were sitting on.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>So how do I remove things?</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p><code>list.removeIf(t -&gt; t.failed())</code>, or the iterator's own <code>remove()</code>.</p></div>
+</div>
+
                 <h4>1. Modifying Collection During Iteration</h4>
 <div class="code-block-java"><pre><code>
 // ❌ Wrong - ConcurrentModificationException
@@ -1206,6 +1269,8 @@ for (int i = 0; i &lt; 1000; i++) {
                 <h3>Interview Questions & Answers</h3>
             </div>
             <div class="section-body">
+<div class="scene pencil guest"><h4>Mystery guest <small>Who is talking?</small></h4><script type="application/json">[["I keep things in the order they arrived, and refuse twins.", "LinkedHashSet"], ["Ask me for item 500 and I go straight there.", "ArrayList"], ["I keep my keys sorted, all the time.", "TreeMap"], ["Many threads can use me at once.", "ConcurrentHashMap"], ["I'm fast, I hate twins, and I don't remember any order.", "HashSet"], ["Give me a key and I give you a value. No order promised.", "HashMap"]]</script></div>
+
                 <h4>Q1: Explain the difference between ArrayList and LinkedList with examples.</h4>
 <h5>Answer:</h5>
 <p>ArrayList uses a resizable array internally, while LinkedList uses a doubly-linked list structure. </p>
@@ -1714,5 +1779,6 @@ results.trimToSize(); // Reduce memory footprint
             }
         });
     </script>
+    <script src="theme.js"></script>
 </body>
 </html>

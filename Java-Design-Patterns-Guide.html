@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-pat">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎨 Java Design Patterns - Complete Guide</title>
+    <title>Java Design Patterns - Complete Guide</title>
     <style>
         :root {
             --primary-color: #e67e22;
@@ -363,22 +363,44 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header" id="top">
-            <h1>🎨 Java Design Patterns - Complete Guide</h1>
-            <p>Master essential design patterns with practical examples and implementation details.</p>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Patterns: good answers to old problems</h1>
+                <p>Nine patterns that test engineers really use, explained by the patterns themselves.</p>
+            </div>
+            <div class="hero-art" data-hero="pat" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <div class="content">
 
         <div class="content-section">
             <div class="section-header">
-                <h3>Test Automation Framework Patterns {#framework-patterns}</h3>
+                <h3>Test Automation Framework Patterns</h3>
             </div>
             <div class="section-body">
-                <h4>1. 🌐 WebDriver Singleton Pattern</h4>
+                
+<div class="scene"><h4>Why do we need patterns? <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I copied the browser setup code into 40 test classes. It works!</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>And when Chrome changes one setting?</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I change it in 40 pla... oh.</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Patterns are just good answers to problems that everybody has. Let's meet them.</p></div>
+</div>
+<h4>1. WebDriver Singleton Pattern</h4>
+<div class="scene"><h4>Singleton <small>"There can be only one"</small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>Every test opened its own browser. My laptop sounds like a plane.</p></div>
+<div class="say r"><div class="face" data-who="Singleton" data-n="1">Singleton</div><p>Ask me for the driver. The first time, I create it. After that, you get the same one.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>And with parallel tests?</p></div>
+<div class="say r"><div class="face" data-who="Singleton" data-n="1">Singleton</div><p>Then sharing me is a disaster. Give each thread its own driver with <code>ThreadLocal</code>.</p></div>
+</div>
+
 <p><strong>Problem</strong>: Multiple WebDriver instances cause conflicts <strong>Solution</strong>: Single WebDriver instance throughout test execution </p>
 <div class="code-block-java"><pre><code>
 public class WebDriverManager {
@@ -414,7 +436,14 @@ public class WebDriverManager {
 <li><span class="cross-mark">❌</span> Difficult to test in parallel</li>
 <li><strong>Alternative</strong>: ThreadLocal for parallel execution</li>
 </ul>
-<h4>2. 🏭 Browser Factory Pattern</h4>
+<h4>2. Browser Factory Pattern</h4>
+<div class="scene"><h4>Factory <small>"Tell me what, not how"</small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I need a browser.</p></div>
+<div class="say r"><div class="face" data-who="Factory" data-n="1">Factory</div><p>Chrome, Firefox or Edge? Just say the name.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Don't I need <code>new ChromeDriver(options...)</code>?</p></div>
+<div class="say r"><div class="face" data-who="Factory" data-n="1">Factory</div><p>That's my job. You order the pizza. You don't enter the kitchen.</p></div>
+</div>
+
 <p><strong>Problem</strong>: Hard-coded browser initialization <strong>Solution</strong>: Dynamic browser creation based on configuration </p>
 <div class="code-block-java"><pre><code>
 public class BrowserFactory {
@@ -445,7 +474,14 @@ public class BrowserFactory {
 <li><span class="check-mark">✅</span> Centralized browser setup</li>
 <li><span class="check-mark">✅</span> Environment-specific configurations</li>
 </ul>
-<h4>3. 🏗️ Test Builder Pattern</h4>
+<h4>3. Test Builder Pattern</h4>
+<div class="scene"><h4>Builder <small>"One step at a time"</small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p><code>new User("Asha", null, null, true, false, null, 3)</code>. What was the third null?</p></div>
+<div class="say r"><div class="face" data-who="Builder" data-n="1">Builder</div><p>Try me: <code>.name("Asha").active(true).retries(3).build()</code>.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>I can read that!</p></div>
+<div class="say r"><div class="face" data-who="Builder" data-n="1">Builder</div><p>And you only mention what you need.</p></div>
+</div>
+
 <p><strong>Problem</strong>: Complex test setup with many optional parameters <strong>Solution</strong>: Fluent API for test creation </p>
 <div class="code-block-java"><pre><code>
 public class TestCaseBuilder {
@@ -497,7 +533,14 @@ TestCase loginTest = new TestCaseBuilder()
     .setPriority(1)
     .build();
 </code></pre></div>
-<h4>4. 📄 Page Object Model (Enhanced)</h4>
+<h4>4. Page Object Model (Enhanced)</h4>
+<div class="scene"><h4>Page Object <small>"One page, one class"</small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>The login button changed its id. 60 tests are red.</p></div>
+<div class="say r"><div class="face" data-who="Page Object" data-n="1">Page Object</div><p>If only I knew the id, you would fix one line.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>So tests say <code>loginPage.login(user)</code>...</p></div>
+<div class="say r"><div class="face" data-who="Page Object" data-n="1">Page Object</div><p>...and never see a locator again.</p></div>
+</div>
+
 <p><strong>Problem</strong>: UI elements scattered across test code <strong>Solution</strong>: Centralized page element management </p>
 <div class="code-block-java"><pre><code>
 // Base Page Class
@@ -547,7 +590,14 @@ public class LoginPage extends BasePage {
     }
 }
 </code></pre></div>
-<h4>5. 🎯 Strategy Pattern for Test Execution</h4>
+<h4>5. Strategy Pattern for Test Execution</h4>
+<div class="scene"><h4>Strategy <small>"Swap the plan"</small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>My method has if smoke, else if regression, else if parallel...</p></div>
+<div class="say r"><div class="face" data-who="Strategy" data-n="1">Strategy</div><p>Make each one a class with the same method. Then plug in the one you want.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>And when the boss invents a new type?</p></div>
+<div class="say r"><div class="face" data-who="Strategy" data-n="1">Strategy</div><p>Add a class. Touch nothing else.</p></div>
+</div>
+
 <p><strong>Problem</strong>: Different test execution strategies (sequential, parallel, distributed) <strong>Solution</strong>: Interchangeable execution strategies </p>
 <div class="code-block-java"><pre><code>
 // Strategy Interface
@@ -587,7 +637,14 @@ TestRunner runner = new TestRunner();
 runner.setStrategy(new ParallelExecution());
 runner.runTests(testSuite);
 </code></pre></div>
-<h4>6. 👁️ Observer Pattern for Test Reporting</h4>
+<h4>6. Observer Pattern for Test Reporting</h4>
+<div class="scene"><h4>Observer <small>"Tell me when it happens"</small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>When a test fails, I must call the report, then the chat message, then the screenshot...</p></div>
+<div class="say r"><div class="face" data-who="Observer" data-n="1">Observer</div><p>Just shout "Test failed!" Everyone who signed up will hear it.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>The test doesn't know who is listening?</p></div>
+<div class="say r"><div class="face" data-who="Observer" data-n="1">Observer</div><p>No, and that's the beauty. Like people who follow you online.</p></div>
+</div>
+
 <p><strong>Problem</strong>: Multiple reporting systems need test results <strong>Solution</strong>: Observer pattern for result notification </p>
 <div class="code-block-java"><pre><code>
 // Observer Interface
@@ -647,17 +704,18 @@ public class TestExecutionManager {
     }
 }
 </code></pre></div>
-<p>--- </p>
             </div>
         </div>
         
 
         <div class="content-section">
             <div class="section-header">
-                <h3>Core Patterns with QA Examples {#core-patterns}</h3>
+                <h3>Core Patterns with QA Examples</h3>
             </div>
             <div class="section-body">
-                <h4>🏭 Factory Pattern - Test Data Creation</h4>
+                <h4>Factory Pattern - Test Data Creation</h4>
+<div class="scene pencil"><h4>Your turn</h4><p>Your tests need an admin, a guest and a blocked user. What does the factory save you from?</p><p class="ans">From repeating the setup in every test. If a user gets a new required field, you change one place.</p></div>
+
 <div class="code-block-java"><pre><code>
 public class TestDataFactory {
     public static User createUser(String userType) {
@@ -684,7 +742,14 @@ public class TestDataFactory {
     }
 }
 </code></pre></div>
-<h4>🔧 Command Pattern - Test Actions</h4>
+<h4>Command Pattern - Test Actions</h4>
+<div class="scene"><h4>Command <small>"Write it on a card"</small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>Click, type, click. How can I replay or undo steps?</p></div>
+<div class="say r"><div class="face" data-who="Command" data-n="1">Command</div><p>Write each step on a card, with <code>execute()</code> and maybe <code>undo()</code>.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>Like orders in a restaurant kitchen!</p></div>
+<div class="say r"><div class="face" data-who="Command" data-n="1">Command</div><p>Exactly. Cards can wait in a line, be logged, or be repeated.</p></div>
+</div>
+
 <div class="code-block-java"><pre><code>
 // Command Interface
 public interface TestAction {
@@ -755,7 +820,14 @@ public class TestActionManager {
     }
 }
 </code></pre></div>
-<h4>📋 Template Method - Test Execution Workflow</h4>
+<h4>Template Method - Test Execution Workflow</h4>
+<div class="scene"><h4>Template Method <small>"Same recipe, your filling"</small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Every test: open, log in, do something, log out, close.</p></div>
+<div class="say r"><div class="face" data-who="Template Method" data-n="1">Template Method</div><p>I keep the recipe. You only write the "do something" part.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Can I skip the closing part?</p></div>
+<div class="say r"><div class="face" data-who="Template Method" data-n="1">Template Method</div><p>No. My recipe is <code>final</code>.</p></div>
+</div>
+
 <div class="code-block-java"><pre><code>
 public abstract class BaseTest {
     // Template method
@@ -795,17 +867,16 @@ public class LoginTest extends BaseTest {
     }
 }
 </code></pre></div>
-<p>--- </p>
             </div>
         </div>
         
 
         <div class="content-section">
             <div class="section-header">
-                <h3>Pattern Implementation Cheat Sheet {#cheat-sheet}</h3>
+                <h3>Pattern Implementation Cheat Sheet</h3>
             </div>
             <div class="section-body">
-                <h4>🚀 Quick Implementation Guide</h4>
+                <h4>Quick Implementation Guide</h4>
 <div class="content-table-wrapper">
     <table class="content-table">
 <thead><tr><th>Pattern</th><th>When to Use</th><th>SDET Example</th><th>Code Template</th></tr></thead><tbody>
@@ -820,7 +891,7 @@ public class LoginTest extends BaseTest {
 </tbody></table>
 </div>
 
-<h4>🎯 Pattern Selection for Common SDET Scenarios</h4>
+<h4>Pattern Selection for Common SDET Scenarios</h4>
 <div class="content-table-wrapper">
     <table class="content-table">
 <thead><tr><th>Scenario</th><th>Recommended Pattern</th><th>Why?</th></tr></thead><tbody>
@@ -834,17 +905,18 @@ public class LoginTest extends BaseTest {
 </tbody></table>
 </div>
 
-<p>--- </p>
             </div>
         </div>
         
 
         <div class="content-section">
             <div class="section-header">
-                <h3>Interview Q&A {#interview-qa}</h3>
+                <h3>Interview Q&A</h3>
             </div>
             <div class="section-body">
-                <h4>🎤 Top SDET Design Pattern Interview Questions</h4>
+<div class="scene pencil guest"><h4>Mystery guest <small>Who is talking?</small></h4><script type="application/json">[["There is only one of me, and everybody shares it.", "Singleton"], ["Tell me the name, and I create the right object for you.", "Factory"], ["You build me step by step, and finish with build().", "Builder"], ["If a locator changes, you fix it in me, once.", "Page Object"], ["Swap me while running, and the work is done another way.", "Strategy"], ["I shout, and everyone who signed up hears it.", "Observer"], ["I'm an action on a card. Run me, log me, undo me.", "Command"], ["I keep the recipe. You fill in one step.", "Template Method"]]</script></div>
+
+                <h4>Top SDET Design Pattern Interview Questions</h4>
 <h5>Q1: How would you implement WebDriver using Singleton pattern? What are the pros and cons?</h5>
 <h5>A:</h5>
 <div class="code-block-java"><pre><code>
@@ -864,7 +936,6 @@ public class WebDriverManager {
 }
 </code></pre></div>
 <p><strong>Pros:</strong> Single browser instance, memory efficient <strong>Cons:</strong> Parallel execution issues, testing difficulties <strong>Solution:</strong> Use ThreadLocal for parallel execution </p>
-<p>--- </p>
 <h5>Q2: Explain Factory pattern in test automation with example.</h5>
 <p><strong>A:</strong> Factory creates objects without specifying exact classes. </p>
 <div class="code-block-java"><pre><code>
@@ -879,7 +950,6 @@ public class BrowserFactory {
 }
 </code></pre></div>
 <p><strong>Benefits:</strong> Easy browser switching, centralized configuration, maintainable code </p>
-<p>--- </p>
 <h5>Q3: How does Page Object Model relate to design patterns?</h5>
 <p><strong>A:</strong> POM combines multiple patterns: </p>
 <ul>
@@ -888,7 +958,6 @@ public class BrowserFactory {
 <li><strong>Builder</strong>: Complex page setup</li>
 <li><strong>Template Method</strong>: Common page operations</li>
 </ul>
-<p>--- </p>
 <h5>Q4: When would you NOT use design patterns in test automation?</h5>
 <h5>A:</h5>
 <ul>
@@ -898,7 +967,6 @@ public class BrowserFactory {
 <li>When team lacks pattern knowledge</li>
 <li>Performance-critical scenarios where patterns add overhead</li>
 </ul>
-<p>--- </p>
 <h5>Q5: Explain Observer pattern for test reporting.</h5>
 <p><strong>A:</strong> Multiple reporters observe test execution: </p>
 <div class="code-block-java"><pre><code>
@@ -915,17 +983,16 @@ public class TestManager {
     }
 }
 </code></pre></div>
-<p>--- </p>
             </div>
         </div>
         
 
         <div class="content-section">
             <div class="section-header">
-                <h3>Real Framework Examples {#real-examples}</h3>
+                <h3>Real Framework Examples</h3>
             </div>
             <div class="section-body">
-                <h4>🔧 Selenium Framework with Design Patterns</h4>
+                <h4>Selenium Framework with Design Patterns</h4>
 <div class="code-block-java"><pre><code>
 // Complete framework structure
 public class AutomationFramework {
@@ -991,7 +1058,7 @@ public class AutomationFramework {
     }
 }
 </code></pre></div>
-<h4>🏗️ TestNG Integration Example</h4>
+<h4>TestNG Integration Example</h4>
 <div class="code-block-java"><pre><code>
 public class BaseTest {
     protected TestConfig config;
@@ -1013,19 +1080,18 @@ public class BaseTest {
     }
 }
 </code></pre></div>
-<p>--- </p>
             </div>
         </div>
         
 
         <div class="content-section">
             <div class="section-header">
-                <h3>📚 Key Takeaways for SDET/QA</h3>
+                <h3>Key Takeaways for SDET/QA</h3>
             </div>
             <div class="section-body">
                 <h4><span class="check-mark">✅</span> Must Remember Points:</h4>
 <p>1. <strong>Singleton + ThreadLocal</strong> = Parallel execution support 2. <strong>Factory Pattern</strong> = Easy browser/data switching 3. <strong>Builder Pattern</strong> = Complex test object creation 4. <strong>Page Object Model</strong> = UI automation standard 5. <strong>Observer Pattern</strong> = Multi-reporter support 6. <strong>Strategy Pattern</strong> = Flexible test execution </p>
-<h4>🚨 Common Pitfalls:</h4>
+<h4>Common Pitfalls:</h4>
 <p>1. <strong>Over-engineering</strong> simple test scripts 2. <strong>Singleton without ThreadLocal</strong> in parallel execution 3. <strong>Hard-coded values</strong> instead of Factory pattern 4. <strong>Tight coupling</strong> between test layers 5. <strong>Not considering maintenance</strong> when choosing patterns </p>
             </div>
         </div>
@@ -1052,5 +1118,6 @@ public class BaseTest {
             }
         });
     </script>
+    <script src="theme.js"></script>
 </body>
 </html>

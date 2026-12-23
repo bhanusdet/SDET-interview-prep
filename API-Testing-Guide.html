@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" class="sk t-api">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Testing - Last-Minute Interview Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 45px 0; text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 10px; }
+        .header p { font-size: 1.15rem; max-width: 640px; margin: 0 auto; }
+        .header a { color: white; display: inline-block; margin-top: 14px; }
+        .nav-toggle { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; gap: 12px; }
+        .nav-btn { background: #2471a3; color: white; border: none; padding: 11px 24px; border-radius: 25px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: inherit; }
+        .nav-btn:hover { background: #1f618d; }
+        .nav-btn.active { background: #2c3e50; }
+        button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #f39c12; outline-offset: 2px; }
+        .view { display: none; margin-bottom: 50px; }
+        .view.active { display: block; }
+        .intro { max-width: 760px; margin: 0 auto 25px; text-align: center; }
+
+        .learn { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; align-items: start; }
+        .side { position: sticky; top: 15px; background: white; border-radius: 10px; padding: 16px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-height: calc(100vh - 30px); overflow-y: auto; }
+        .side a { display: block; padding: 6px 10px; border-radius: 6px; color: #2c3e50; text-decoration: none; font-size: 0.93rem; }
+        .side a:hover { background: #ecf0f1; }
+        .side a.active { background: #2c3e50; color: white; }
+        .side a.done::after { content: ' ✓'; color: #1e8449; font-weight: bold; }
+        .side a.active.done::after { color: #7dcea0; }
+        .progress { padding: 0 10px 10px; font-size: 0.9rem; color: #555; }
+        .bar { height: 6px; background: #e0e6ed; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+        .bar div { height: 100%; width: 0; background: #27ae60; }
+        .pick { display: none; width: 100%; padding: 12px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; }
+
+        .lesson { display: none; background: white; border-radius: 10px; padding: 35px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .lesson.active { display: block; }
+        .lesson h2 { color: #2c3e50; font-size: 1.9rem; line-height: 1.25; }
+        .lesson .sub { color: #5d6d7e; border-bottom: 3px solid #3498db; padding-bottom: 12px; margin-bottom: 20px; }
+        .lesson h3 { color: #2c3e50; font-size: 1.25rem; margin: 30px 0 10px; }
+        .lesson > p, .lesson > ul { max-width: 74ch; margin-bottom: 14px; }
+        .lesson ul { padding-left: 22px; }
+        .lesson li { margin-bottom: 6px; }
+        .why { background: #eaf4fb; border-radius: 8px; padding: 14px 18px; }
+        .note, .warn { max-width: 74ch; border-radius: 8px; padding: 13px 18px; margin: 18px 0; }
+        .note { background: #e9f7ef; }
+        .warn { background: #fdedec; }
+        code { background: #ecf0f1; padding: 2px 6px; border-radius: 4px; font-family: Monaco, Consolas, monospace; font-size: 0.86em; color: #a93226; overflow-wrap: break-word; }
+        kbd { border: 1px solid #95a5a6; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-family: inherit; background: white; }
+        details { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 8px; padding: 12px 18px; margin: 12px 0; background: white; }
+        summary { cursor: pointer; font-weight: 600; color: #2c3e50; }
+        details p { margin-top: 10px; }
+
+        .term { position: relative; background: #2c3e50; border-radius: 8px; margin: 14px 0 18px; }
+        .term pre { color: #ecf0f1; padding: 16px 18px; font-family: Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; overflow-x: auto; }
+        .term:not(.plain) pre { padding-top: 40px; }
+        .term .c { color: #ffffff; font-weight: 600; }
+        .term .c::before { content: '$ '; color: #2ecc71; }
+        .term .o { color: #b9c6d0; }
+        .term .r { color: #f8c471; }
+        .copy { position: absolute; top: 8px; right: 8px; background: #46627f; color: white; border: none; border-radius: 5px; padding: 4px 12px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+        .copy:hover { background: #5d7b9a; }
+
+        .scroll { overflow-x: auto; margin: 14px 0 18px; }
+        table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 0.95rem; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e0e6ed; }
+        th { background: #ecf0f1; color: #2c3e50; }
+        td.ok { color: #1e8449; font-weight: 600; }
+        td.bad { color: #c0392b; font-weight: 600; }
+
+        .widget { border: 1px solid #d5dbdb; border-radius: 10px; padding: 18px; margin: 14px 0 18px; }
+        .places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .place { background: #ecf0f1; border-radius: 8px; padding: 12px; text-align: center; font-size: 0.9rem; }
+        .place b { display: block; }
+        .ver { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 15px; background: #616a6b; color: white; font-weight: 600; }
+        .ver.new { background: #1e8449; }
+        .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+        .btns button { background: white; border: 1px solid #2471a3; color: #1f618d; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-size: 0.9rem; font-family: inherit; }
+        .btns button:hover { background: #eaf4fb; }
+        .btns button[aria-pressed="true"] { background: #2471a3; color: white; }
+        .msg { min-height: 3.3em; }
+        .widget svg { width: 100%; min-width: 460px; display: block; }
+
+        .foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 35px; padding-top: 20px; border-top: 1px solid #e0e6ed; }
+        .foot button { background: #2471a3; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-family: inherit; }
+        .foot button:hover { background: #1f618d; }
+        .foot .mark { background: #1e8449; }
+        .foot .mark:hover { background: #196f3d; }
+        .foot button:disabled { visibility: hidden; }
+        .catch { font-size: 0.92rem; color: #555; margin-bottom: 14px; }
+        .catch button { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+        .card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #2c3e50; font-size: 1.12rem; line-height: 1.35; margin-bottom: 8px; }
+        .card .term pre { font-size: 0.8rem; }
+        .card a { color: #1f618d; }
+        .cheat div { padding: 8px 0; border-bottom: 1px solid #ecf0f1; }
+        .cheat div:last-child { border: none; }
+        .cheat button { background: #2c3e50; color: white; border: none; border-radius: 5px; padding: 5px 10px; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+        .cheat button:hover { background: #46627f; }
+        .cheat span { display: block; color: #555; font-size: 0.92rem; margin-top: 3px; }
+        .qa { max-width: 860px; margin: 0 auto; }
+        .qa h2 { color: #2c3e50; font-size: 1.4rem; margin: 30px 0 10px; }
+        .qa details { max-width: none; }
+
+        .term .step { display: block; }
+        .term .step.todo { display: none; }
+        .term .step.now { animation: show 0.25s; }
+        @keyframes show { from { opacity: 0; transform: translateY(4px); } }
+        .term.play pre:empty, .term.play.fresh pre { padding-bottom: 0; }
+        .ask { padding: 4px 18px 16px; }
+        .ask .hint { color: #f8c471; font-size: 0.85rem; margin-bottom: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Monaco, Consolas, monospace; }
+        .ask .hint b { color: #ecf0f1; font-weight: 400; }
+        .ask form { display: flex; gap: 8px; }
+        .ask input { flex: 1; min-width: 0; background: #1f2d3a; border: 1px solid #5d7b9a; border-radius: 6px; color: #fff; padding: 9px 12px; font-family: Monaco, Consolas, monospace; font-size: 0.88rem; }
+        .ask input::placeholder { color: #a9b7c3; }
+        .ask button { background: #1e8449; color: white; border: none; border-radius: 6px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+        .ask button:hover { background: #196f3d; }
+        .ask .all { background: none; padding: 6px 0 0; font-weight: 400; font-size: 0.85rem; color: #d6e4ef; text-decoration: underline; }
+        .ask .all:hover { background: none; }
+        .quiz { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+        .quiz button { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px 14px; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; font: inherit; cursor: pointer; }
+        .quiz button:hover:not(:disabled) { background: #eaf4fb; }
+        .quiz button.good { background: #e9f7ef; border-color: #1e8449; font-weight: 600; }
+        .quiz button.wrong { background: #fdedec; border-color: #c0392b; }
+        .why-ans { margin-top: 10px; }
+        .widget textarea { width: 100%; font-family: Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.6; padding: 12px; border: 1px solid #95a5a6; border-radius: 8px; background: #fdfefe; color: #2c3e50; }
+        .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; }
+        .files div { padding: 8px 10px; border-radius: 6px; background: #eaf4fb; overflow-wrap: anywhere; }
+        .files .off { background: #ecf0f1; color: #616a6b; text-decoration: line-through; }
+        .files small { display: block; font-family: -apple-system, 'Segoe UI', sans-serif; }
+        .win { color: #1e8449; font-weight: 600; }
+        .rows { display: grid; gap: 8px; }
+        .rows div { background: #ecf0f1; border-radius: 8px; padding: 8px 12px; min-height: 46px; }
+        .rows b { display: inline-block; min-width: 190px; font-size: 0.9rem; }
+        .chip { display: inline-block; background: #616a6b; color: white; border-radius: 12px; padding: 2px 10px; margin: 2px; font-size: 0.82rem; }
+        .chip.a { background: #1e8449; } .chip.r { background: #9c640c; }
+        .btns button.good { background: #1e8449; border-color: #1e8449; color: white; } .btns button.wrong { background: #c0392b; border-color: #c0392b; color: white; }
+        .btns button.dim { opacity: 0.45; }
+        .btns button:disabled { cursor: default; }
+        .flash { max-width: 620px; margin: 0 auto 20px; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .flash h2 { color: #2c3e50; font-size: 1.35rem; line-height: 1.35; margin: 10px 0 18px; }
+        .flash .btns { justify-content: center; }
+        .flash p { text-align: left; }
+        .flash .left { text-align: center; color: #555; font-size: 0.92rem; }
+        .search { display: block; width: 100%; max-width: 480px; margin: 0 auto 25px; padding: 12px 16px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 25px; }
+        .link { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+        .cheat.hide button:not(.seen) { color: transparent; }
+        [hidden] { display: none !important; }
+
+        .toast { position: fixed; top: 20px; right: 20px; background: #1e8449; color: white; padding: 10px 20px; border-radius: 5px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 10; }
+        .toast.show { opacity: 1; }
+
+        @media (max-width: 860px) {
+            .learn { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+            .side { position: static; max-height: none; padding: 14px; }
+            .side nav { display: none; }
+            .pick { display: block; }
+            .lesson { padding: 24px 18px; }
+            .header h1 { font-size: 2rem; }
+            .places { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+        @media print { .ask { display: none; } .term .step.todo { display: block; } .side, .nav-toggle, .copy, .foot, .catch { display: none; } .learn { display: block; } }
+
+        .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+        .tools button { padding: 7px 16px; border: 2px solid var(--ink); border-radius: var(--wob); background: white; color: var(--ink); font-weight: 700; font-size: 0.98rem; cursor: pointer; }
+        .tools button:hover { background: var(--mark); }
+        .tools button[aria-pressed="true"] { background: var(--topic); }
+        .tools input { flex: 1 1 200px; min-width: 0; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 8px; background: white; color: var(--ink); font-size: 1rem; }
+        .part { margin-bottom: 44px; scroll-margin-top: 12px; }
+        .part > h2 { font-size: 1.8rem; margin-bottom: 10px; }
+        .q { position: relative; background: white; border: 2.5px solid var(--ink); border-radius: 12px; padding: 16px 20px 14px; margin: 16px 0; }
+        .q.must { border-left: 10px solid var(--topic); }
+        .q h3 { margin: 0 0 6px; padding-right: 96px; font-size: 1.2rem; line-height: 1.35; }
+        .q p { max-width: 74ch; margin: 6px 0; }
+        .q .add { background: var(--tint); border-radius: 8px; padding: 7px 12px; }
+        .q .add b { font-family: var(--hand); }
+        .q .know { position: absolute; top: 14px; right: 14px; padding: 3px 11px; border: 2px solid var(--ink); border-radius: 99px; background: white; color: var(--ink); font: 700 0.88rem var(--hand); cursor: pointer; }
+        .q .know[aria-pressed="true"] { background: #8fdc9f; }
+        .q details { margin-top: 8px; }
+        .q summary { cursor: pointer; font: 700 1rem var(--hand); }
+        .q .term { margin: 8px 0 4px; }
+        .q .turn { display: none; margin-top: 4px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: var(--wob); background: var(--topic); color: var(--ink); font: 700 1rem var(--hand); cursor: pointer; }
+        .quizme .q:not(.open) .ans { display: none; }
+        .quizme .q:not(.open) .turn { display: inline-block; }
+        .wire { white-space: pre-wrap; overflow-wrap: anywhere; background: #23232b; color: #f6f1e0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; font: 0.9rem/1.6 var(--type); }
+        #flash h2, .q h3 { overflow-wrap: anywhere; }
+        .rest { margin-bottom: 40px; } .rest > h2 { margin-bottom: 10px; }
+        #waiter .btns button { min-width: 74px; }
+        .rest form .row { display: grid; grid-template-columns: 120px 1fr 170px; gap: 10px; }
+        .rest select, .rest form input, .rest textarea { width: 100%; min-width: 0; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 8px; background: white; color: var(--ink); font: 0.98rem var(--type); }
+        .rest textarea { display: block; margin: 10px 0; resize: vertical; }
+        .rest .ask { font-size: 1.15rem; margin-bottom: 10px; }
+        @media (max-width: 860px) { .rest form .row { grid-template-columns: 1fr; } .q { padding: 14px 14px 12px; } .q h3 { padding-right: 84px; } }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>API testing: ask the waiter</h1>
+                <p>58 common interview questions with short answers you can say out loud. In a hurry? Read only the 43 must-know ones.</p>
+            </div>
+            <div class="hero-art" data-hero="api" aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="nav-toggle">
+            <button class="nav-btn" data-view="questions">Questions</button>
+            <button class="nav-btn" data-view="cards">Quick cards</button>
+            <button class="nav-btn" data-view="practice">The restaurant</button>
+            <button class="nav-btn" data-view="cheat">Cheat sheet</button>
+        </div>
+
+        <div id="questions" class="view">
+            <div class="learn">
+                <div class="side">
+                    <div class="progress"><span id="count"></span><div class="bar"><div id="fill"></div></div></div>
+                    <select class="pick" id="pick" aria-label="Choose a part"><option value="basics">The basics</option><option value="methods">GET, POST, PUT, DELETE</option><option value="codes">Status codes</option><option value="auth">Login and tokens</option><option value="rest">REST Assured</option><option value="check">What to test</option><option value="tricky">Tricky ones</option><option value="stories">"What would you do if..."</option></select>
+                    <nav aria-label="Parts"><a href="#basics">The basics</a><a href="#methods">GET, POST, PUT, DELETE</a><a href="#codes">Status codes</a><a href="#auth">Login and tokens</a><a href="#rest">REST Assured</a><a href="#check">What to test</a><a href="#tricky">Tricky ones</a><a href="#stories">"What would you do if..."</a></nav>
+                </div>
+                <div>
+                    <div class="tools">
+                        <button id="only" aria-pressed="false">Must-know only</button>
+                        <button id="left" aria-pressed="false">Hide what I know</button>
+                        <button id="quizme" aria-pressed="false">Hide the answers</button>
+                        <input type="search" id="find" placeholder="Search, for example: token" aria-label="Search the questions">
+                    </div>
+                    <p class="intro" id="none" hidden>No questions here. Switch off a filter, or try another word.</p>
+<section class="part" id="basics">
+<h2>The basics</h2>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>So an API is... a waiter?</p></div>
+<article class="q must" data-q="basics-0"><h3>What is an API? Explain it simply.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>It's like a <strong>waiter</strong>. You (the app) don't walk into the kitchen (the server and its database). You give your order to the waiter, and the waiter brings back what the kitchen made, or tells you why not.</p><p class="add"><b>Good to add:</b> API means Application Programming Interface.</p></div></article>
+<article class="q must" data-q="basics-1"><h3>What is API testing, and why do it?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I send requests straight to the API and check the answer: status code, body, headers and time. No browser is needed, so it's <strong>faster</strong>, <strong>more stable</strong>, and it finds bugs before the screen even exists.</p></div></article>
+<article class="q must" data-q="basics-2"><h3>What is REST?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A style for building APIs over HTTP. Everything is a <strong>resource</strong> with its own address, such as <code>/orders/7</code>. The HTTP method says what to do with it. Each request is <strong>stateless</strong>: it brings everything the server needs.</p></div></article>
+<article class="q must" data-q="basics-3"><h3>What are the parts of a request and a response?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>Request:</strong> method, URL, headers, and sometimes a body. <strong>Response:</strong> status code, headers and body.</p><details><summary>Code</summary><div class="term plain"><pre>POST /orders?table=4 HTTP/1.1
+Host: api.example.com
+Authorization: Bearer eyJhbGciOi...
+Content-Type: application/json
+
+{ "dish": "Pizza", "quantity": 2 }</pre></div></details></div></article>
+<article class="q must" data-q="basics-4"><h3>Path parameter or query parameter?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A <strong>path</strong> parameter says <strong>which</strong> one: <code>/orders/7</code>. A <strong>query</strong> parameter filters or sorts: <code>/orders?status=open&amp;page=2</code>.</p></div></article>
+<article class="q" data-q="basics-5"><h3><code>Content-Type</code> or <code>Accept</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>Content-Type</code> says what I am <strong>sending</strong>. <code>Accept</code> says what I want <strong>back</strong>.</p><p class="add"><b>Good to add:</b> A missing <code>Content-Type</code> is a common reason for a 415 or 400.</p></div></article>
+<article class="q" data-q="basics-6"><h3>REST or SOAP?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>REST is a style, usually with JSON, and it's light. SOAP is a strict protocol, always XML, with a contract called WSDL. You still meet SOAP in banks and older systems.</p></div></article>
+<article class="q" data-q="basics-7"><h3>What is GraphQL?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>One address, and the client asks for exactly the fields it needs. In testing, remember: it often answers <strong>200 even with an error</strong>, so check the <code>errors</code> part of the body.</p></div></article>
+</section>
+<section class="part" id="methods">
+<h2>GET, POST, PUT, DELETE</h2>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>GET fish. GET fish. GET fish. See? Always safe.</p></div>
+<article class="q must" data-q="methods-0"><h3>What do the HTTP methods do?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>GET</code> reads. <code>POST</code> creates. <code>PUT</code> replaces the whole thing. <code>PATCH</code> changes a part. <code>DELETE</code> removes.</p><p class="add"><b>Good to add:</b> In the restaurant: show me the menu, take my order, replace my order, no onions please, cancel it.</p></div></article>
+<article class="q must" data-q="methods-1"><h3>PUT or PATCH?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>PUT</code> sends the <strong>complete</strong> object. What I leave out may be lost. <code>PATCH</code> sends <strong>only the change</strong>.</p><details><summary>Code</summary><div class="term plain"><pre>PUT /orders/7
+{ "dish": "Pasta", "quantity": 1, "note": "no cheese" }
+
+PATCH /orders/7
+{ "quantity": 2 }</pre></div></details></div></article>
+<article class="q must" data-q="methods-2"><h3>POST or PUT?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With <code>POST /orders</code>, the <strong>server</strong> chooses the new id. Send it twice, and you get two orders. With <code>PUT /orders/7</code>, I name the address. Send it twice, and there is still only one order 7.</p></div></article>
+<article class="q must" data-q="methods-3"><h3>What does idempotent mean?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Sending the same request many times leaves the server in the <strong>same state</strong> as sending it once. <code>GET</code>, <code>PUT</code> and <code>DELETE</code> are idempotent. <code>POST</code> is not, and <code>PATCH</code> doesn't have to be.</p><p class="add"><b>Good to add:</b> The second DELETE may answer 404. It's still idempotent, because the order is gone either way.</p></div></article>
+<article class="q" data-q="methods-4"><h3>Which methods are safe?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>GET</code>, <code>HEAD</code> and <code>OPTIONS</code>. They only read, and must not change anything.</p></div></article>
+<article class="q" data-q="methods-5"><h3>Can a GET request have a body?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Don't do it. The standard gives it no meaning, and many servers ignore or refuse it. Use query parameters.</p></div></article>
+</section>
+<section class="part" id="codes">
+<h2>Status codes</h2>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>404? I didn't lose it. It was never there.</p></div>
+<article class="q must" data-q="codes-0"><h3>What do the five groups mean?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>1xx</strong> wait. <strong>2xx</strong> it worked. <strong>3xx</strong> look somewhere else. <strong>4xx</strong> you made a mistake. <strong>5xx</strong> we made a mistake.</p></div></article>
+<article class="q must" data-q="codes-1"><h3>401 or 403?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>401:</strong> I don't know who you are. Log in first. <strong>403:</strong> I know who you are, but you are <strong>not allowed</strong>.</p><p class="add"><b>Good to add:</b> The name of 401 is "Unauthorized", but it really means "not authenticated". Interviewers love this.</p></div></article>
+<article class="q must" data-q="codes-2"><h3>200, 201, 202 or 204?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>200</strong> OK, usually with a body. <strong>201</strong> created, often with a <code>Location</code> header. <strong>202</strong> accepted, and the work happens later. <strong>204</strong> done, and there is no body.</p></div></article>
+<article class="q must" data-q="codes-3"><h3>400, 404, 405, 409, 415, 422 or 429?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>400</strong> the request is wrong. <strong>404</strong> not found. <strong>405</strong> this method isn't allowed here. <strong>409</strong> conflict, for example it already exists. <strong>415</strong> wrong format. <strong>422</strong> I can read it, but the values make no sense. <strong>429</strong> too many requests.</p><p class="add"><b>Good to add:</b> Teams use 400 and 422 differently. Check the API's documentation.</p></div></article>
+<article class="q must" data-q="codes-4"><h3>500, 502, 503 or 504?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>500</strong> the server's code broke. <strong>502</strong> a server in the middle got a bad answer. <strong>503</strong> not available now, too busy or under repair. <strong>504</strong> a server in the middle waited too long.</p><p class="add"><b>Good to add:</b> Bad input should never give a 500. If it does, report a bug.</p></div></article>
+<article class="q" data-q="codes-5"><h3>301, 302 or 304?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>301</strong> moved forever. <strong>302</strong> moved for now. <strong>304</strong> nothing changed, use your saved copy.</p></div></article>
+</section>
+<section class="part" id="auth">
+<h2>Login and tokens</h2>
+<div class="say"><div class="face" data-who="bot" data-n="0">Robo</div><p>No wristband, no kitchen tour.</p></div>
+<article class="q must" data-q="auth-0"><h3>Authentication or authorization?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>Authentication:</strong> who are you? <strong>Authorization:</strong> what are you allowed to do? The first one failing gives 401, the second gives 403.</p></div></article>
+<article class="q must" data-q="auth-1"><h3>Which kinds of API login do you know?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>Basic:</strong> user and password in each request. <strong>API key:</strong> a secret for the app. <strong>Bearer token:</strong> a ticket you get after login, often a JWT. <strong>OAuth 2.0:</strong> another service gives out the token, like "Sign in with...".</p><p class="add"><b>Good to add:</b> Basic is only encoded with Base64, not encrypted. It needs HTTPS.</p></div></article>
+<article class="q must" data-q="auth-2"><h3>What is a JWT?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A token in three parts: <strong>header.payload.signature</strong>. The payload holds facts such as the user and the expiry time. Anyone can <strong>read</strong> it, but nobody can change it without breaking the signature.</p><p class="add"><b>Good to add:</b> So never put a password inside a JWT.</p></div></article>
+<article class="q must" data-q="auth-3"><h3>How do you test login on an API?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>No token, wrong token, expired token: all 401. A valid token without the right role: 403. And very important: user A must not open <strong>user B's order</strong> by changing the id.</p><p class="add"><b>Good to add:</b> That last bug is called IDOR or broken object level authorization. Name it, and you score.</p></div></article>
+<article class="q" data-q="auth-4"><h3>How do you handle tokens in your tests?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I get one token by API before the tests, keep it, and put it in a shared request setup. When it's about to expire, I get a new one. Secrets come from environment variables, never from Git.</p></div></article>
+</section>
+<section class="part" id="rest">
+<h2>REST Assured</h2>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>given, when, then. Like a bedtime story.</p></div>
+<article class="q must" data-q="rest-0"><h3>What is REST Assured?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A Java library for testing REST APIs. The test reads like a sentence: <strong>given</strong> the setup, <strong>when</strong> I send the request, <strong>then</strong> I check the answer.</p><details open><summary>Code</summary><div class="term plain"><pre>given()
+    .baseUri("https://api.example.com")
+    .queryParam("type", "pizza")
+.when()
+    .get("/menu")
+.then()
+    .statusCode(200)
+    .contentType(ContentType.JSON)
+    .body("[0].name", equalTo("Margherita"));</pre></div></details></div></article>
+<article class="q must" data-q="rest-1"><h3>Write a POST test.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Set the content type, send the body, check 201 and the fields.</p><details open><summary>Code</summary><div class="term plain"><pre>given()
+    .contentType(ContentType.JSON)
+    .header("Authorization", "Bearer " + token)
+    .body("{ \"dish\": \"Pizza\", \"quantity\": 2 }")
+.when()
+    .post("/orders")
+.then()
+    .statusCode(201)
+    .body("id", notNullValue())
+    .body("quantity", equalTo(2));</pre></div></details></div></article>
+<article class="q must" data-q="rest-2"><h3>How do you take a value from a response?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With <code>extract()</code>. The typical case is <strong>chaining</strong>: create something, take its id, and use it in the next request.</p><details open><summary>Code</summary><div class="term plain"><pre>int id = given()
+        .spec(spec)
+        .body(order)
+    .when()
+        .post("/orders")
+    .then()
+        .statusCode(201)
+        .extract().path("id");
+
+given().spec(spec).pathParam("id", id)
+    .when().get("/orders/{id}")
+    .then().statusCode(200);</pre></div></details></div></article>
+<article class="q must" data-q="rest-3"><h3>How do you avoid repeating the same setup?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With a <strong>RequestSpecification</strong>: address, headers and token in one place. A ResponseSpecification does the same for checks.</p><details open><summary>Code</summary><div class="term plain"><pre>RequestSpecification spec = new RequestSpecBuilder()
+        .setBaseUri("https://api.example.com")
+        .setContentType(ContentType.JSON)
+        .addHeader("Authorization", "Bearer " + token)
+        .build();</pre></div></details></div></article>
+<article class="q must" data-q="rest-4"><h3>How do you send and read Java objects?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I use a small class, a <strong>POJO</strong>. Turning the object into JSON is <strong>serialization</strong>. The way back is <strong>deserialization</strong>. REST Assured does both when Jackson or Gson is in the project.</p><details open><summary>Code</summary><div class="term plain"><pre>record Order(String dish, int quantity) { }
+
+Order saved = given()
+        .contentType(ContentType.JSON)
+        .body(new Order("Pizza", 2))
+    .when()
+        .post("/orders")
+    .then()
+        .statusCode(201)
+        .extract().as(Order.class);
+
+assertEquals(saved.dish(), "Pizza");</pre></div></details></div></article>
+<article class="q must" data-q="rest-5"><h3>What is JSON schema validation?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>It checks the <strong>shape</strong> of the answer: which fields are there, and which type they have. One line catches a missing or renamed field.</p><p class="add"><b>Good to add:</b> It needs the extra library <code>json-schema-validator</code>.</p><details open><summary>Code</summary><div class="term plain"><pre>given().spec(spec)
+    .when().get("/orders/7")
+    .then().body(matchesJsonSchemaInClasspath("order-schema.json"));</pre></div></details></div></article>
+<article class="q must" data-q="rest-6"><h3>How do you check lists and nested fields?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With a path: dots go deeper, <code>[0]</code> is the first one, and <code>find</code> or <code>findAll</code> search.</p><details open><summary>Code</summary><div class="term plain"><pre>given().spec(spec)
+    .when().get("/menu")
+    .then()
+    .body("size()", greaterThan(0))
+    .body("name", hasItem("Margherita"))
+    .body("[0].price.amount", equalTo(300))
+    .body("find { it.name == 'Tiramisu' }.vegetarian", equalTo(true))
+    .body("findAll { it.price.amount &gt; 200 }.size()", equalTo(2));</pre></div></details></div></article>
+<article class="q" data-q="rest-7"><h3>How do you see what was sent and received?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>log().all()</code> prints it. In real projects I use <code>log().ifValidationFails()</code>, so only failed tests make noise.</p><p class="add"><b>Good to add:</b> Hide tokens in the logs. REST Assured can blacklist headers.</p><details open><summary>Code</summary><div class="term plain"><pre>given().log().ifValidationFails().spec(spec)
+    .when().get("/orders/7")
+    .then().log().ifValidationFails().statusCode(200);</pre></div></details></div></article>
+<article class="q" data-q="rest-8"><h3>How do you test response time and file upload?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>time(lessThan(...))</code> checks the time in milliseconds. <code>multiPart</code> sends a file.</p><p class="add"><b>Good to add:</b> One slow answer is not a performance test. For that, use JMeter, Gatling or k6.</p><details open><summary>Code</summary><div class="term plain"><pre>given().spec(spec)
+    .when().get("/menu")
+    .then().time(lessThan(2000L));
+
+given().multiPart("photo", new File("src/test/resources/pizza.png"))
+    .when().post("/menu/1/photo")
+    .then().statusCode(201);</pre></div></details></div></article>
+</section>
+<section class="part" id="check">
+<h2>What to test</h2>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>I order minus one fish. What happens?</p></div>
+<article class="q must" data-q="check-0"><h3>What do you check for one endpoint?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Status code, body values, <strong>schema</strong>, headers, response time, and that the data was <strong>really saved</strong>. Then the bad cases: missing field, wrong type, empty, too long, no token, wrong role, unknown id.</p></div></article>
+<article class="q must" data-q="check-1"><h3>Give me test cases for <code>POST /orders</code>.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Valid order: 201, and <code>GET</code> finds it. No dish: 400. Quantity 0, -1, "two", or very large: 400. Unknown dish: an error, not 500. No token: 401. Sent twice: two orders, or one with an idempotency key? And the price comes from the <strong>server</strong>, not from my request.</p></div></article>
+<article class="q must" data-q="check-2"><h3>How do you check that it was really saved?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I read it back with <code>GET</code>, or look in the database with SQL. A 201 alone proves only that the server <strong>says</strong> so.</p></div></article>
+<article class="q must" data-q="check-3"><h3>What is an idempotency key?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A unique id that the client sends with a <code>POST</code>. If the network breaks and the client tries again, the server sees the same key and doesn't create a second order or payment.</p></div></article>
+<article class="q" data-q="check-4"><h3>How do you test pagination?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>First page, last page, a page after the last one, page 0 or -1, and a huge page size. No item may be missing or appear twice, and the total must be right.</p></div></article>
+<article class="q" data-q="check-5"><h3>Mock, stub or contract test?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A <strong>stub</strong> gives fixed answers. A <strong>mock</strong> also checks how it was called. Tools like WireMock play a service that is slow or not ready. A <strong>contract test</strong>, for example with Pact, checks that two services still agree on the format.</p></div></article>
+</section>
+<section class="part" id="tricky">
+<h2>Tricky ones</h2>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>The soup is there. The spoon is there. Why can't I eat?</p></div>
+<article class="q must" data-q="tricky-0"><h3>It works in Postman, but fails in the browser. Why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Most likely <strong>CORS</strong>. A page from one site calls an API on another site, and the browser asks the API: is this page allowed? If the API doesn't say yes, the browser blocks the answer. Postman never asks.</p><p class="add"><b>Good to add:</b> The fix is on the server: the header <code>Access-Control-Allow-Origin</code>. Other reasons: a missing cookie, or HTTP called from an HTTPS page.</p><details><summary>Code</summary><div class="term plain"><pre>Access to fetch at 'https://api.example.com/menu' from origin
+'https://shop.example.com' has been blocked by CORS policy</pre></div></details></div></article>
+<article class="q must" data-q="tricky-1"><h3>The price is 12.5, but <code>equalTo(12.5)</code> fails. Why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>REST Assured reads decimal numbers as <strong>float</strong>, and <code>12.5</code> in Java is a <strong>double</strong>. So I compare with <code>12.5f</code>.</p><p class="add"><b>Good to add:</b> For money, tell it to use BigDecimal. It's exact.</p><details><summary>Code</summary><div class="term plain"><pre>// simple
+given().spec(spec).get("/menu/1").then().body("price", equalTo(12.5f));
+
+// exact, better for money
+given().spec(spec)
+    .config(config().jsonConfig(jsonConfig().numberReturnType(NumberReturnType.BIG_DECIMAL)))
+    .get("/menu/1")
+    .then().body("price", comparesEqualTo(new BigDecimal("12.5")));</pre></div></details></div></article>
+<article class="q must" data-q="tricky-2"><h3>Your token expires in the middle of the test run. What do you do?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I keep the token in <strong>one place</strong>, together with its end time. Every request asks that place. Shortly before the end, it gets a new one.</p><p class="add"><b>Good to add:</b> <code>synchronized</code> matters when tests run in parallel. Otherwise ten threads log in at once.</p><details><summary>Code</summary><div class="term plain"><pre>class Tokens {
+    private static String token;
+    private static Instant end = Instant.MIN;
+
+    static synchronized String get() {
+        if (Instant.now().isAfter(end)) {
+            Response r = given().auth().preemptive().basic(user, pass).post("/token");
+            r.then().statusCode(200);
+            token = r.path("access_token");
+            int seconds = r.path("expires_in");
+            end = Instant.now().plusSeconds(seconds - 30);
+        }
+        return token;
+    }
+}</pre></div></details></div></article>
+<article class="q must" data-q="tricky-3"><h3>A search finds nothing. Should the API answer 200 or 404?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>200 with an empty list.</strong> The address exists, and "nothing found" is a normal answer. <code>GET /orders/99</code> for one missing order is different: that's a <strong>404</strong>.</p><p class="add"><b>Good to add:</b> Some teams choose differently. Check the documentation, and that the whole API does it the same way.</p></div></article>
+<article class="q must" data-q="tricky-4"><h3>Two people order the last item at the same moment. How do you test that?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I send both requests <strong>at the same time</strong> from two threads. Exactly one may win. Then I check that the stock is 0, not -1.</p><p class="add"><b>Good to add:</b> Run it many times. A race shows up only sometimes.</p><details><summary>Code</summary><div class="term plain"><pre>Callable&lt;Integer&gt; buy = () -&gt; given().spec(spec).body(order).post("/orders").statusCode();
+ExecutorService pool = Executors.newFixedThreadPool(2);
+List&lt;Integer&gt; codes = new ArrayList&lt;&gt;();
+for (Future&lt;Integer&gt; f : pool.invokeAll(List.of(buy, buy))) codes.add(f.get());
+pool.shutdown();
+
+Collections.sort(codes);
+assertEquals(codes, List.of(201, 409));</pre></div></details></div></article>
+<article class="q must" data-q="tricky-5"><h3>How do you check that a list is sorted?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I take the values out, sort a copy, and compare the two lists.</p><p class="add"><b>Good to add:</b> Test it with equal values, capital letters and empty fields. That's where sorting breaks.</p><details><summary>Code</summary><div class="term plain"><pre>List&lt;Integer&gt; prices = given().spec(spec).queryParam("sort", "price")
+        .get("/menu").jsonPath().getList("price", Integer.class);
+assertEquals(prices, prices.stream().sorted().toList());</pre></div></details></div></article>
+<article class="q" data-q="tricky-6"><h3>How do you compare two JSON answers, but ignore ids and dates?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I turn both into maps, remove the fields that always change, and compare the rest. The order of the fields doesn't matter in a map.</p><p class="add"><b>Good to add:</b> Still check the ignored fields: is the id there, and is the date a real date? Libraries like JSONassert can do this too.</p><details><summary>Code</summary><div class="term plain"><pre>Map&lt;String, Object&gt; a = new HashMap&lt;&gt;(first.jsonPath().getMap("$"));
+Map&lt;String, Object&gt; b = new HashMap&lt;&gt;(second.jsonPath().getMap("$"));
+for (String field : List.of("id", "createdAt")) {
+    a.remove(field);
+    b.remove(field);
+}
+assertEquals(a, b);</pre></div></details></div></article>
+<article class="q must" data-q="tricky-7"><h3>One endpoint, 20 kinds of bad input. Do you write 20 tests?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>No. One test and a <strong>DataProvider</strong> with 20 rows. Each row has the bad body and the error I expect.</p><p class="add"><b>Good to add:</b> Check the error message too. A 400 for the wrong reason also looks green.</p><details><summary>Code</summary><div class="term plain"><pre>@DataProvider(name = "badOrders")
+public Object[][] badOrders() {
+    return new Object[][] {
+        { "{ \"quantity\": 2 }", "dish" },
+        { "{ \"dish\": 1, \"quantity\": -1 }", "quantity" },
+        { "{ \"dish\": 1, \"quantity\": \"two\" }", "quantity" }
+    };
+}
+
+@Test(dataProvider = "badOrders")
+public void refusesBadOrder(String body, String field) {
+    given().contentType(ContentType.JSON).body(body)
+        .when().post("/orders")
+        .then().statusCode(400).body("error", containsString(field));
+}</pre></div></details></div></article>
+<article class="q must" data-q="tricky-8"><h3>Your API needs a payment service, and it's down. How do you still test?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I put a <strong>fake</strong> one in its place, for example with WireMock. It gives the answers I choose. So I can also test what is hard to get from the real one: a 500, a very slow answer, or broken JSON.</p><p class="add"><b>Good to add:</b> Then check that our API stays polite: a clear error, no endless waiting, and no order that is saved but not paid. A few tests should still use the real service.</p></div></article>
+<article class="q" data-q="tricky-9"><h3>How do you make sure a new version doesn't break old apps?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Adding an <strong>optional</strong> field is safe. Removing or renaming a field, changing its type, or making a new field required <strong>breaks</strong> old apps. I run the old tests and the old schema against the new version.</p><p class="add"><b>Good to add:</b> Big changes get a new address, such as <code>/v2/orders</code>, while <code>/v1</code> keeps working for a while.</p></div></article>
+<article class="q must" data-q="tricky-10"><h3>How do you test idempotency?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I send the same <code>POST</code> twice with the <strong>same key</strong>: I must get the same order back, and only one is saved. Then I send it with a <strong>new key</strong>: now there must be a second order.</p><p class="add"><b>Good to add:</b> Two more cases: the same key twice <strong>at the same moment</strong>, and the same key with a <strong>different body</strong>, which should be refused. Always count the orders too, because two equal answers don't prove it.</p><details><summary>Code</summary><div class="term plain"><pre>Function&lt;String, Integer&gt; send = key -&gt; given().spec(spec)
+        .header("Idempotency-Key", key)
+        .body(order)
+        .post("/orders")
+        .then().statusCode(anyOf(is(200), is(201)))
+        .extract().path("id");
+
+String key = UUID.randomUUID().toString();
+int first = send.apply(key);
+int again = send.apply(key);
+int other = send.apply(UUID.randomUUID().toString());
+
+assertEquals(again, first);      // the same order
+assertNotEquals(other, first);   // a new one</pre></div></details></div></article>
+<article class="q must" data-q="tricky-11"><h3>What is a race condition?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Two things run at the same time, and the result depends on <strong>which one is faster</strong>. The classic example is <code>count++</code>. It reads, adds and writes, and two threads can read the same old number. Then one update is lost.</p><p class="add"><b>Good to add:</b> In Java, <code>AtomicInteger</code> or <code>synchronized</code> fixes it. In a database, one safe <code>UPDATE ... WHERE stock &gt; 0</code>, or a lock.</p><details><summary>Code</summary><div class="term plain"><pre>int[] count = { 0 };
+AtomicInteger safe = new AtomicInteger();
+Runnable work = () -&gt; {
+    for (int i = 0; i &lt; 100_000; i++) {
+        count[0]++;               // three steps: updates get lost
+        safe.incrementAndGet();   // one step
+    }
+};
+Thread a = new Thread(work), b = new Thread(work);
+a.start(); b.start();
+a.join(); b.join();
+
+System.out.println(count[0]);     // usually less than 200000
+System.out.println(safe.get());   // always 200000</pre></div></details></div></article>
+</section>
+<section class="part" id="stories">
+<h2>"What would you do if..."</h2>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>They don't want a definition now. They want a story.</p></div>
+<article class="q must" data-q="stories-0"><h3>The API returns 200, but the data is wrong. Bug?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Yes. The status is only the envelope. I report it with the request, the response, what I expected, and the rule from the documentation. Then I add a check for the <strong>body</strong>, not only for the status.</p></div></article>
+<article class="q must" data-q="stories-1"><h3>You get a 500. What next?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I repeat it with the smallest request. I note the time and the <strong>request or trace id</strong>, look into the logs, and compare with a request that works. Then I report it with a <code>curl</code> command, so a developer can repeat it in seconds.</p><details><summary>Code</summary><div class="term plain"><pre>curl -i -X POST https://api.example.com/orders \
+  -H "Content-Type: application/json" \
+  -d '{"dish":"Pizza","quantity":-1}'</pre></div></details></div></article>
+<article class="q must" data-q="stories-2"><h3>UI shows wrong data. Is it the UI or the API?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I open the browser's <strong>Network</strong> tab and look at the response. Is it wrong there? Then it's the API or the data. Is it right there? Then it's the UI.</p></div></article>
+<article class="q must" data-q="stories-3"><h3>There is no documentation. How do you test it?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I ask for Swagger or OpenAPI first. If there is none, I watch the calls in the Network tab, look at the code, and talk to the developer. I write down what I learn as a collection, and it becomes the first documentation.</p></div></article>
+<article class="q" data-q="stories-4"><h3>The answer comes later (202). How do you test it?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I ask again every second or so, until the status is "done" or a time limit is over. Never one long sleep. In Java, <strong>Awaitility</strong> does this nicely.</p><details><summary>Code</summary><div class="term plain"><pre>await().atMost(Duration.ofSeconds(30))
+        .pollInterval(Duration.ofSeconds(1))
+        .until(() -&gt; given().spec(spec).get("/orders/7").path("status").equals("READY"));</pre></div></details></div></article>
+<article class="q" data-q="stories-5"><h3>Postman or REST Assured?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Both. <strong>Postman</strong> to explore quickly and share examples. <strong>REST Assured</strong> for the lasting tests: they live in Git, run in the pipeline, and share code with the other tests.</p><p class="add"><b>Good to add:</b> Postman collections can run in a pipeline too, with Newman.</p></div></article>
+</section>
+                </div>
+            </div>
+        </div>
+
+        <div id="cards" class="view">
+            <p class="intro">Say your answer out loud, then turn the card. Cards you miss come back.</p>
+            <div class="tools"><button id="deck" aria-pressed="true">Must-know only</button></div>
+            <div id="flash" class="flash"></div>
+        </div>
+
+        <div id="practice" class="view">
+            <div class="rest">
+                <h2>401 or 403?</h2>
+                <p class="intro">Robo is the waiter. A guest does something, and you decide which status code Robo brings back.</p>
+                <div class="say"><div class="face" data-who="bot" data-n="0">Robo</div><p id="story"></p></div>
+                <div class="widget" id="waiter"></div>
+            </div>
+            <div class="rest">
+                <h2>Now talk to the kitchen</h2>
+                <p class="intro">This is a small API inside the page. Send any request you like. There is <code>/menu</code> and <code>/orders</code>, and Asha owns order 7.</p>
+                <div class="widget" id="kitchen"></div>
+            </div>
+        </div>
+
+        <div id="cheat" class="view">
+            <p class="intro">Your last look before the call. Click a line to copy it. <button class="link" id="testme" aria-pressed="false">Test me: hide the code</button></p>
+            <div class="grid">
+<div class="card cheat"><h3>Methods</h3><div><button>GET /orders/7</button><span>read</span></div>
+<div><button>POST /orders</button><span>create</span></div>
+<div><button>PUT /orders/7</button><span>replace all of it</span></div>
+<div><button>PATCH /orders/7</button><span>change a part</span></div>
+<div><button>DELETE /orders/7</button><span>remove</span></div>
+</div><div class="card cheat"><h3>It worked, or moved</h3><div><button>200 OK</button><span>here it is</span></div>
+<div><button>201 Created</button><span>new one made</span></div>
+<div><button>202 Accepted</button><span>later</span></div>
+<div><button>204 No Content</button><span>done, no body</span></div>
+<div><button>301 Moved Permanently</button><span>new address</span></div>
+<div><button>304 Not Modified</button><span>use your copy</span></div>
+</div><div class="card cheat"><h3>Your mistake</h3><div><button>400 Bad Request</button><span>wrong request</span></div>
+<div><button>401 Unauthorized</button><span>who are you?</span></div>
+<div><button>403 Forbidden</button><span>you may not</span></div>
+<div><button>404 Not Found</button><span>nothing here</span></div>
+<div><button>405 Method Not Allowed</button><span>not this method</span></div>
+<div><button>409 Conflict</button><span>already there</span></div>
+<div><button>415 Unsupported Media Type</button><span>wrong format</span></div>
+<div><button>422 Unprocessable Content</button><span>strange values</span></div>
+<div><button>429 Too Many Requests</button><span>slow down</span></div>
+</div><div class="card cheat"><h3>Our mistake</h3><div><button>500 Internal Server Error</button><span>code broke</span></div>
+<div><button>502 Bad Gateway</button><span>bad answer behind</span></div>
+<div><button>503 Service Unavailable</button><span>closed for now</span></div>
+<div><button>504 Gateway Timeout</button><span>kitchen too slow</span></div>
+</div><div class="card cheat"><h3>REST Assured: given</h3><div><button>.contentType(ContentType.JSON)</button><span>I send JSON</span></div>
+<div><button>.header("X-Trace", "42")</button><span>a header</span></div>
+<div><button>.auth().oauth2(token)</button><span>bearer token</span></div>
+<div><button>.auth().preemptive().basic(user, pass)</button><span>basic login</span></div>
+<div><button>.queryParam("page", 2)</button><span>?page=2</span></div>
+<div><button>.pathParam("id", 7)</button><span>fills {id}</span></div>
+<div><button>.body(order)</button><span>the body</span></div>
+</div><div class="card cheat"><h3>REST Assured: then</h3><div><button>.statusCode(200)</button><span>status</span></div>
+<div><button>.header("Location", notNullValue())</button><span>header</span></div>
+<div><button>.body("name", equalTo("Pizza"))</button><span>one field</span></div>
+<div><button>.body("items", hasSize(3))</button><span>size of a list</span></div>
+<div><button>.body("price", everyItem(greaterThan(0)))</button><span>every item</span></div>
+<div><button>.time(lessThan(2000L))</button><span>time in ms</span></div>
+<div><button>.extract().path("id")</button><span>take a value</span></div>
+</div>            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        const GAME = [["A stranger walks in and wants to see order 7. No name, no wristband.", "GET /orders/7   (no token)", [401, 403, 404, 400], 401, "I don't know who you are. Log in first."], ["Asha is logged in. She tries to walk into the kitchen and delete a dish from the menu.", "DELETE /menu/1   (token: Asha, guest)", [401, 403, 405, 204], 403, "I know you, Asha. But guests may not do that."], ["Asha orders a pizza. The kitchen says yes, and writes down order 12.", "POST /orders   { \"dish\": \"Pizza\", \"quantity\": 1 }", [200, 201, 204, 302], 201, "Something new was made. A Location header can say where it is."], ["Sam asks for dish number 99. The menu ends at 3.", "GET /menu/99", [400, 404, 410, 500], 404, "Good question, but there is no such dish."], ["Asha cancels her order. I nod, and say nothing more.", "DELETE /orders/7", [201, 204, 304, 404], 204, "It worked, and there is nothing to send back."], ["Mia orders, but forgets to say which dish.", "POST /orders   { \"quantity\": 2 }", [400, 404, 500, 201], 400, "The request is incomplete. That's the guest's mistake, so 4xx."], ["Semi orders fish. And fish. And fish. 500 times in one minute.", "POST /orders   x 500", [408, 413, 429, 503], 429, "Too many requests. Slow down, cat."], ["The cook slips on a banana. Nobody knows what happened to the order.", "GET /orders/7", [400, 404, 500, 503], 500, "The server's own code broke. The guest did nothing wrong."], ["A sign on the door: \"Closed for cleaning. Back in 10 minutes.\"", "GET /menu", [404, 500, 502, 503], 503, "Not available right now. A Retry-After header can say when to come back."], ["I asked the kitchen, and waited, and waited. No answer. I give up.", "GET /orders/7", [408, 429, 502, 504], 504, "A server in the middle waited too long for the one behind it."], ["Sam wants to register with an email that already has an account.", "POST /guests   { \"email\": \"sam@mail.example\" }", [201, 403, 409, 404], 409, "Conflict: it's already there."], ["Mia tries to delete the whole menu page. This address only knows how to read.", "DELETE /menu   (token: manager)", [403, 404, 405, 501], 405, "The address exists, but not with this method. The Allow header lists the right ones."], ["Asha's wristband is from last week. It has expired.", "GET /orders/7   (old token)", [401, 403, 419, 440], 401, "An expired token doesn't prove who you are. Log in again."], ["Sam orders 40,000 birthday cakes. \"We'll do it, but not while you wait.\"", "POST /big-orders", [200, 202, 204, 503], 202, "Accepted, and the work happens later. Ask for the status from time to time."], ["Sam writes his order in XML. The kitchen reads only JSON.", "POST /orders   Content-Type: application/xml", [400, 406, 415, 422], 415, "Wrong format in the Content-Type."], ["Sam's browser asks: \"Has the menu changed since this morning?\" It hasn't.", "GET /menu   If-None-Match: \"v42\"", [200, 204, 302, 304], 304, "Not modified. Use the copy you already have."]];
+        const KITCHEN = [{ ask: "Read the <strong>menu<\/strong>.", ok: (r, s) => r.m==='GET'&&r.p==='/menu'&&s===200, answer: ["GET", "/menu", "none", ""] },
+            { ask: "Ask for a dish that <strong>doesn't exist<\/strong>. Get a <strong>404<\/strong>.", ok: (r, s) => s===404&&r.m==='GET', answer: ["GET", "/menu/99", "none", ""] },
+            { ask: "Order something <strong>without<\/strong> showing who you are. Get a <strong>401<\/strong>.", ok: (r, s) => s===401&&r.m==='POST', answer: ["POST", "/orders", "none", "{ \"dish\": 1, \"quantity\": 2 }"] },
+            { ask: "Now order as <strong>Asha<\/strong>. Get a <strong>201<\/strong>.", ok: (r, s) => s===201, answer: ["POST", "/orders", "guest", "{ \"dish\": 1, \"quantity\": 2 }"] },
+            { ask: "Send a <strong>bad order<\/strong> as Asha: quantity minus one. Get a <strong>400<\/strong>.", ok: (r, s) => s===400&&r.m==='POST', answer: ["POST", "/orders", "guest", "{ \"dish\": 1, \"quantity\": -1 }"] },
+            { ask: "Order 8 belongs to somebody else. Try to read it as <strong>Asha<\/strong>. Get a <strong>403<\/strong>.", ok: (r, s) => s===403&&r.p==='/orders/8', answer: ["GET", "/orders/8", "guest", ""] },
+            { ask: "Change <strong>only the quantity<\/strong> of order 7, with the right method.", ok: (r, s) => s===200&&r.m==='PATCH', answer: ["PATCH", "/orders/7", "guest", "{ \"quantity\": 5 }"] },
+            { ask: "<strong>Cancel<\/strong> order 7. Get a <strong>204<\/strong>.", ok: (r, s) => s===204&&r.p==='/orders/7', answer: ["DELETE", "/orders/7", "guest", ""] },
+            { ask: "Cancel order 7 <strong>again<\/strong>. What comes back now?", ok: (r, s) => s===404&&r.m==='DELETE'&&r.p==='/orders/7', answer: ["DELETE", "/orders/7", "guest", ""] }];
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+        const button = (text, f, cls) => { const b = make('button', cls, text); b.type = 'button'; b.onclick = f; return b; };
+        const pressed = b => b.getAttribute('aria-pressed') === 'true';
+
+        let toastTimer;
+        function toast(text) {
+            const t = $('#toast');
+            t.textContent = text;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+        function copyText(text) {
+            const fallback = () => {
+                const a = make('textarea');
+                a.value = text;
+                document.body.append(a);
+                a.select();
+                const ok = document.execCommand('copy');
+                a.remove();
+                toast(ok ? 'Copied' : 'Could not copy. Select the text instead.');
+            };
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied'), fallback);
+            else fallback();
+        }
+
+        // ---------- Questions: what I know, filters, hidden answers ----------
+        const qs = $$('.q'), parts = $$('.part');
+        let known = [];
+        try { known = JSON.parse(localStorage.getItem('api-known')) || []; } catch (e) { /* storage is off */ }
+        function draw() {
+            const n = qs.filter(q => known.includes(q.dataset.q)).length;
+            $('#count').textContent = 'You know ' + n + ' of ' + qs.length;
+            $('#fill').style.width = (100 * n / qs.length) + '%';
+            const words = $('#find').value.toLowerCase().split(/\s+/).filter(Boolean);
+            qs.forEach(q => {
+                const k = known.includes(q.dataset.q), b = $('.know', q), text = q.textContent.toLowerCase();
+                b.setAttribute('aria-pressed', k);
+                b.textContent = k ? 'Know it ✓' : 'I know it';
+                q.hidden = (pressed($('#only')) && !q.classList.contains('must')) || (pressed($('#left')) && k) || !words.every(w => text.includes(w));
+            });
+            parts.forEach(p => {
+                const all = $$('.q', p);
+                p.hidden = all.every(q => q.hidden);
+                $('.side a[href="#' + p.id + '"]').classList.toggle('done', all.every(q => known.includes(q.dataset.q)));
+            });
+            $('#none').hidden = parts.some(p => !p.hidden);
+        }
+        qs.forEach(q => {
+            $('.know', q).onclick = () => {
+                const id = q.dataset.q, on = !known.includes(id);
+                known = known.filter(k => k !== id).concat(on ? id : []);
+                try { localStorage.setItem('api-known', JSON.stringify(known)); } catch (e) { /* storage is off */ }
+                draw();
+                if (on && qs.every(x => known.includes(x.dataset.q))) { toast('You know them all. Good luck!'); if (window.paperStars) window.paperStars($('#count')); }
+            };
+            $('.turn', q).onclick = () => q.classList.add('open');
+        });
+        const toggle = (id, f) => { $(id).onclick = e => { const on = !pressed(e.target); e.target.setAttribute('aria-pressed', on); f(on); }; };
+        toggle('#only', draw);
+        toggle('#left', draw);
+        toggle('#quizme', on => { $('#questions').classList.toggle('quizme', on); qs.forEach(q => q.classList.remove('open')); });
+        $('#find').oninput = draw;
+        draw();
+
+        // ---------- Views ----------
+        const views = $$('.view').map(v => v.id);
+        function route() {
+            const id = location.hash.slice(1), part = parts.find(p => p.id === id);
+            const view = part ? 'questions' : views.includes(id) ? id : 'questions';
+            $$('.view').forEach(v => v.classList.toggle('active', v.id === view));
+            $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            $$('.side a').forEach(a => a.classList.toggle('active', !!part && a.hash === '#' + id));
+            if (!part) return false;
+            $('#pick').value = id;
+            if (part.hidden) { ['#only', '#left'].forEach(b => $(b).setAttribute('aria-pressed', false)); $('#find').value = ''; draw(); }
+            part.scrollIntoView();
+            return true;
+        }
+        window.addEventListener('hashchange', () => { if (!route()) window.scrollTo(0, $('.nav-toggle').offsetTop - 15); });
+        $$('.nav-btn').forEach(b => b.onclick = () => { location.hash = b.dataset.view; });
+        $('#pick').onchange = e => { location.hash = e.target.value; };
+        $$('.side a').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) route(); }));
+
+        // ---------- Quick cards ----------
+        (function () {
+            const box = $('#flash');
+            let list;
+            const fill = () => { list = qs.filter(q => !pressed($('#deck')) || q.classList.contains('must')); show(); };
+            const show = turned => {
+                box.replaceChildren();
+                const b = make('div', 'btns');
+                if (!list.length) { b.append(button('Again', fill)); box.append(make('h2', '', 'No cards left. You are ready!'), b); return; }
+                const q = list[0];
+                box.append(make('p', 'left', list.length + (list.length === 1 ? ' card' : ' cards') + ' left'), make('h2', '', $('h3', q).textContent));
+                if (!turned) b.append(button('Turn the card', () => { show(true); $('button', box).focus({ preventScroll: true }); }));
+                else {
+                    const a = $('.ans', q).cloneNode(true);
+                    a.style.textAlign = 'left';
+                    box.append(a);
+                    b.append(button('I knew it', () => { list.shift(); show(); }), button('Ask me again later', () => { list.push(list.shift()); show(); }));
+                }
+                box.append(b);
+            };
+            toggle('#deck', fill);
+            fill();
+        })();
+
+        // ---------- The waiter: guess the status code ----------
+        (function () {
+            const box = $('#waiter'), left = make('p', 'left'), req = make('pre', 'wire'), btns = make('div', 'btns'), msg = make('p', 'msg'), next = make('div', 'btns');
+            const talk = $('#story');
+            msg.setAttribute('aria-live', 'polite');
+            let at = 0, right = 0;
+            const load = () => {
+                const [story, request, options, answer, why] = GAME[at];
+                let first = true;
+                left.textContent = 'Guest ' + (at + 1) + ' of ' + GAME.length + ' · ' + right + ' right at the first try';
+                talk.textContent = story;
+                req.textContent = request;
+                msg.textContent = 'What do I answer?';
+                msg.classList.remove('win');
+                next.replaceChildren();
+                btns.replaceChildren(...options.map(o => {
+                    const b = button(o, () => {
+                        b.classList.add(o === answer ? 'good' : 'wrong');
+                        b.disabled = true;
+                        if (o !== answer) { first = false; msg.textContent = 'Not ' + o + '. Try again.'; return; }
+                        if (first) { right++; if (window.paperStars) window.paperStars(btns); }
+                        [...btns.children].forEach(x => { x.disabled = true; });
+                        msg.textContent = answer + '! ' + why;
+                        msg.classList.add('win');
+                        const n = button(at < GAME.length - 1 ? 'Next guest →' : 'Close the restaurant', () => { at++; if (at < GAME.length) load(); else end(); });
+                        next.append(n);
+                        n.focus({ preventScroll: true });
+                    });
+                    return b;
+                }));
+            };
+            const end = () => {
+                left.textContent = 'Closing time';
+                talk.textContent = right === GAME.length ? 'Every answer right! You can have my job.' : right + ' of ' + GAME.length + ' right at the first try. Same guests again tomorrow?';
+                req.textContent = '200 OK';
+                btns.replaceChildren(button('Play again', () => { at = right = 0; load(); }));
+                next.replaceChildren();
+                msg.textContent = '';
+            };
+            box.append(left, req, btns, msg, next);
+            load();
+        })();
+
+        // ---------- The kitchen: a tiny API that lives in this page ----------
+        (function () {
+            const box = $('#kitchen'), NAMES = { none: 'No token', guest: 'Asha (guest)', manager: 'Manager' };
+            let menu, orders, last;
+            const open = () => {
+                menu = [{ id: 1, name: 'Margherita', price: 300 }, { id: 2, name: 'Pasta', price: 250 }, { id: 3, name: 'Tiramisu', price: 180 }];
+                orders = [{ id: 7, dish: 2, quantity: 1, guest: 'Asha' }, { id: 8, dish: 3, quantity: 4, guest: 'Ravi' }];
+                last = 8;
+            };
+            const no = (s, error) => [s, { error }];
+            function serve(r) {
+                const [, area, id, more] = r.p.split('/');
+                const list = area === 'menu' ? menu : area === 'orders' ? orders : null;
+                if (!list || more !== undefined || id === '') return no(404, 'No such address. Try /menu or /orders.');
+                const allowed = id === undefined ? (area === 'menu' ? ['GET'] : ['GET', 'POST']) : area === 'menu' ? ['GET', 'DELETE'] : ['GET', 'PUT', 'PATCH', 'DELETE'];
+                if (!allowed.includes(r.m)) return [405, { error: r.m + ' is not allowed here.' }, 'Allow: ' + allowed.join(', ')];
+                const open2all = area === 'menu' && r.m === 'GET';
+                if (!open2all && r.who === 'none') return no(401, 'Who are you? Send a token.');
+                if (area === 'menu' && r.m === 'DELETE' && r.who !== 'manager') return no(403, 'Only the manager changes the menu.');
+                const one = id === undefined ? null : list.find(x => String(x.id) === id);
+                if (id !== undefined && !one) return no(404, 'Number ' + id + ' does not exist.');
+                if (area === 'orders' && one && r.who === 'guest' && one.guest !== 'Asha') return no(403, 'This is not your order.');
+                if (r.m === 'GET') return [200, one || (area === 'orders' && r.who === 'guest' ? orders.filter(o => o.guest === 'Asha') : list)];
+                if (r.m === 'DELETE') { list.splice(list.indexOf(one), 1); return [204, null]; }
+                let b;
+                try { b = JSON.parse(r.body); } catch (e) { return no(400, 'This is not valid JSON. Check quotes and commas.'); }
+                if (!b || typeof b !== 'object' || Array.isArray(b)) return no(400, 'Send one JSON object.');
+                const has = k => b[k] !== undefined;
+                if (r.m !== 'PATCH') for (const k of ['dish', 'quantity']) if (!has(k)) return no(400, '"' + k + '" is missing.' + (r.m === 'PUT' ? ' PUT needs the complete order.' : ''));
+                if (!has('dish') && !has('quantity')) return no(400, 'Nothing to change. Send dish or quantity.');
+                if (has('dish') && !menu.some(d => d.id === b.dish)) return no(400, 'dish must be a number from the menu.');
+                if (has('quantity') && !(Number.isInteger(b.quantity) && b.quantity > 0 && b.quantity <= 20)) return no(400, 'quantity must be a whole number from 1 to 20.');
+                const change = {};
+                ['dish', 'quantity'].forEach(k => { if (has(k)) change[k] = b[k]; });
+                if (one) return [200, Object.assign(one, change)];
+                const made = { id: ++last, ...change, guest: r.who === 'guest' ? 'Asha' : 'Manager' };
+                orders.push(made);
+                return [201, made, 'Location: /orders/' + made.id];
+            }
+            const TEXT = { 200: 'OK', 201: 'Created', 204: 'No Content', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed' };
+            const left = make('p', 'left'), ask = make('p', 'ask'), form = make('form'), out = make('pre', 'wire'), msg = make('p', 'msg'), btns = make('div', 'btns');
+            const pick = (label, options) => { const s = make('select'); s.setAttribute('aria-label', label); options.forEach(([v, t]) => { const o = make('option', '', t); o.value = v; s.append(o); }); return s; };
+            const m = pick('Method', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map(x => [x, x])), p = make('input'), who = pick('Who is asking', Object.entries(NAMES)), body = make('textarea'), go = make('button', 'btn', 'Send');
+            p.setAttribute('aria-label', 'Address');
+            body.setAttribute('aria-label', 'Body, as JSON');
+            body.placeholder = 'Body, for example { "dish": 1, "quantity": 2 }';
+            body.rows = 3;
+            [p, body].forEach(x => { x.autocomplete = 'off'; x.spellcheck = false; x.setAttribute('autocapitalize', 'off'); });
+            out.setAttribute('aria-live', 'polite');
+            let at = 0;
+            const fill = ([a, b, c, d]) => { m.value = a; p.value = b; who.value = c; body.value = d; };
+            const load = () => {
+                left.textContent = 'Task ' + (at + 1) + ' of ' + KITCHEN.length;
+                ask.innerHTML = KITCHEN[at].ask;
+                msg.textContent = '';
+                msg.classList.remove('win');
+            };
+            form.onsubmit = e => {
+                e.preventDefault();
+                const r = { m: m.value, p: p.value.trim().split('?')[0], who: who.value, body: body.value };
+                const [s, json, header] = serve(r);
+                out.textContent = 'HTTP/1.1 ' + s + ' ' + TEXT[s] + (header ? '\n' + header : '') + (json ? '\nContent-Type: application/json\n\n' + JSON.stringify(json, null, 2) : '\n\n(no body)');
+                const ok = KITCHEN[at].ok(r, s);
+                msg.classList.toggle('win', ok);
+                msg.textContent = ok ? 'Served! ' + (at < KITCHEN.length - 1 ? 'Go to the next task.' : 'That was the last one. You can test an API.') : 'That\'s a ' + s + '. Not what this task asks for yet.';
+                if (ok && window.paperStars) window.paperStars(msg);
+            };
+            btns.append(button('Fill in an answer', () => { fill(KITCHEN[at].answer); msg.classList.remove('win'); msg.textContent = 'Now press Send.'; }),
+                button('← Back', () => { at = (at + KITCHEN.length - 1) % KITCHEN.length; load(); }), button('Next →', () => { at = (at + 1) % KITCHEN.length; load(); }),
+                button('Reset the kitchen', () => { open(); toast('Fresh menu, fresh orders'); }));
+            const row = make('div', 'row');
+            row.append(m, p, who);
+            form.append(row, body, go);
+            box.append(left, ask, form, out, msg, btns);
+            out.textContent = 'The answer comes here.';
+            open();
+            fill(['GET', '/menu', 'none', '']);
+            load();
+        })();
+
+        // ---------- Cheat sheet ----------
+        $$('.cheat button').forEach(b => b.onclick = () => {
+            if (b.closest('.hide') && !b.classList.contains('seen')) { b.classList.add('seen'); b.removeAttribute('aria-label'); } else copyText(b.textContent);
+        });
+        $('#testme').onclick = e => {
+            const on = !pressed(e.target);
+            e.target.setAttribute('aria-pressed', on);
+            e.target.textContent = on ? 'Show the code' : 'Test me: hide the code';
+            $$('.cheat').forEach(c => c.classList.toggle('hide', on));
+            $$('.cheat button').forEach(b => { b.classList.remove('seen'); if (on) b.setAttribute('aria-label', 'Hidden code. Click to show it.'); else b.removeAttribute('aria-label'); });
+        };
+    </script>
+    <script src="theme.js"></script>
+    <script>route();</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk linux t-lin">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐧 Linux Commands - Essential Reference Guide</title>
+    <title>Linux Commands - Essential Reference Guide</title>
     <style>
         * {
             margin: 0;
@@ -349,26 +349,34 @@
             margin: 5px 0 10px 0;
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="header">
-        <div class="container">
-            <h1>🐧 Linux Commands Reference</h1>
-            <p>Essential commands for system administration and daily use</p>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Linux: talk to the machine</h1>
+                <p>The commands you need when a server misbehaves. Click any command to copy it.</p>
+            </div>
+            <div class="hero-art" data-hero="lin" aria-hidden="true"></div>
         </div>
     </div>
 
+
     <div class="container">
         <div class="nav-toggle">
-            <button class="nav-btn active" onclick="showView('home')">📋 Essential Commands</button>
-            <button class="nav-btn" onclick="showView('index')">📚 Detailed Guide</button>
+            <button class="nav-btn active" onclick="showView('home')">Essential Commands</button>
+            <button class="nav-btn" onclick="showView('index')">Detailed Guide</button>
         </div>
 
         <!-- HOME VIEW - Essential Commands -->
         <div id="home" class="view active">
+<div class="scene pencil guest"><h4>Mystery guest <small>Who is talking?</small></h4><script type="application/json">[["I look for words inside files.", "grep"], ["I tell you which disk is full.", "df"], ["I change who may read, write or run a file.", "chmod"], ["Follow me with -f and watch the log grow.", "tail"], ["I ask a web page for an answer, without a browser.", "curl"], ["I politely ask a process to stop.", "kill"], ["I look for files by name, size or date.", "find"], ["I tell you which folder is eating your disk.", "du"]]</script></div>
+
             <div class="commands-grid">
                 <div class="command-category">
-                    <div class="category-title">📁 File Operations</div>
+                    <div class="category-title">File Operations</div>
                     <div class="command-item">
                         <div class="command">ls -la</div>
                         <div class="description">List all files with detailed permissions, sizes, dates, and show hidden files starting with dot (.)</div>
@@ -387,7 +395,7 @@
                     </div>
                     <div class="command-item">
                         <div class="command">rm -rf directory</div>
-                        <div class="description">Remove files and directories recursively. ⚠️ DANGEROUS - no undo! Use 'rm -i' for confirmation</div>
+                        <div class="description">Remove files and directories recursively. DANGEROUS - no undo! Use 'rm -i' for confirmation</div>
                     </div>
                     <div class="command-item">
                         <div class="command">mkdir -p path/to/dir</div>
@@ -396,7 +404,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">🌐 Network & System</div>
+                    <div class="category-title">Network & System</div>
                     <div class="command-item">
                         <div class="command">ping -c 4 google.com</div>
                         <div class="description">Test network connectivity</div>
@@ -424,7 +432,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">💾 System Monitoring</div>
+                    <div class="category-title">System Monitoring</div>
                     <div class="command-item">
                         <div class="command">df -h</div>
                         <div class="description">Check disk space usage</div>
@@ -452,7 +460,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">🔐 Permissions</div>
+                    <div class="category-title">Permissions</div>
                     <div class="command-item">
                         <div class="command">chmod 755 file</div>
                         <div class="description">Change file permissions. 755 = owner can read/write/execute, group and others can read/execute</div>
@@ -476,7 +484,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">⚙️ Process Management</div>
+                    <div class="category-title">Process Management</div>
                     <div class="command-item">
                         <div class="command">ps aux</div>
                         <div class="description">List all running processes with user, CPU usage, memory usage, and command details</div>
@@ -500,7 +508,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">🌐 Network & System</div>
+                    <div class="category-title">Network & System</div>
                     <div class="command-item">
                         <div class="command">ping google.com</div>
                         <div class="description">Test network connectivity and measure response time. Use -c 4 to send only 4 packets</div>
@@ -524,7 +532,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">💾 System Info</div>
+                    <div class="category-title">System Info</div>
                     <div class="command-item">
                         <div class="command">df -h</div>
                         <div class="description">Check disk space usage in human-readable format (GB, MB). Shows available space per filesystem</div>
@@ -548,7 +556,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">🔧 Text Processing</div>
+                    <div class="category-title">Text Processing</div>
                     <div class="command-item">
                         <div class="command">grep -E "(ERROR|WARN)" log</div>
                         <div class="description">Search errors/warnings in logs</div>
@@ -572,7 +580,7 @@
                 </div>
 
                 <div class="command-category">
-                    <div class="category-title">📦 Package & Services</div>
+                    <div class="category-title">Package & Services</div>
                     <div class="command-item">
                         <div class="command">systemctl restart nginx</div>
                         <div class="description">Restart service</div>
@@ -601,42 +609,47 @@
         <div id="index" class="view">
             <div class="index-grid">
                 <div class="index-card" onclick="showDetailed('file-operations')">
-                    <div class="index-title">📁 Advanced File Operations</div>
+                    <div class="index-title">Advanced File Operations</div>
                     <div class="index-description">Master file management, find command, text processing, archiving, and file comparisons with practical examples.</div>
                 </div>
 
                 <div class="index-card" onclick="showDetailed('permissions')">
-                    <div class="index-title">🔐 Permissions & Security</div>
+                    <div class="index-title">Permissions & Security</div>
                     <div class="index-description">Understanding chmod, chown, ACLs, special permissions, SSH keys, and user management.</div>
                 </div>
 
                 <div class="index-card" onclick="showDetailed('processes')">
-                    <div class="index-title">⚙️ Process Management</div>
+                    <div class="index-title">Process Management</div>
                     <div class="index-description">Advanced process control, monitoring, scheduling, cron jobs, and system performance tuning.</div>
                 </div>
 
                 <div class="index-card" onclick="showDetailed('networking')">
-                    <div class="index-title">🌐 Networking & Firewall</div>
+                    <div class="index-title">Networking & Firewall</div>
                     <div class="index-description">Network configuration, troubleshooting, iptables, ufw, load balancing, and connectivity testing.</div>
                 </div>
 
                 <div class="index-card" onclick="showDetailed('system-admin')">
-                    <div class="index-title">🛠️ System Administration</div>
+                    <div class="index-title">System Administration</div>
                     <div class="index-description">User management, service control, systemd, logging, package management, and system maintenance.</div>
                 </div>
 
                 <div class="index-card" onclick="showDetailed('storage')">
-                    <div class="index-title">💾 Storage & Filesystems</div>
+                    <div class="index-title">Storage & Filesystems</div>
                     <div class="index-description">Disk management, partitioning, mounting, LVM, RAID, filesystem operations, and backup strategies.</div>
                 </div>
 
                 <div class="index-card" onclick="showDetailed('monitoring')">
-                    <div class="index-title">📊 System Monitoring</div>
+                    <div class="index-title">System Monitoring</div>
                     <div class="index-description">Performance monitoring, resource usage, log analysis, alerting, and capacity planning.</div>
                 </div>
 
+                <div class="index-card" onclick="showDetailed('scripting')">
+                    <div class="index-title">Shell Scripting</div>
+                    <div class="index-description">Script structure, conditions and loops. Let the computer do the boring part.</div>
+                </div>
+
                 <div class="index-card" onclick="showDetailed('troubleshooting')">
-                    <div class="index-title">🔍 Troubleshooting & Debugging</div>
+                    <div class="index-title">Troubleshooting & Debugging</div>
                     <div class="index-description">Log analysis, debugging techniques, performance issues, network problems, and incident response.</div>
                 </div>
 
@@ -646,15 +659,24 @@
         <!-- DETAILED SECTIONS -->
         <div id="file-operations" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">📁 Advanced File Operations</div>
+            <div class="section-title">Advanced File Operations</div>
+<div class="scene"><h4>Lost and found <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I saved the log somewhere. On this server. Last week.</p></div>
+<div class="say r"><div class="face" data-who="find" data-n="1">find</div><p>I walk through folders and look at names, sizes and dates: <code>find . -name "*.log" -mtime -7</code>.</p></div>
+<div class="say"><div class="face" data-who="grep" data-n="2">grep</div><p>And I look inside the files: <code>grep -r "ERROR" logs/</code>.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>So <code>find</code> finds files, and <code>grep</code> finds words.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> <code>find</code> = which file? <code>grep</code> = which line?</div>
+
             
             <div class="subsection">
-                <div class="subsection-title">🔍 Find Command Mastery - Your File Detective Tool</div>
+                <div class="subsection-title">Find Command Mastery - Your File Detective Tool</div>
                 
                 <div class="explanation">
-                    <p><strong>💡 Think of 'find' as your personal detective that searches the entire file system based on clues you provide.</strong></p>
+                    <p><strong>Think of 'find' as your personal detective that searches the entire file system based on clues you provide.</strong></p>
                     
-                    <h4>🎯 Find by Name Pattern</h4>
+                    <h4>Find by Name Pattern</h4>
                     <div class="code-block">find /home -name "*.log"</div>
                     <p><strong>What this does:</strong> Searches in /home directory and all subdirectories for files ending with .log</p>
                     <p><strong>Real example output:</strong><br>
@@ -665,7 +687,7 @@
                     <div class="code-block">find . -iname "*README*"</div>
                     <p><strong>Case-insensitive search:</strong> Finds README, readme, ReadMe, etc. The -i flag ignores case</p>
                     
-                    <h4>🗂️ Find by File Type</h4>
+                    <h4>Find by File Type</h4>
                     <div class="code-block">find /var -type f</div>
                     <p><strong>File types explained:</strong><br>
                     • <strong>f</strong> = regular files (documents, images, programs)<br>
@@ -677,7 +699,7 @@
                     <div class="code-block">find /etc -type d -name "*conf*"</div>
                     <p><strong>Practical example:</strong> Find all directories in /etc that contain "conf" in their name</p>
                     
-                    <h4>📏 Find by Size - Clean Up Space Hogs</h4>
+                    <h4>Find by Size - Clean Up Space Hogs</h4>
                     <div class="code-block">find /home -size +100M</div>
                     <p><strong>Size operators:</strong><br>
                     • <strong>+100M</strong> = larger than 100MB<br>
@@ -688,7 +710,7 @@
                     <div class="code-block">find /var/log -size +50M -ls</div>
                     <p><strong>Space cleanup scenario:</strong> Find large log files and show detailed info with -ls</p>
                     
-                    <h4>⏰ Find by Time - Track Changes</h4>
+                    <h4>Find by Time - Track Changes</h4>
                     <div class="code-block">find /var/log -mtime -7</div>
                     <p><strong>Time types:</strong><br>
                     • <strong>-mtime</strong> = modification time (when content changed)<br>
@@ -703,9 +725,9 @@
                     <div class="code-block">find /home -mtime -1 -type f</div>
                     <p><strong>Real scenario:</strong> "What files were modified in the last 24 hours?"</p>
                     
-                    <h4>🔧 Execute Commands on Results - Batch Processing</h4>
+                    <h4>Execute Commands on Results - Batch Processing</h4>
                     <div class="code-block">find /tmp -name "*.tmp" -delete</div>
-                    <p><strong>⚠️ DANGEROUS but useful:</strong> Finds and immediately deletes all .tmp files. BE CAREFUL!</p>
+                    <p><strong>DANGEROUS but useful:</strong> Finds and immediately deletes all .tmp files. BE CAREFUL!</p>
                     
                     <div class="code-block">find /home -name "*.jpg" -exec cp {} /backup/ \;</div>
                     <p><strong>How -exec works:</strong><br>
@@ -719,7 +741,7 @@
                     <div class="code-block">find . -name "*.c" -exec grep -l "main" {} \;</div>
                     <p><strong>Code search:</strong> Find all C files that contain the word "main"</p>
                     
-                    <h4>🎯 Combining Conditions - Power User Mode</h4>
+                    <h4>Combining Conditions - Power User Mode</h4>
                     <div class="code-block">find /home -name "*.log" -size +10M -mtime +30</div>
                     <p><strong>Complex search:</strong> Find log files larger than 10MB that are older than 30 days</p>
                     
@@ -729,11 +751,11 @@
             </div>
 
             <div class="subsection">
-                <div class="subsection-title">📝 Text Processing Tools - Data Manipulation Masters</div>
+                <div class="subsection-title">Text Processing Tools - Data Manipulation Masters</div>
                 
                 <div class="explanation">
-                    <h4>🔍 GREP - The Text Hunter</h4>
-                    <p><strong>💡 Think of grep as Ctrl+F for the entire file system</strong></p>
+                    <h4>GREP - The Text Hunter</h4>
+                    <p><strong>Think of grep as Ctrl+F for the entire file system</strong></p>
                     
                     <div class="code-block">grep -r "error" /var/log/</div>
                     <p><strong>Recursive search explanation:</strong><br>
@@ -753,8 +775,8 @@
                     <div class="code-block">grep -c "failed" /var/log/auth.log</div>
                     <p><strong>Count matches:</strong> Just shows how many lines contain "failed"</p>
                     
-                    <h4>🎨 AWK - The Column Processor</h4>
-                    <p><strong>💡 AWK treats every line as columns separated by spaces/tabs</strong></p>
+                    <h4>AWK - The Column Processor</h4>
+                    <p><strong>AWK treats every line as columns separated by spaces/tabs</strong></p>
                     
                     <div class="code-block">awk '{print $1, $3}' file.txt</div>
                     <p><strong>Column selection:</strong><br>
@@ -779,7 +801,7 @@
                     <p><strong>CSV processing:</strong> -F',' sets comma as field separator for CSV files</p>
                     
                     <h4>✏️ SED - The Text Editor</h4>
-                    <p><strong>💡 SED is like find-and-replace for the command line</strong></p>
+                    <p><strong>SED is like find-and-replace for the command line</strong></p>
                     
                     <div class="code-block">sed 's/old/new/g' file.txt</div>
                     <p><strong>Replacement anatomy:</strong><br>
@@ -800,7 +822,7 @@
                     <div class="code-block">sed 's/^[ \t]*//' file.txt</div>
                     <p><strong>Remove leading spaces:</strong> Clean up indentation</p>
                     
-                    <h4>🔗 Combining Tools - Pipeline Power</h4>
+                    <h4>Combining Tools - Pipeline Power</h4>
                     <div class="code-block">grep "error" /var/log/*.log | awk '{print $1, $4}' | sort | uniq -c</div>
                     <p><strong>Complex pipeline:</strong><br>
                     1. Find all lines with "error" in log files<br>
@@ -819,20 +841,29 @@
 
         <div id="permissions" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">🔐 Permissions & Security - Understanding Who Can Do What</div>
+            <div class="section-title">Permissions & Security - Understanding Who Can Do What</div>
+<div class="scene"><h4>Who may do what? <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>What does <code>chmod 754</code> even mean?</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p>Read is 4, write is 2, run is 1. Add them up.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>So 7 is everything for the owner, 5 is read and run for the group, 4 is read only for the rest.</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p>You speak permission now.</p></div>
+</div>
+
+<div class="scene pencil"><h4>Your turn</h4><p>Your script says "Permission denied". Your friend says: just use <code>chmod 777</code>. Good idea?</p><p class="ans">No. That lets everybody change your script. <code>chmod u+x script.sh</code> lets you, the owner, run it.</p></div>
+
             
             <div class="subsection">
-                <div class="subsection-title">🎭 Understanding Linux Permissions - The Three-Act Play</div>
+                <div class="subsection-title">Understanding Linux Permissions - The Three-Act Play</div>
                 
                 <div class="explanation">
-                    <p><strong>💡 Think of permissions like a theater:</strong></p>
+                    <p><strong>Think of permissions like a theater:</strong></p>
                     <ul>
                         <li><strong>Owner</strong> = Director (full control)</li>
                         <li><strong>Group</strong> = Cast members (shared access)</li>
                         <li><strong>Others</strong> = Audience (limited access)</li>
                     </ul>
                     
-                    <h4>📊 Reading Permission Strings</h4>
+                    <h4>Reading Permission Strings</h4>
                     <div class="code-block">-rwxr-xr--  1 john staff  1024 Jan 10 10:30 script.sh</div>
                     <p><strong>Breaking down: -rwxr-xr--</strong></p>
                     <table style="border-collapse: collapse; width: 100%; margin: 10px 0;">
@@ -863,7 +894,7 @@
                         </tr>
                     </table>
                     
-                    <h4>🔢 Number System (The Permission Calculator)</h4>
+                    <h4>Number System (The Permission Calculator)</h4>
                     <p><strong>Each permission has a number value:</strong></p>
                     <ul>
                         <li><strong>Read (r)</strong> = 4</li>
@@ -880,7 +911,7 @@
 0 = 0     = --- (no access) - Cannot access at all
                     </div>
                     
-                    <h4>🎯 Real-world Permission Examples</h4>
+                    <h4>Real-world Permission Examples</h4>
                     <div class="code-block">chmod 755 script.sh</div>
                     <p><strong>755 breakdown:</strong><br>
                     • Owner: 7 (rwx) - can read, modify, and run the script<br>
@@ -903,7 +934,7 @@
                     <strong>Perfect for:</strong> Private files like SSH keys, passwords</p>
                     
                     <div class="code-block">chmod 777 /tmp/shared/</div>
-                    <p><strong>⚠️ 777 - DANGEROUS but sometimes needed:</strong><br>
+                    <p><strong>777 - DANGEROUS but sometimes needed:</strong><br>
                     • Everyone has full access (read, write, execute)<br>
                     • Use only for temporary directories<br>
                     • Never use on important files!</p>
@@ -911,10 +942,10 @@
             </div>
             
             <div class="subsection">
-                <div class="subsection-title">👥 User and Group Management - Building Your Team</div>
+                <div class="subsection-title">User and Group Management - Building Your Team</div>
                 
                 <div class="explanation">
-                    <h4>🏠 Understanding Ownership</h4>
+                    <h4>Understanding Ownership</h4>
                     <div class="code-block">chown john:developers project.txt</div>
                     <p><strong>Ownership format: user:group</strong><br>
                     • <strong>john</strong> = the owner (user)<br>
@@ -930,7 +961,7 @@
                     <div class="code-block">chown -R john:users /home/john/projects/</div>
                     <p><strong>Recursive ownership:</strong> Change owner and group for directory and ALL contents</p>
                     
-                    <h4>🎫 Sudo - Temporary Admin Powers</h4>
+                    <h4>Sudo - Temporary Admin Powers</h4>
                     <div class="code-block">sudo apt install software</div>
                     <p><strong>How sudo works:</strong><br>
                     1. Asks for YOUR password (not root's)<br>
@@ -947,7 +978,7 @@
                     <div class="code-block">sudo !!!</div>
                     <p><strong>Repeat last command with sudo:</strong> If you forgot sudo, this reruns last command as root</p>
                     
-                    <h4>🔄 User Switching</h4>
+                    <h4>User Switching</h4>
                     <div class="code-block">su - john</div>
                     <p><strong>Switch user completely:</strong><br>
                     • <strong>-</strong> loads john's environment (home directory, PATH, etc.)<br>
@@ -957,7 +988,7 @@
                     <div class="code-block">su john</div>
                     <p><strong>Switch user but keep environment:</strong> Become john but stay in current directory</p>
                     
-                    <h4>🛡️ Advanced Permission Features</h4>
+                    <h4>Advanced Permission Features</h4>
                     <div class="code-block">chmod u+s /usr/bin/passwd</div>
                     <p><strong>SUID (Set User ID):</strong><br>
                     • When anyone runs this file, it runs with owner's permissions<br>
@@ -977,7 +1008,7 @@
                     • Shows as 't' in others execute position: rwxrwxrwt<br>
                     • Perfect for /tmp directory</p>
                     
-                    <h4>🔍 Permission Troubleshooting</h4>
+                    <h4>Permission Troubleshooting</h4>
                     <div class="code-block">ls -la problematic_file</div>
                     <p><strong>Check current permissions:</strong> See who can do what</p>
                     
@@ -1049,15 +1080,22 @@
 
         <div id="processes" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">⚙️ Process Management - Controlling Your System's Heartbeat</div>
+            <div class="section-title">Process Management - Controlling Your System's Heartbeat</div>
+<div class="scene"><h4>How to stop a process politely <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>The test server hangs. I'll use <code>kill -9</code>!</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p>Wait. Plain <code>kill</code> asks politely. The process can save its work and leave.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>And <code>kill -9</code>?</p></div>
+<div class="say r"><div class="face" data-who="bot" data-n="1">JVM</div><p>No goodbye. It is pulled out at once. Keep it for the end.</p></div>
+</div>
+
             
             <div class="subsection">
-                <div class="subsection-title">🏥 System Monitoring - Health Check Your Computer</div>
+                <div class="subsection-title">System Monitoring - Health Check Your Computer</div>
                 
                 <div class="explanation">
-                    <p><strong>💡 Think of processes as all the different tasks your computer is doing right now</strong></p>
+                    <p><strong>Think of processes as all the different tasks your computer is doing right now</strong></p>
                     
-                    <h4>👁️ Viewing Processes - Who's Running What?</h4>
+                    <h4>Viewing Processes - Who's Running What?</h4>
                     <div class="code-block">ps aux</div>
                     <p><strong>Understanding the output columns:</strong></p>
                     <div style="font-family: monospace; background: #f1f3f4; padding: 10px; margin: 10px 0;">
@@ -1090,7 +1128,7 @@ root      5678  0.1  1.5  12345  4096 ?        S    09:15   0:15 nginx: worker
                     <div class="code-block">pgrep -f "python"</div>
                     <p><strong>Find process by name:</strong> Get PID of all processes containing "python"</p>
                     
-                    <h4>📊 Real-time Monitoring with TOP</h4>
+                    <h4>Real-time Monitoring with TOP</h4>
                     <div class="code-block">top</div>
                     <p><strong>Interactive system monitor:</strong></p>
                     <div style="font-family: monospace; background: #f1f3f4; padding: 10px; margin: 10px 0;">
@@ -1130,10 +1168,10 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
             </div>
             
             <div class="subsection">
-                <div class="subsection-title">⚡ Process Control - Starting, Stopping, and Managing</div>
+                <div class="subsection-title">Process Control - Starting, Stopping, and Managing</div>
                 
                 <div class="explanation">
-                    <h4>🔄 Background vs Foreground Jobs</h4>
+                    <h4>Background vs Foreground Jobs</h4>
                     <div class="code-block">python long_script.py</div>
                     <p><strong>Foreground process:</strong> Runs in terminal, blocks your input until finished</p>
                     
@@ -1148,7 +1186,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     • <strong>&</strong>: Run in background<br>
                     <strong>Perfect for:</strong> Long-running scripts, servers, data processing</p>
                     
-                    <h4>⏸️ Process Control Signals</h4>
+                    <h4>Process Control Signals</h4>
                     <p><strong>Signals are like different ways to tap someone on the shoulder:</strong></p>
                     
                     <div class="code-block">kill -15 1234</div>
@@ -1176,7 +1214,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     • Freezes process in place<br>
                     • Use <code>kill -CONT 1234</code> to resume</p>
                     
-                    <h4>🎯 Killing Processes by Name</h4>
+                    <h4>Killing Processes by Name</h4>
                     <div class="code-block">killall firefox</div>
                     <p><strong>Kill all Firefox processes:</strong> Convenient when you know the program name</p>
                     
@@ -1186,7 +1224,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <div class="code-block">killall -u john</div>
                     <p><strong>Kill all processes by user:</strong> Terminate all of john's processes</p>
                     
-                    <h4>🔍 Process Investigation</h4>
+                    <h4>Process Investigation</h4>
                     <div class="code-block">ps -ef | grep python</div>
                     <p><strong>Find specific processes:</strong> Show all Python processes with full details</p>
                     
@@ -1199,7 +1237,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <div class="code-block">strace -p 1234</div>
                     <p><strong>Debug running process:</strong> See what system calls process is making (advanced)</p>
                     
-                    <h4>⏰ Job Control in Terminal</h4>
+                    <h4>Job Control in Terminal</h4>
                     <div class="code-block">python script.py</div>
                     <p><strong>If running process is stuck:</strong></p>
                     <ul>
@@ -1217,7 +1255,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <div class="code-block">bg %1</div>
                     <p><strong>Send job to background:</strong> Resume job #1 in background</p>
                     
-                    <h4>🚨 Emergency Process Management</h4>
+                    <h4>Emergency Process Management</h4>
                     <div class="code-block">sudo killall -9 chrome</div>
                     <p><strong>When browser freezes:</strong> Force kill all Chrome processes</p>
                     
@@ -1287,7 +1325,16 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
 
         <div id="networking" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">🌐 Networking</div>
+            <div class="section-title">Networking</div>
+<div class="scene"><h4>"The site is down!" <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>The test environment doesn't open.</p></div>
+<div class="say r"><div class="face" data-who="ping" data-n="1">ping</div><p>Is the machine there? I knock. (Some machines never answer me, on purpose.)</p></div>
+<div class="say"><div class="face" data-who="curl" data-n="2">curl</div><p>Does the website answer? I ask for the page: <code>curl -I URL</code>.</p></div>
+<div class="say r"><div class="face" data-who="ss" data-n="3">ss</div><p>Is anyone listening on that port? I check on the server itself.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Machine, then port, then page. Check in that order.</div>
+
             
             <div class="subsection">
                 <div class="subsection-title">Network Configuration</div>
@@ -1301,7 +1348,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <p>Legacy command to view network interfaces</p>
                     
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative:</strong>
+                        <strong>Mac Alternative:</strong>
                         <div class="code-block">ifconfig</div>
                         <p>View network interfaces (works on Mac)</p>
                         <div class="code-block">networksetup -listallhardwareports</div>
@@ -1316,7 +1363,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <p>Legacy routing table display</p>
                     
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative:</strong>
+                        <strong>Mac Alternative:</strong>
                         <div class="code-block">netstat -rn</div>
                         <p>Display routing table on Mac</p>
                         <div class="code-block">route -n get default</div>
@@ -1358,7 +1405,14 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
 
         <div id="system-admin" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">🛠️ System Administration</div>
+            <div class="section-title">System Administration</div>
+<div class="scene"><h4>Is it running? <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>The database is not answering.</p></div>
+<div class="say r"><div class="face" data-who="systemctl" data-n="1">systemctl</div><p><code>systemctl status</code> tells you if I'm running, and shows my last messages.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>I restarted you. Will you start again after a reboot?</p></div>
+<div class="say r"><div class="face" data-who="systemctl" data-n="1">systemctl</div><p>Only if you <code>enable</code> me. <code>start</code> is for now, <code>enable</code> is for next time.</p></div>
+</div>
+
             
             <div class="subsection">
                 <div class="subsection-title">User Management</div>
@@ -1410,7 +1464,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <p>Reload systemd configuration files</p>
                     
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative - launchctl:</strong>
+                        <strong>Mac Alternative - launchctl:</strong>
                         <div class="code-block">launchctl list | grep com.apple.apache</div>
                         <p>Check if service is loaded and running</p>
                         
@@ -1476,7 +1530,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <p>Remove unused dependencies</p>
                     
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative - Homebrew:</strong>
+                        <strong>Mac Alternative - Homebrew:</strong>
                         <div class="code-block">brew update && brew upgrade</div>
                         <p>Update Homebrew and upgrade installed packages</p>
                         
@@ -1560,7 +1614,16 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
 
         <div id="storage" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">💾 Storage & Filesystems</div>
+            <div class="section-title">Storage & Filesystems</div>
+<div class="scene"><h4>Disk full, 5 p.m. on Friday <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>All tests fail: "No space left on device".</p></div>
+<div class="say r"><div class="face" data-who="df" data-n="1">df</div><p>I show which disk is full: <code>df -h</code>.</p></div>
+<div class="say"><div class="face" data-who="du" data-n="2">du</div><p>I show which folder is eating it: <code>du -sh *</code>.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>It's 40 GB of old screenshots. Of course it is.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> <code>df</code> = how full is the disk? <code>du</code> = who filled it?</div>
+
             
             <div class="subsection">
                 <div class="subsection-title">Disk Management</div>
@@ -1576,7 +1639,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <div class="code-block">lsblk</div>
                     <p>List block devices in tree format</p>
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative:</strong>
+                        <strong>Mac Alternative:</strong>
                         <div class="code-block">diskutil list</div>
                         <p>List all disks and partitions on macOS</p>
                     </div>
@@ -1584,7 +1647,7 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
                     <div class="code-block">fdisk -l</div>
                     <p>List disk partitions</p>
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative:</strong>
+                        <strong>Mac Alternative:</strong>
                         <div class="code-block">diskutil list</div>
                         <p>List all disks and partitions on macOS</p>
                         <div class="code-block">gpt -r show /dev/disk0</div>
@@ -1633,7 +1696,14 @@ MiB Mem :   7982.4 total,   2134.5 free,   3245.8 used,   2602.1 buff/cache
 
         <div id="scripting" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">📜 Shell Scripting</div>
+            <div class="section-title">Shell Scripting</div>
+<div class="scene"><h4>Be lazy, write a script <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Every morning I type the same five commands.</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Put them in a file. Start it with <code>#!/bin/bash</code>.</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>And if the second command fails?</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Add <code>set -e</code>. In most cases the script then stops, instead of making a bigger mess.</p></div>
+</div>
+
             
             <div class="subsection">
                 <div class="subsection-title">Basic Script Structure</div>
@@ -1696,7 +1766,14 @@ backup_files /home/user/documents</div>
 
         <div id="troubleshooting" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">🔍 Troubleshooting</div>
+            <div class="section-title">Troubleshooting</div>
+<div class="scene"><h4>Read the log, detective <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>It broke. I'll restart it.</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>And lose the clues? First <code>tail -n 100 app.log</code>.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>It says "Connection refused"...</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>See? The log knew all the time. Use <code>tail -f</code> to watch it live.</p></div>
+</div>
+
             
             <div class="subsection">
                 <div class="subsection-title">Log Analysis</div>
@@ -1760,7 +1837,15 @@ backup_files /home/user/documents</div>
 
         <div id="monitoring" class="detailed-section">
             <button class="back-btn" onclick="showView('index')">← Back to Index</button>
-            <div class="section-title">📊 System Monitoring</div>
+            <div class="section-title">System Monitoring</div>
+<div class="scene"><h4>Why is the server slow? <small></small></h4>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Is it the CPU, the memory or the disk?</p></div>
+<div class="say r"><div class="face" data-who="top" data-n="1">top</div><p>I show who uses the CPU and memory, live.</p></div>
+<div class="say"><div class="face" data-who="free" data-n="2">free</div><p>I show the memory. Look at "available", not at "free".</p></div>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>So "free" being low is fine?</p></div>
+<div class="say"><div class="face" data-who="free" data-n="2">free</div><p>Often yes. Linux uses spare memory to make files faster.</p></div>
+</div>
+
             
             <div class="subsection">
                 <div class="subsection-title">Resource Monitoring</div>
@@ -1842,7 +1927,7 @@ backup_files /home/user/documents</div>
                     <div class="code-block">lscpu</div>
                     <p>CPU architecture information</p>
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative:</strong>
+                        <strong>Mac Alternative:</strong>
                         <div class="code-block">sysctl -n machdep.cpu.brand_string</div>
                         <p>Get CPU model information</p>
                         <div class="code-block">system_profiler SPHardwareDataType</div>
@@ -1852,7 +1937,7 @@ backup_files /home/user/documents</div>
                     <div class="code-block">lsblk -f</div>
                     <p>Block devices with filesystem info</p>
                     <div class="mac-alternative">
-                        <strong>📱 Mac Alternative:</strong>
+                        <strong>Mac Alternative:</strong>
                         <div class="code-block">diskutil info /dev/disk1</div>
                         <p>Detailed disk information on macOS</p>
                         <div class="code-block">system_profiler SPStorageDataType</div>
@@ -1946,5 +2031,6 @@ backup_files /home/user/documents</div>
             });
         });
     </script>
+    <script src="theme.js"></script>
 </body>
 </html>
