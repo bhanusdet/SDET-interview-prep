@@ -88,6 +88,17 @@ This repository contains **comprehensive collections of tricky Java MCQs, guides
 - Process management and system control
 - Advanced shell scripting and automation
 
+### 9. **[Git-Practical-Guide.html](Git-Practical-Guide.html)** - Git at Work
+🔹 **11 short interactive missions covering a developer's daily Git work**:
+- Clone, branch, commit, push and open a pull request
+- Review a teammate's branch and keep yours up to date
+- Fix merge conflicts and rejected pushes
+- Pause for an urgent fix (stash, cherry-pick)
+- Undo mistakes and recover lost commits
+- Squash messy commits before review
+- Find what broke the build (blame, bisect)
+- Step-by-step terminals, games and quizzes, plus quick fixes, interview cards and a cheat sheet
+
 ## 🚀 How to Use
 
 ### Option 1: Online Viewing (Recommended)
@@ -111,6 +122,7 @@ This repository contains **comprehensive collections of tricky Java MCQs, guides
    - `Java-Design-Patterns-Guide.html` - Design patterns with examples
    - `Java-Core-Comparisons.html` - Side-by-side concept comparisons
    - `Linux-Complete-Guide.html` - Comprehensive Linux commands reference
+   - `Git-Practical-Guide.html` - Daily-work Git in interactive missions
 
 ## 💡 Features
 
@@ -210,10 +222,10 @@ This project is open source and available under the [MIT License](LICENSE).
 - **Total MCQs**: 128+ interactive questions across all major Java topics
 - **Programming Problems**: 40 essential SDET problems (20 Array + 20 String) with **navigation-based interface**
 - **Solution Approaches**: 80+ different implementation methods across all programming problems
-- **Comprehensive Guides**: 4 complete guides (Collections, Design Patterns, Core Comparisons, Linux Commands)
+- **Comprehensive Guides**: 5 complete guides (Collections, Design Patterns, Core Comparisons, Linux Commands, Git)
 - **Comparison Tables**: 17+ detailed side-by-side comparisons
 - **Linux Commands**: 100+ essential commands with examples and explanations
-- **Topics Covered**: OOP, Exception Handling, Array Programming, String Programming, Collections, Design Patterns, Core Java, Linux System Administration
+- **Topics Covered**: OOP, Exception Handling, Array Programming, String Programming, Collections, Design Patterns, Core Java, Linux System Administration, Git
 - **Manual Implementation Focus**: No built-in functions - pure algorithmic thinking
 - **Interface Types**: Both accordion (MCQs/Guides) and navigation-based (Programming Problems)
 - **Mobile Optimized**: 100% responsive design for all devices

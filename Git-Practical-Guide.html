@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git at Work - Practical Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 45px 0; text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 10px; }
+        .header p { font-size: 1.15rem; max-width: 640px; margin: 0 auto; }
+        .header a { color: white; display: inline-block; margin-top: 14px; }
+        .nav-toggle { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; gap: 12px; }
+        .nav-btn { background: #2471a3; color: white; border: none; padding: 11px 24px; border-radius: 25px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: inherit; }
+        .nav-btn:hover { background: #1f618d; }
+        .nav-btn.active { background: #2c3e50; }
+        button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #f39c12; outline-offset: 2px; }
+        .view { display: none; margin-bottom: 50px; }
+        .view.active { display: block; }
+        .intro { max-width: 760px; margin: 0 auto 25px; text-align: center; }
+
+        .learn { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; align-items: start; }
+        .side { position: sticky; top: 15px; background: white; border-radius: 10px; padding: 16px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-height: calc(100vh - 30px); overflow-y: auto; }
+        .side a { display: block; padding: 6px 10px; border-radius: 6px; color: #2c3e50; text-decoration: none; font-size: 0.93rem; }
+        .side a:hover { background: #ecf0f1; }
+        .side a.active { background: #2c3e50; color: white; }
+        .side a.done::after { content: ' ✓'; color: #1e8449; font-weight: bold; }
+        .side a.active.done::after { color: #7dcea0; }
+        .progress { padding: 0 10px 10px; font-size: 0.9rem; color: #555; }
+        .bar { height: 6px; background: #e0e6ed; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+        .bar div { height: 100%; width: 0; background: #27ae60; }
+        .pick { display: none; width: 100%; padding: 12px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; }
+
+        .lesson { display: none; background: white; border-radius: 10px; padding: 35px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .lesson.active { display: block; }
+        .lesson h2 { color: #2c3e50; font-size: 1.9rem; line-height: 1.25; }
+        .lesson .sub { color: #5d6d7e; border-bottom: 3px solid #3498db; padding-bottom: 12px; margin-bottom: 20px; }
+        .lesson h3 { color: #2c3e50; font-size: 1.25rem; margin: 30px 0 10px; }
+        .lesson > p, .lesson > ul { max-width: 74ch; margin-bottom: 14px; }
+        .lesson ul { padding-left: 22px; }
+        .lesson li { margin-bottom: 6px; }
+        .why { background: #eaf4fb; border-radius: 8px; padding: 14px 18px; }
+        .note, .warn { max-width: 74ch; border-radius: 8px; padding: 13px 18px; margin: 18px 0; }
+        .note { background: #e9f7ef; }
+        .warn { background: #fdedec; }
+        code { background: #ecf0f1; padding: 2px 6px; border-radius: 4px; font-family: Monaco, Consolas, monospace; font-size: 0.86em; color: #a93226; overflow-wrap: break-word; }
+        kbd { border: 1px solid #95a5a6; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-family: inherit; background: white; }
+        details { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 8px; padding: 12px 18px; margin: 12px 0; background: white; }
+        summary { cursor: pointer; font-weight: 600; color: #2c3e50; }
+        details p { margin-top: 10px; }
+
+        .term { position: relative; background: #2c3e50; border-radius: 8px; margin: 14px 0 18px; }
+        .term pre { color: #ecf0f1; padding: 16px 18px; font-family: Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; overflow-x: auto; }
+        .term:not(.plain) pre { padding-top: 40px; }
+        .term .c { color: #ffffff; font-weight: 600; }
+        .term .c::before { content: '$ '; color: #2ecc71; }
+        .term .o { color: #b9c6d0; }
+        .term .r { color: #f8c471; }
+        .copy { position: absolute; top: 8px; right: 8px; background: #46627f; color: white; border: none; border-radius: 5px; padding: 4px 12px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+        .copy:hover { background: #5d7b9a; }
+
+        .scroll { overflow-x: auto; margin: 14px 0 18px; }
+        table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 0.95rem; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e0e6ed; }
+        th { background: #ecf0f1; color: #2c3e50; }
+        td.ok { color: #1e8449; font-weight: 600; }
+        td.bad { color: #c0392b; font-weight: 600; }
+
+        .widget { border: 1px solid #d5dbdb; border-radius: 10px; padding: 18px; margin: 14px 0 18px; }
+        .places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .place { background: #ecf0f1; border-radius: 8px; padding: 12px; text-align: center; font-size: 0.9rem; }
+        .place b { display: block; }
+        .ver { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 15px; background: #616a6b; color: white; font-weight: 600; }
+        .ver.new { background: #1e8449; }
+        .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+        .btns button { background: white; border: 1px solid #2471a3; color: #1f618d; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-size: 0.9rem; font-family: inherit; }
+        .btns button:hover { background: #eaf4fb; }
+        .btns button[aria-pressed="true"] { background: #2471a3; color: white; }
+        .msg { min-height: 3.3em; }
+        .widget svg { width: 100%; min-width: 460px; display: block; }
+
+        .foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 35px; padding-top: 20px; border-top: 1px solid #e0e6ed; }
+        .foot button { background: #2471a3; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-family: inherit; }
+        .foot button:hover { background: #1f618d; }
+        .foot .mark { background: #1e8449; }
+        .foot .mark:hover { background: #196f3d; }
+        .foot button:disabled { visibility: hidden; }
+        .catch { font-size: 0.92rem; color: #555; margin-bottom: 14px; }
+        .catch button { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+        .card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #2c3e50; font-size: 1.12rem; line-height: 1.35; margin-bottom: 8px; }
+        .card .term pre { font-size: 0.8rem; }
+        .card a { color: #1f618d; }
+        .cheat div { padding: 8px 0; border-bottom: 1px solid #ecf0f1; }
+        .cheat div:last-child { border: none; }
+        .cheat button { background: #2c3e50; color: white; border: none; border-radius: 5px; padding: 5px 10px; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+        .cheat button:hover { background: #46627f; }
+        .cheat span { display: block; color: #555; font-size: 0.92rem; margin-top: 3px; }
+        .qa { max-width: 860px; margin: 0 auto; }
+        .qa h2 { color: #2c3e50; font-size: 1.4rem; margin: 30px 0 10px; }
+        .qa details { max-width: none; }
+
+        .term .step { display: block; }
+        .term .step.todo { display: none; }
+        .term .step.now { animation: show 0.25s; }
+        @keyframes show { from { opacity: 0; transform: translateY(4px); } }
+        .term.play pre:empty, .term.play.fresh pre { padding-bottom: 0; }
+        .ask { padding: 4px 18px 16px; }
+        .ask .hint { color: #f8c471; font-size: 0.85rem; margin-bottom: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Monaco, Consolas, monospace; }
+        .ask .hint b { color: #ecf0f1; font-weight: 400; }
+        .ask form { display: flex; gap: 8px; }
+        .ask input { flex: 1; min-width: 0; background: #1f2d3a; border: 1px solid #5d7b9a; border-radius: 6px; color: #fff; padding: 9px 12px; font-family: Monaco, Consolas, monospace; font-size: 0.88rem; }
+        .ask input::placeholder { color: #a9b7c3; }
+        .ask button { background: #1e8449; color: white; border: none; border-radius: 6px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+        .ask button:hover { background: #196f3d; }
+        .ask .all { background: none; padding: 6px 0 0; font-weight: 400; font-size: 0.85rem; color: #d6e4ef; text-decoration: underline; }
+        .ask .all:hover { background: none; }
+        .quiz { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+        .quiz button { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px 14px; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; font: inherit; cursor: pointer; }
+        .quiz button:hover:not(:disabled) { background: #eaf4fb; }
+        .quiz button.good { background: #e9f7ef; border-color: #1e8449; font-weight: 600; }
+        .quiz button.wrong { background: #fdedec; border-color: #c0392b; }
+        .why-ans { margin-top: 10px; }
+        .widget textarea { width: 100%; font-family: Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.6; padding: 12px; border: 1px solid #95a5a6; border-radius: 8px; background: #fdfefe; color: #2c3e50; }
+        .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; }
+        .files div { padding: 8px 10px; border-radius: 6px; background: #eaf4fb; overflow-wrap: anywhere; }
+        .files .off { background: #ecf0f1; color: #616a6b; text-decoration: line-through; }
+        .files small { display: block; font-family: -apple-system, 'Segoe UI', sans-serif; }
+        .win { color: #1e8449; font-weight: 600; }
+        .rows { display: grid; gap: 8px; }
+        .rows div { background: #ecf0f1; border-radius: 8px; padding: 8px 12px; min-height: 46px; }
+        .rows b { display: inline-block; min-width: 190px; font-size: 0.9rem; }
+        .chip { display: inline-block; background: #616a6b; color: white; border-radius: 12px; padding: 2px 10px; margin: 2px; font-size: 0.82rem; }
+        .chip.a { background: #1e8449; } .chip.r { background: #9c640c; }
+        .btns button.good { background: #1e8449; border-color: #1e8449; color: white; } .btns button.wrong { background: #c0392b; border-color: #c0392b; color: white; }
+        .btns button.dim { opacity: 0.45; }
+        .btns button:disabled { cursor: default; }
+        .flash { max-width: 620px; margin: 0 auto 20px; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .flash h2 { color: #2c3e50; font-size: 1.35rem; line-height: 1.35; margin: 10px 0 18px; }
+        .flash .btns { justify-content: center; }
+        .flash p { text-align: left; }
+        .flash .left { text-align: center; color: #555; font-size: 0.92rem; }
+        .search { display: block; width: 100%; max-width: 480px; margin: 0 auto 25px; padding: 12px 16px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 25px; }
+        .link { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+        .cheat.hide button:not(.seen) { color: transparent; }
+        [hidden] { display: none !important; }
+
+        .toast { position: fixed; top: 20px; right: 20px; background: #1e8449; color: white; padding: 10px 20px; border-radius: 5px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 10; }
+        .toast.show { opacity: 1; }
+
+        @media (max-width: 860px) {
+            .learn { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+            .side { position: static; max-height: none; padding: 14px; }
+            .side nav { display: none; }
+            .pick { display: block; }
+            .lesson { padding: 24px 18px; }
+            .header h1 { font-size: 2rem; }
+            .places { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+        @media print { .ask { display: none; } .term .step.todo { display: block; } .side, .nav-toggle, .copy, .foot, .catch { display: none; } .learn { display: block; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Git at Work</h1>
+            <p>Your first weeks as a developer, in 11 short missions. Only the Git you use in a real job. Nothing to install.</p>
+            <a href="index.html">← All interview topics</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="nav-toggle">
+            <button class="nav-btn" data-view="learn">Missions</button>
+            <button class="nav-btn" data-view="fix">Help, it broke</button>
+            <button class="nav-btn" data-view="interview">Interview cards</button>
+            <button class="nav-btn" data-view="cheat">Cheat sheet</button>
+        </div>
+
+        <div id="learn" class="view">
+            <div class="learn">
+                <div class="side">
+                    <div class="progress"><span id="count"></span><div class="bar"><div id="fill"></div></div></div>
+                    <select class="pick" id="pick" aria-label="Choose a mission"><option value="join">1. Day 1: get the project</option><option value="ticket">2. Your first ticket</option><option value="pr">3. Open a pull request</option><option value="update">4. main moved on</option><option value="conflict">5. Merge conflict</option><option value="rejected">6. Push rejected</option><option value="urgent">7. Drop everything, bug in live!</option><option value="undo">8. Undo a mistake</option><option value="panic">9. "I lost my work!"</option><option value="squash">10. Clean up before review</option><option value="broke">11. Who broke it?</option></select>
+                    <nav aria-label="Missions"><a href="#join">1. Day 1: get the project</a><a href="#ticket">2. Your first ticket</a><a href="#pr">3. Open a pull request</a><a href="#update">4. main moved on</a><a href="#conflict">5. Merge conflict</a><a href="#rejected">6. Push rejected</a><a href="#urgent">7. Drop everything, bug in live!</a><a href="#undo">8. Undo a mistake</a><a href="#panic">9. "I lost my work!"</a><a href="#squash">10. Clean up before review</a><a href="#broke">11. Who broke it?</a></nav>
+                </div>
+                <div>
+<section class="lesson" id="join">
+<h2>1. Day 1: get the project</h2>
+<p class="sub">You joined a team. The code already exists.</p>
+<script type="text/plain" class="setup">mkdir -p ~/git-practice
+cd ~/git-practice
+git init -q --bare -b main shop-server.git
+git clone -q shop-server.git ravi
+cd ravi
+git symbolic-ref HEAD refs/heads/main
+git config user.name "Ravi"
+git config user.email "ravi@example.com"
+printf 'api.url=https://api.shop.example\ntimeout=10\nretries=1\n' > config.properties
+echo 'function login() {}' > login.js
+printf 'node_modules/\n*.log\n' > .gitignore
+git add .
+git commit -q -m "SHOP-90 Start project"
+git push -q -u origin main
+git push -q origin main:release/1.0
+cd ..</script>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git clone shop-server.git shop-app</span>
+<span class="o">Cloning into &#x27;shop-app&#x27;...
+done.</span></span><span class="step"><span class="c">cd shop-app</span></span><span class="step"><span class="r"># Your name goes on every commit</span>
+<span class="c">git config user.name &quot;Asha&quot;</span></span><span class="step"><span class="c">git config user.email &quot;asha@example.com&quot;</span></span><span class="step"><span class="c">git log --oneline</span>
+<span class="o">becb331 SHOP-90 Start project</span></span><span class="step"><span class="c">git status</span>
+<span class="o">On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+
+nothing to commit, working tree clean</span></span></pre></div>
+<p>At work, <code>clone</code> takes the link from your team's GitHub, GitLab or Bitbucket page. Add <code>--global</code> to the <code>config</code> commands to set your name once for all projects.</p>
+<h3>Where is my change right now?</h3>
+<p>Edit the file, then move it to your team. Can you make all four places match?</p>
+<div id="sim"></div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>You committed your work, then your laptop died. Is the work safe?</b></p><button>Yes. Commit saves it to the server</button><button data-ok>No. A commit stays on your computer until you push</button><button>Yes, if you ran git add first</button><p class="why-ans" hidden>Push at the end of every day, even if the work is not finished.</p></div>
+</section>
+<section class="lesson" id="ticket">
+<h2>2. Your first ticket</h2>
+<p class="sub">SHOP-101: add a coupon feature.</p>
+<p>Never work directly on <code>main</code>. Update it, create a branch, then code.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Already on &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span><span class="step"><span class="c">git pull</span>
+<span class="o">Already up to date.</span></span><span class="step"><span class="c">git switch -c feat/SHOP-101-coupon</span>
+<span class="o">Switched to a new branch &#x27;feat/SHOP-101-coupon&#x27;</span></span><span class="step"><span class="c">echo &#x27;function applyCoupon() {}&#x27; &gt; coupon.js</span></span><span class="step"><span class="c">echo &#x27;API_KEY=not-a-real-key&#x27; &gt; .env</span></span><span class="step"><span class="c">git status -s</span>
+<span class="o">?? .env
+?? coupon.js</span></span></pre></div>
+<p>Stop: <code>.env</code> holds a secret key. If you ran <code>git add .</code> now, it would go in too. Ignore it, then check exactly what you are about to commit.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">echo &#x27;.env&#x27; &gt;&gt; .gitignore</span></span><span class="step"><span class="c">git add coupon.js .gitignore</span></span><span class="step"><span class="c">git status -s</span>
+<span class="o">M  .gitignore
+A  coupon.js</span></span><span class="step"><span class="c">git diff --staged</span>
+<span class="o">diff --git a/.gitignore b/.gitignore
+index 552f221..53a89d1 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,2 +1,3 @@
+ node_modules/
+ *.log
++.env
+diff --git a/coupon.js b/coupon.js
+new file mode 100644
+index 0000000..b6f07cb
+--- /dev/null
++++ b/coupon.js
+@@ -0,0 +1 @@
++function applyCoupon() {}</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-101 Add coupon code&quot;</span>
+<span class="o">[feat/SHOP-101-coupon 8d74f2d] SHOP-101 Add coupon code
+ 2 files changed, 2 insertions(+)
+ create mode 100644 coupon.js</span></span></pre></div>
+<h3>Game: hide the junk</h3>
+<p>Edit the <code>.gitignore</code> rules so that only junk and secrets are ignored.</p>
+<div id="ignore"></div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>You ran git add, then fixed a typo in the same file. What does git commit save?</b></p><button>Nothing, Git shows an error</button><button>The version with the typo fix</button><button data-ok>The version without the typo fix</button><p class="why-ans" hidden>git add copies the file as it is at that moment. Add it again after editing.</p></div>
+<div class="quiz"><p><b>Which commit message will help a teammate next year?</b></p><button data-ok>SHOP-101 Add coupon code</button><button>final version 2</button><button>fixed changes</button><p class="why-ans" hidden>The ticket number tells them why, and the words tell them what.</p></div>
+</section>
+<section class="lesson" id="pr">
+<h2>3. Open a pull request</h2>
+<p class="sub">Push, get reviewed, merge, clean up.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git push -u origin feat/SHOP-101-coupon</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      feat/SHOP-101-coupon -&gt; feat/SHOP-101-coupon
+branch &#x27;feat/SHOP-101-coupon&#x27; set up to track &#x27;origin/feat/SHOP-101-coupon&#x27;.</span></span></pre></div>
+<p>Now open the pull request (PR) on your Git website. The reviewer writes: <em>"How does a user remove a coupon?"</em> Commit on the same branch and push. The PR updates itself.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">echo &#x27;function removeCoupon() {}&#x27; &gt;&gt; coupon.js</span></span><span class="step"><span class="c">git commit -am &quot;SHOP-101 Allow removing a coupon&quot;</span>
+<span class="o">[feat/SHOP-101-coupon 4e8da0e] SHOP-101 Allow removing a coupon
+ 1 file changed, 1 insertion(+)</span></span><span class="step"><span class="c">git push</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+   8d74f2d..4e8da0e  feat/SHOP-101-coupon -&gt; feat/SHOP-101-coupon</span></span></pre></div>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/feat/SHOP-101-coupon -m "Merge PR: SHOP-101 coupons" && git push -q && git push -q origin --delete feat/SHOP-101-coupon)</script>
+<p>Approved and merged. Clean up, so you are ready for the next ticket.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span><span class="step"><span class="c">git pull --prune</span>
+<span class="o">From /home/you/git-practice/shop-server
+ - [deleted]         (none)     -&gt; origin/feat/SHOP-101-coupon
+   becb331..a3a027a  main       -&gt; origin/main
+Updating becb331..a3a027a
+Fast-forward
+ .gitignore | 1 +
+ coupon.js  | 2 ++
+ 2 files changed, 3 insertions(+)
+ create mode 100644 coupon.js</span></span><span class="step"><span class="c">git branch -d feat/SHOP-101-coupon</span>
+<span class="o">Deleted branch feat/SHOP-101-coupon (was 4e8da0e).</span></span></pre></div>
+<div class="note"><b>"Not fully merged"?</b> Common when your team uses <b>Squash and merge</b>. If the website says the PR is merged, delete the branch with <code>git branch -D NAME</code>.</div>
+<h3>Your turn to review</h3>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git switch -q -c feat/SHOP-102-search && echo 'function search() {}' > search.js && git add . && git commit -q -m "SHOP-102 Add search" && git push -q -u origin feat/SHOP-102-search && git switch -q main)</script>
+<p>Ravi asks you to test his PR. Get his branch, run it, and see what he changed.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git fetch</span>
+<span class="o">From /home/you/git-practice/shop-server
+ * [new branch]      feat/SHOP-102-search -&gt; origin/feat/SHOP-102-search</span></span><span class="step"><span class="c">git switch feat/SHOP-102-search</span>
+<span class="o">Switched to a new branch &#x27;feat/SHOP-102-search&#x27;
+branch &#x27;feat/SHOP-102-search&#x27; set up to track &#x27;origin/feat/SHOP-102-search&#x27;.</span></span><span class="step"><span class="c">git diff --stat origin/main...HEAD</span>
+<span class="o"> search.js | 1 +
+ 1 file changed, 1 insertion(+)</span></span><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span></pre></div>
+<h3>Game: put the day in order</h3>
+<div id="order"></div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>Your reviewer asks for a change. What do you do?</b></p><button>Close the PR and open a new one</button><button>Push the fix directly to main</button><button data-ok>Commit on the same branch and push</button><p class="why-ans" hidden>The PR follows the branch, so each push updates it.</p></div>
+</section>
+<section class="lesson" id="update">
+<h2>4. main moved on</h2>
+<p class="sub">Your branch is behind. Bring it up to date.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch -c feat/SHOP-103-cart</span>
+<span class="o">Switched to a new branch &#x27;feat/SHOP-103-cart&#x27;</span></span><span class="step"><span class="c">echo &#x27;function addToCart() {}&#x27; &gt; cart.js</span></span><span class="step"><span class="c">git add cart.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-103 Add cart&quot;</span>
+<span class="o">[feat/SHOP-103-cart 90c491a] SHOP-103 Add cart
+ 1 file changed, 1 insertion(+)
+ create mode 100644 cart.js</span></span></pre></div>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && echo 'function pay() {}' > pay.js && git add . && git commit -q -m "SHOP-99 Add payment" && git push -q)</script>
+<p>Meanwhile, Ravi's payment work was merged. See what you are missing, then put your work on top of it.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git fetch</span>
+<span class="o">From /home/you/git-practice/shop-server
+   a3a027a..de0cd2d  main       -&gt; origin/main</span></span><span class="step"><span class="c">git log --oneline HEAD..origin/main</span>
+<span class="o">de0cd2d SHOP-99 Add payment</span></span><span class="step"><span class="c">git rebase origin/main</span>
+<span class="o">Rebasing (1/1)
+Successfully rebased and updated refs/heads/feat/SHOP-103-cart.</span></span><span class="step"><span class="c">git log --oneline -3</span>
+<span class="o">1bc0202 SHOP-103 Add cart
+de0cd2d SHOP-99 Add payment
+a3a027a Merge PR: SHOP-101 coupons</span></span><span class="step"><span class="c">git push -u origin feat/SHOP-103-cart</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      feat/SHOP-103-cart -&gt; feat/SHOP-103-cart
+branch &#x27;feat/SHOP-103-cart&#x27; set up to track &#x27;origin/feat/SHOP-103-cart&#x27;.</span></span></pre></div>
+<p>Some teams use <code>git merge origin/main</code> here instead. Click to see the difference:</p>
+<div id="graph"></div>
+<div class="warn"><b>One rule:</b> do not rebase a branch that someone else is also working on. Use merge there.</div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>What does git fetch change in your files?</b></p><button>It deletes your edits</button><button data-ok>Nothing. It only downloads</button><button>It adds your teammates' changes to your files</button><p class="why-ans" hidden>fetch is always safe to run. pull is fetch plus a merge or rebase.</p></div>
+<div class="quiz"><p><b>You and Ravi both work on one branch. How do you bring in the latest main?</b></p><button data-ok>Merge main into it</button><button>Rebase it and force push</button><p class="why-ans" hidden>A rebase makes new copies of commits that Ravi already has. Merge leaves them alone.</p></div>
+</section>
+<section class="lesson" id="conflict">
+<h2>5. Merge conflict</h2>
+<p class="sub">Two people changed the same line.</p>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/feat/SHOP-103-cart -m "Merge PR: SHOP-103 cart" && git push -q)</script>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is behind &#x27;origin/main&#x27; by 1 commit, and can be fast-forwarded.
+  (use &quot;git pull&quot; to update your local branch)</span></span><span class="step"><span class="c">git pull -q</span></span><span class="step"><span class="c">git switch -c feat/SHOP-104-slow-api</span>
+<span class="o">Switched to a new branch &#x27;feat/SHOP-104-slow-api&#x27;</span></span><span class="step"><span class="r"># Same as editing the file by hand: timeout 10 becomes 30</span>
+<span class="c">perl -pi -e &#x27;s/timeout=10/timeout=30/&#x27; config.properties</span></span><span class="step"><span class="c">git commit -am &quot;SHOP-104 Wait longer for slow API&quot;</span>
+<span class="o">[feat/SHOP-104-slow-api 3d58ec4] SHOP-104 Wait longer for slow API
+ 1 file changed, 1 insertion(+), 1 deletion(-)</span></span></pre></div>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && perl -pi -e 's/timeout=10/timeout=15/' config.properties && git commit -q -am "SHOP-98 Raise timeout a little" && git push -q)</script>
+<p>Ravi changed the same line to 15 and merged first.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git fetch</span>
+<span class="o">From /home/you/git-practice/shop-server
+   dd2fc92..2d128a5  main       -&gt; origin/main</span></span><span class="step"><span class="c">git merge origin/main</span>
+<span class="o">Auto-merging config.properties
+CONFLICT (content): Merge conflict in config.properties
+Automatic merge failed; fix conflicts and then commit the result.</span></span><span class="step"><span class="c">git status -s</span>
+<span class="o">UU config.properties</span></span><span class="step"><span class="c">cat config.properties</span>
+<span class="o">api.url=https://api.shop.example
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+timeout=30
+=======
+timeout=15
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main
+retries=1</span></span></pre></div>
+<p>Git is asking a question: <b>which one is right?</b> Above <code>=======</code> is yours. Below it is what came from <code>main</code>.</p>
+<h3>Fix it yourself</h3>
+<p>You ask Ravi, and you both agree on <b>20</b>. Edit the file until the check passes.</p>
+<div id="conflictfix"></div>
+<p>Then tell Git it is solved:</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="r"># Writes the fixed file, same as your edit above</span>
+<span class="c">printf &#x27;api.url=https://api.shop.example\ntimeout=20\nretries=1\n&#x27; &gt; config.properties</span></span><span class="step"><span class="c">git add config.properties</span></span><span class="step"><span class="c">git commit -m &quot;Merge main, agree on timeout of 20&quot;</span>
+<span class="o">[feat/SHOP-104-slow-api c51c5f5] Merge main, agree on timeout of 20</span></span><span class="step"><span class="c">git push -u origin feat/SHOP-104-slow-api</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      feat/SHOP-104-slow-api -&gt; feat/SHOP-104-slow-api
+branch &#x27;feat/SHOP-104-slow-api&#x27; set up to track &#x27;origin/feat/SHOP-104-slow-api&#x27;.</span></span></pre></div>
+<div class="note"><b>Not sure?</b> <code>git merge --abort</code> takes you back to before the merge. If you were rebasing, finish with <code>git rebase --continue</code> or leave with <code>git rebase --abort</code>. In a rebase the two sides are swapped, so read the code, not just the labels.</div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>The markers are gone and Git is happy. What is next?</b></p><button>Delete the branch</button><button data-ok>Run the app or tests, then push</button><button>Push at once</button><p class="why-ans" hidden>Git only checks that you marked the file as solved. It cannot tell if the code works.</p></div>
+</section>
+<section class="lesson" id="rejected">
+<h2>6. Push rejected</h2>
+<p class="sub">A teammate pushed before you.</p>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git fetch -q && git switch -q feat/SHOP-104-slow-api && echo 'function retry() {}' > retry.js && git add . && git commit -q -m "SHOP-104 Add retry helper" && git push -q && git switch -q main)</script>
+<p>Ravi is helping on your branch. You both commit, and he pushes first.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">echo &#x27;function showSlowMessage() {}&#x27; &gt; message.js</span></span><span class="step"><span class="c">git add message.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-104 Tell user the API is slow&quot;</span>
+<span class="o">[feat/SHOP-104-slow-api a6a8d53] SHOP-104 Tell user the API is slow
+ 1 file changed, 1 insertion(+)
+ create mode 100644 message.js</span></span><span class="step"><span class="c">git push</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ ! [rejected]        feat/SHOP-104-slow-api -&gt; feat/SHOP-104-slow-api (fetch first)
+error: failed to push some refs to &#x27;/home/you/git-practice/shop-server.git&#x27;
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: &#x27;git pull&#x27; before pushing again.
+hint: See the &#x27;Note about fast-forwards&#x27; in &#x27;git push --help&#x27; for details.</span></span></pre></div>
+<p>In plain words: <em>"The server has work you don't have. Get it first."</em></p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git pull --rebase</span>
+<span class="o">From /home/you/git-practice/shop-server
+   c51c5f5..3d9ffb2  feat/SHOP-104-slow-api -&gt; origin/feat/SHOP-104-slow-api
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/feat/SHOP-104-slow-api.</span></span><span class="step"><span class="c">git push</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+   3d9ffb2..dc8f7e9  feat/SHOP-104-slow-api -&gt; feat/SHOP-104-slow-api</span></span></pre></div>
+<h3>Play: you and Ravi</h3>
+<p>Make a push fail, then fix it.</p>
+<div id="team"></div>
+<div class="warn"><b>Never answer this error with <code>git push --force</code>.</b> It deletes Ravi's commit from the server.</div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>Push rejected: 'fetch first'. What do you run?</b></p><button>Delete the project and clone again</button><button data-ok>git pull --rebase, then git push</button><button>git push --force</button><p class="why-ans" hidden>Pull brings your teammate's work in, and your commit goes on top.</p></div>
+</section>
+<section class="lesson" id="urgent">
+<h2>7. Drop everything, bug in live!</h2>
+<p class="sub">Pause your work, fix it, come back.</p>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/feat/SHOP-104-slow-api -m "Merge PR: SHOP-104 slow API" && git push -q)</script>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is behind &#x27;origin/main&#x27; by 1 commit, and can be fast-forwarded.
+  (use &quot;git pull&quot; to update your local branch)</span></span><span class="step"><span class="c">git pull -q</span></span><span class="step"><span class="c">git switch -c feat/SHOP-105-wishlist</span>
+<span class="o">Switched to a new branch &#x27;feat/SHOP-105-wishlist&#x27;</span></span><span class="step"><span class="c">echo &#x27;function addToWishlist() {}&#x27; &gt; wishlist.js</span></span><span class="step"><span class="c">git status -s</span>
+<span class="o">?? wishlist.js</span></span></pre></div>
+<p>Your manager: <em>"Login is broken for customers. Can you look now?"</em> Put your half-done work on a shelf. <code>-u</code> includes new files.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git stash push -u -m &quot;wishlist half done&quot;</span>
+<span class="o">Saved working directory and index state On feat/SHOP-105-wishlist: wishlist half done</span></span><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span><span class="step"><span class="c">git switch -c fix/SHOP-106-login</span>
+<span class="o">Switched to a new branch &#x27;fix/SHOP-106-login&#x27;</span></span><span class="step"><span class="c">echo &#x27;function login() { return checkPassword(); }&#x27; &gt; login.js</span></span><span class="step"><span class="c">git commit -am &quot;SHOP-106 Fix login&quot;</span>
+<span class="o">[fix/SHOP-106-login 324e9cb] SHOP-106 Fix login
+ 1 file changed, 1 insertion(+), 1 deletion(-)</span></span><span class="step"><span class="c">git push -u origin fix/SHOP-106-login</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      fix/SHOP-106-login -&gt; fix/SHOP-106-login
+branch &#x27;fix/SHOP-106-login&#x27; set up to track &#x27;origin/fix/SHOP-106-login&#x27;.</span></span></pre></div>
+<p>You open a PR to <code>main</code>. But customers use version 1.0, so the release branch needs the same fix, and only that fix. <b>Cherry-pick</b> copies one commit.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch -c fix/SHOP-106-login-1.0 origin/release/1.0</span>
+<span class="o">Switched to a new branch &#x27;fix/SHOP-106-login-1.0&#x27;
+branch &#x27;fix/SHOP-106-login-1.0&#x27; set up to track &#x27;origin/release/1.0&#x27;.</span></span><span class="step"><span class="c">git cherry-pick fix/SHOP-106-login</span>
+<span class="o">[fix/SHOP-106-login-1.0 068015d] SHOP-106 Fix login
+ Date: Mon Jan 5 22:50:00 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)</span></span><span class="step"><span class="c">git push -u origin fix/SHOP-106-login-1.0</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      fix/SHOP-106-login-1.0 -&gt; fix/SHOP-106-login-1.0
+branch &#x27;fix/SHOP-106-login-1.0&#x27; set up to track &#x27;origin/fix/SHOP-106-login-1.0&#x27;.</span></span></pre></div>
+<p>Open a second PR, to <code>release/1.0</code>. Then take your work off the shelf:</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch feat/SHOP-105-wishlist</span>
+<span class="o">Switched to branch &#x27;feat/SHOP-105-wishlist&#x27;</span></span><span class="step"><span class="c">git stash pop</span>
+<span class="o">Already up to date.
+On branch feat/SHOP-105-wishlist
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	wishlist.js
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+Dropped refs/stash@{0} (e84c6943cb63d9341033e7d7ec63f1b5a2fc2a7a)</span></span><span class="step"><span class="c">git add wishlist.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-105 Add wishlist&quot;</span>
+<span class="o">[feat/SHOP-105-wishlist 8227676] SHOP-105 Add wishlist
+ 1 file changed, 1 insertion(+)
+ create mode 100644 wishlist.js</span></span></pre></div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>You run git stash without -u. What happens to a brand new file?</b></p><button>It is deleted</button><button data-ok>It stays in your folder</button><button>It is stashed too</button><p class="why-ans" hidden>Plain stash takes only files Git already tracks. -u adds the new ones.</p></div>
+<div class="quiz"><p><b>The release needs one fix from main, nothing else. Which command?</b></p><button>git merge main</button><button>git stash</button><button data-ok>git cherry-pick</button><p class="why-ans" hidden>Merging main would also bring every unfinished feature into the release.</p></div>
+</section>
+<section class="lesson" id="undo">
+<h2>8. Undo a mistake</h2>
+<p class="sub">Everyone needs this every week.</p>
+<p>Only one question matters: <b>how far did the mistake get?</b> Click your situation.</p>
+<div id="undopick"></div>
+<h3>Try the common ones</h3>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="r"># 1. Throw away an edit</span>
+<span class="c">echo &#x27;asdfgh&#x27; &gt;&gt; login.js</span></span><span class="step"><span class="c">git restore login.js</span></span><span class="step"><span class="r"># 2. Take a file out of the next commit</span>
+<span class="c">echo &#x27;my notes&#x27; &gt; notes.txt</span></span><span class="step"><span class="c">git add .</span></span><span class="step"><span class="c">git restore --staged notes.txt</span></span><span class="step"><span class="c">git status -s</span>
+<span class="o">?? notes.txt</span></span><span class="step"><span class="c">rm notes.txt</span></span><span class="step"><span class="r"># 3. Fix the last commit message</span>
+<span class="c">git commit --amend -m &quot;SHOP-105 Add wishlist button&quot;</span>
+<span class="o">[feat/SHOP-105-wishlist f8e22dd] SHOP-105 Add wishlist button
+ Date: Tue Jan 6 00:10:00 2026 +0000
+ 1 file changed, 1 insertion(+)
+ create mode 100644 wishlist.js</span></span></pre></div>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && perl -pi -e 's/retries=1/retries=0/' config.properties && git commit -q -am "SHOP-108 Turn off retries" && git push -q)</script>
+<h3>The bad commit is already on main</h3>
+<p>Ravi's last commit broke the app. Others already have it, so don't delete it. <b>Revert</b> adds a new commit that cancels it.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span><span class="step"><span class="c">git pull -q</span></span><span class="step"><span class="c">git switch -c fix/revert-SHOP-108</span>
+<span class="o">Switched to a new branch &#x27;fix/revert-SHOP-108&#x27;</span></span><span class="step"><span class="c">git revert --no-edit HEAD</span>
+<span class="o">[fix/revert-SHOP-108 ebf68f1] Revert &quot;SHOP-108 Turn off retries&quot;
+ Date: Tue Jan 6 02:20:00 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)</span></span><span class="step"><span class="c">git push -u origin fix/revert-SHOP-108</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      fix/revert-SHOP-108 -&gt; fix/revert-SHOP-108
+branch &#x27;fix/revert-SHOP-108&#x27; set up to track &#x27;origin/fix/revert-SHOP-108&#x27;.</span></span></pre></div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>A bad commit is on main and the team has pulled it. What now?</b></p><button>git restore</button><button data-ok>git revert</button><button>git reset --hard, then force push</button><p class="why-ans" hidden>Revert adds a new commit, so nobody's copy breaks.</p></div>
+</section>
+<section class="lesson" id="panic">
+<h2>9. "I lost my work!"</h2>
+<p class="sub">Two scary moments, two calm fixes.</p>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && git merge -q --no-ff origin/fix/revert-SHOP-108 -m "Merge PR: revert SHOP-108" && git push -q)</script>
+<h3>1. I committed on main by mistake</h3>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span><span class="step"><span class="c">git pull -q</span></span><span class="step"><span class="c">echo &#x27;function showProfile() {}&#x27; &gt; profile.js</span></span><span class="step"><span class="c">git add profile.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-109 Add profile page&quot;</span>
+<span class="o">[main 44650cf] SHOP-109 Add profile page
+ 1 file changed, 1 insertion(+)
+ create mode 100644 profile.js</span></span><span class="step"><span class="r"># Not pushed yet. Save it on a new branch, then reset main</span>
+<span class="c">git switch -c feat/SHOP-109-profile</span>
+<span class="o">Switched to a new branch &#x27;feat/SHOP-109-profile&#x27;</span></span><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is ahead of &#x27;origin/main&#x27; by 1 commit.
+  (use &quot;git push&quot; to publish your local commits)</span></span><span class="step"><span class="c">git reset --hard origin/main</span>
+<span class="o">HEAD is now at c179adc Merge PR: revert SHOP-108</span></span></pre></div>
+<h3>2. My commit disappeared</h3>
+<p>Git keeps a diary of where you have been, called the <b>reflog</b>. Lose a commit on purpose, then find it.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch feat/SHOP-109-profile</span>
+<span class="o">Switched to branch &#x27;feat/SHOP-109-profile&#x27;</span></span><span class="step"><span class="c">git reset --hard HEAD~1</span>
+<span class="o">HEAD is now at c179adc Merge PR: revert SHOP-108</span></span><span class="step"><span class="c">git reflog -3</span>
+<span class="o">c179adc HEAD@{0}: reset: moving to HEAD~1
+44650cf HEAD@{1}: checkout: moving from main to feat/SHOP-109-profile
+c179adc HEAD@{2}: reset: moving to origin/main</span></span><span class="step"><span class="r"># HEAD@{1} is where you were one move ago</span>
+<span class="c">git reset --hard HEAD@{1}</span>
+<span class="o">HEAD is now at 44650cf SHOP-109 Add profile page</span></span><span class="step"><span class="c">git log --oneline -1</span>
+<span class="o">44650cf SHOP-109 Add profile page</span></span></pre></div>
+<div class="warn"><b><code>--hard</code> deletes uncommitted edits, and the reflog cannot bring those back.</b> Run <code>git status</code> first. If you do lose edits, try Local History in IntelliJ or Timeline in VS Code.</div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>Which of these can the reflog bring back?</b></p><button>Edits you never committed</button><button data-ok>A commit you removed with reset --hard</button><button>A file you never added</button><p class="why-ans" hidden>The reflog remembers commits. So commit often, even small ones.</p></div>
+</section>
+<section class="lesson" id="squash">
+<h2>10. Clean up before review</h2>
+<p class="sub">Nobody wants to review "wip" and "fix typo".</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">echo &#x27;// wip&#x27; &gt;&gt; profile.js</span></span><span class="step"><span class="c">git commit -am &quot;wip&quot;</span>
+<span class="o">[feat/SHOP-109-profile 8f5f904] wip
+ 1 file changed, 1 insertion(+)</span></span><span class="step"><span class="c">echo &#x27;function editProfile() {}&#x27; &gt;&gt; profile.js</span></span><span class="step"><span class="c">git commit -am &quot;fix typo&quot;</span>
+<span class="o">[feat/SHOP-109-profile 1375ad0] fix typo
+ 1 file changed, 1 insertion(+)</span></span><span class="step"><span class="c">git push -u origin feat/SHOP-109-profile</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ * [new branch]      feat/SHOP-109-profile -&gt; feat/SHOP-109-profile
+branch &#x27;feat/SHOP-109-profile&#x27; set up to track &#x27;origin/feat/SHOP-109-profile&#x27;.</span></span><span class="step"><span class="c">git log --oneline origin/main..HEAD</span>
+<span class="o">1375ad0 fix typo
+8f5f904 wip
+44650cf SHOP-109 Add profile page</span></span></pre></div>
+<p>Three commits, one idea. Take back all three, keep the code, and commit once.</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git reset --soft HEAD~3</span></span><span class="step"><span class="c">git status -s</span>
+<span class="o">A  profile.js</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-109 Add profile page&quot;</span>
+<span class="o">[feat/SHOP-109-profile db7ca1a] SHOP-109 Add profile page
+ 1 file changed, 3 insertions(+)
+ create mode 100644 profile.js</span></span><span class="step"><span class="c">git log --oneline origin/main..HEAD</span>
+<span class="o">db7ca1a SHOP-109 Add profile page</span></span><span class="step"><span class="c">git push --force-with-lease</span>
+<span class="o">To /home/you/git-practice/shop-server.git
+ + 1375ad0...db7ca1a feat/SHOP-109-profile -&gt; feat/SHOP-109-profile (forced update)</span></span></pre></div>
+<p>You replaced commits that were already pushed, so a normal push is refused. <code>--force-with-lease</code> replaces them, but normally stops if a teammate has pushed since you last fetched. Use it <b>only on your own branch</b>.</p>
+<div class="note"><b>Your team may do this for you:</b> the <b>Squash and merge</b> button turns the whole PR into one commit. If you use it, skip this step.</div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>Where is git push --force-with-lease acceptable?</b></p><button>On main</button><button>On a branch you share with Ravi</button><button data-ok>On your own feature branch</button><p class="why-ans" hidden>It rewrites the branch on the server. On shared branches, that hurts other people.</p></div>
+</section>
+<section class="lesson" id="broke">
+<h2>11. Who broke it?</h2>
+<p class="sub">It worked yesterday. It fails today.</p>
+<script type="text/plain" class="setup">(cd ~/git-practice/ravi && git pull -q && for n in 1 2 3 4 5 6 7 8; do echo "function step$n() {}" >> checkout.js; if [ $n = 5 ]; then perl -pi -e 's/timeout=20/timeout=2/' config.properties; fi; git add .; git commit -q -m "SHOP-12$n Update checkout step $n"; done; git push -q)</script>
+<h3>You know which file</h3>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span>
+<span class="o">Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span><span class="step"><span class="c">git pull -q</span></span><span class="step"><span class="c">git log --oneline -3 -- config.properties</span>
+<span class="o">5494404 SHOP-125 Update checkout step 5
+ebf68f1 Revert &quot;SHOP-108 Turn off retries&quot;
+770a086 SHOP-108 Turn off retries</span></span><span class="step"><span class="c">git blame -s config.properties</span>
+<span class="o">^becb331 1) api.url=https://api.shop.example
+54944049 2) timeout=2
+ebf68f10 3) retries=1</span></span><span class="step"><span class="r"># Show the commit that added or removed this text</span>
+<span class="c">git log -1 -p --oneline -S&#x27;timeout=20&#x27; -- config.properties</span>
+<span class="o">5494404 SHOP-125 Update checkout step 5
+diff --git a/config.properties b/config.properties
+index f365d00..82c28d9 100644
+--- a/config.properties
++++ b/config.properties
+@@ -1,3 +1,3 @@
+ api.url=https://api.shop.example
+-timeout=20
++timeout=2
+ retries=1</span></span></pre></div>
+<p>Found it: a "checkout" commit also changed the timeout. Now talk to the author. Blame finds the reason, not a person to be angry with.</p>
+<h3>You have no idea which file</h3>
+<p><b>Bisect</b> tests the middle commit, then the middle of what is left. Play it: find the first bad commit in <b>4 tests or fewer</b>.</p>
+<div id="bisect"></div>
+<p>Git can do this for you. Give it any test command. Here <code>grep</code> plays the test:</p>
+<div class="term" data-run><button class="copy">Copy</button><pre><span class="step"><span class="c">git bisect start HEAD HEAD~8</span>
+<span class="o">Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[96afcd1b727981583cd42f62e2dbc5e8c3d8ff91] SHOP-124 Update checkout step 4</span></span><span class="step"><span class="c">git bisect run grep -q &#x27;timeout=20&#x27; config.properties</span>
+<span class="o">running &#x27;grep&#x27; &#x27;-q&#x27; &#x27;timeout=20&#x27; &#x27;config.properties&#x27;
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[514b945e9cace609a2782cf42dd837d23af1ca08] SHOP-126 Update checkout step 6
+running &#x27;grep&#x27; &#x27;-q&#x27; &#x27;timeout=20&#x27; &#x27;config.properties&#x27;
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[54944049c4392fd9e3b66870200de9b0086e9842] SHOP-125 Update checkout step 5
+running &#x27;grep&#x27; &#x27;-q&#x27; &#x27;timeout=20&#x27; &#x27;config.properties&#x27;
+54944049c4392fd9e3b66870200de9b0086e9842 is the first bad commit
+commit 54944049c4392fd9e3b66870200de9b0086e9842
+Author: Ravi &lt;ravi@example.com&gt;
+Date:   Tue Jan 6 06:50:00 2026 +0000
+
+    SHOP-125 Update checkout step 5
+
+ checkout.js       | 1 +
+ config.properties | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+bisect found first bad commit</span></span><span class="step"><span class="c">git bisect reset</span>
+<span class="o">Previous HEAD position was 5494404 SHOP-125 Update checkout step 5
+Switched to branch &#x27;main&#x27;
+Your branch is up to date with &#x27;origin/main&#x27;.</span></span></pre></div>
+<h3>Quick check</h3>
+<div class="quiz"><p><b>There are 100 commits since the last good build. About how many tests does bisect need?</b></p><button>50</button><button data-ok>7</button><button>100</button><p class="why-ans" hidden>Each test removes half: 100, 50, 25, 13, 7, 4, 2, 1.</p></div>
+</section></div>
+            </div>
+        </div>
+
+        <div id="fix" class="view">
+            <p class="intro">What happened? Type a word such as "conflict", "push" or "lost". Replace the words in CAPITALS.</p>
+            <input class="search" type="search" data-for="fix" placeholder="Search your problem" aria-label="Search your problem">
+            <div class="grid">
+<div class="card"><h3>I want to throw away my edit</h3><p>The edit is lost for good.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git restore FILE</span></span></pre></div><a href="#undo">Practise this</a></div>
+<div class="card"><h3>I added a file by mistake</h3><p>Your edit stays in the file.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git restore --staged FILE</span></span></pre></div><a href="#undo">Practise this</a></div>
+<div class="card"><h3>Wrong message, or I forgot a file in my last commit</h3><p>Only if you have not pushed it.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git add FILE</span></span><span class="step"><span class="c">git commit --amend -m &quot;SHOP-123 Correct message&quot;</span></span></pre></div><a href="#undo">Practise this</a></div>
+<div class="card"><h3>I committed on main by mistake</h3><p>Only if you have not pushed. Commit or stash other edits first.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch -c feat/my-work</span></span><span class="step"><span class="c">git switch main</span></span><span class="step"><span class="c">git reset --hard origin/main</span></span></pre></div><a href="#panic">Practise this</a></div>
+<div class="card"><h3>A bad commit is already on main</h3><p>Then open a PR from this branch.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch main</span></span><span class="step"><span class="c">git pull</span></span><span class="step"><span class="c">git switch -c fix/revert-bad-commit</span></span><span class="step"><span class="c">git revert COMMIT</span></span><span class="step"><span class="c">git push -u origin fix/revert-bad-commit</span></span></pre></div><a href="#undo">Practise this</a></div>
+<div class="card"><h3>Push rejected (fetch first)</h3><p>A teammate pushed before you.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git pull --rebase</span></span><span class="step"><span class="c">git push</span></span></pre></div><a href="#rejected">Practise this</a></div>
+<div class="card"><h3>I want to get out of this conflict</h3><p>Use the one that matches what you were doing.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git merge --abort</span></span><span class="step"><span class="c">git rebase --abort</span></span><span class="step"><span class="c">git cherry-pick --abort</span></span></pre></div><a href="#conflict">Practise this</a></div>
+<div class="card"><h3>My commit or branch disappeared</h3><p>Find its ID in the list, then put a branch on it.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git reflog</span></span><span class="step"><span class="c">git switch -c rescued COMMIT</span></span></pre></div><a href="#panic">Practise this</a></div>
+<div class="card"><h3>I must switch branch but I am not finished</h3><p>Come back later and run stash pop on the same branch.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git stash push -u</span></span><span class="step"><span class="c">git switch OTHER-BRANCH</span></span></pre></div><a href="#urgent">Practise this</a></div>
+<div class="card"><h3>Git says 'detached HEAD'</h3><p>You are on a commit, not on a branch. If you committed there, the first command keeps it. If not, run only the second.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git switch -c NEW-BRANCH</span></span><span class="step"><span class="c">git switch main</span></span></pre></div><a href="#panic">Practise this</a></div>
+<div class="card"><h3>A file in .gitignore still shows up</h3><p>It was committed earlier. Stop tracking it. The file stays on your disk.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git rm --cached FILE</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-123 Stop tracking FILE&quot;</span></span></pre></div><a href="#ticket">Practise this</a></div>
+<div class="card"><h3>I pushed a password or key</h3><p>Deleting it is not enough, because old commits still show it. Change the password now, then tell your lead or security team.</p><a href="#ticket">Practise this</a></div>
+<div class="card"><h3>My commit is blocked by a failing check</h3><p>Many teams run a formatter or linter before each commit. Read the message, fix the code, then add and commit again.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">git add FILE</span></span><span class="step"><span class="c">git commit -m &quot;SHOP-123 Message&quot;</span></span></pre></div><a href="#ticket">Practise this</a></div>
+<div class="card"><h3>'Permission denied (publickey)'</h3><p>The server does not know your computer. Create a key, then paste the .pub text into the SSH keys page of your Git account. Never share the other file.</p><div class="term"><button class="copy">Copy</button><pre><span class="step"><span class="c">ls ~/.ssh</span></span><span class="step"><span class="c">ssh-keygen -t ed25519</span></span><span class="step"><span class="c">cat ~/.ssh/id_ed25519.pub</span></span></pre></div><a href="#join">Practise this</a></div></div>
+        </div>
+
+        <div id="interview" class="view">
+            <p class="intro">Say your answer out loud, then turn the card. Cards you miss come back until you know them.</p>
+            <div id="cards"></div>
+            <p class="intro"><button class="link" id="showall" aria-expanded="false">Show all questions as a list</button></p>
+            <div class="qa" id="qalist" hidden>
+<details><summary>fetch or pull?</summary><p>Fetch only downloads. Pull downloads and then merges or rebases into my branch.</p></details>
+<details><summary>Merge or rebase?</summary><p>Merge joins two histories and keeps every commit. Rebase copies my commits on top of the latest code, so history is a straight line. I rebase my own branch and merge shared ones.</p></details>
+<details><summary>Reset or revert?</summary><p>Reset removes commits from my branch, so I use it before pushing. Revert adds a commit that cancels an old one, so it is safe after pushing.</p></details>
+<details><summary>reset --soft, --mixed or --hard?</summary><p>All three move the branch back. Soft keeps my changes staged. Mixed, the default, keeps them unstaged. Hard deletes them.</p></details>
+<details><summary>How do you resolve a merge conflict?</summary><p>I check git status for the files, understand both changes, and ask the author if needed. I write the correct version, remove the markers, run the tests, then add and commit.</p></details>
+<details><summary>You committed to the wrong branch. What do you do?</summary><p>If it is not pushed, I create the right branch from there and reset the wrong one to match the server. If the right branch already exists, I cherry-pick the commit onto it.</p></details>
+<details><summary>You lost a commit after reset --hard. Can you get it back?</summary><p>Usually yes. git reflog shows the commit ID, and I create a branch from it. Edits I never committed are normally gone.</p></details>
+<details><summary>What does git stash do?</summary><p>It puts unfinished work aside so I can switch tasks. Pop brings it back and removes it from the list. Apply brings it back and keeps a copy.</p></details>
+<details><summary>When do you use cherry-pick?</summary><p>When I need one specific commit on another branch, usually a fix that must also go to a release branch.</p></details>
+<details><summary>Squash merge: why use it?</summary><p>It turns a whole PR into one commit on main. The history is easy to read, and one revert undoes the whole feature.</p></details>
+<details><summary>--force or --force-with-lease?</summary><p>Both overwrite the branch on the server. With-lease first checks that nobody pushed since my last fetch. I use it only on my own branch, after a rebase or squash.</p></details>
+<details><summary>A bug appeared somewhere in 200 commits. How do you find it?</summary><p>git bisect. I mark one good and one bad commit, and it halves the range each time, so about 8 tests are enough. With an automated test, git bisect run does it alone.</p></details>
+<details><summary>Someone pushed a password. What now?</summary><p>Change the password first, because it has leaked. Then remove it from the code, tell the security team, and decide together whether to clean the history.</p></details>
+<details><summary>Describe your daily Git workflow.</summary><p>I pull main, create a branch for the ticket, make small commits and push. I open a PR, fix review comments on the same branch, wait for checks and approval, merge, and delete the branch.</p></details></div>
+        </div>
+
+        <div id="cheat" class="view">
+            <p class="intro">These commands cover almost every working day. Click one to copy it. <button class="link" id="testme" aria-pressed="false">Test me: hide the commands</button></p>
+            <div class="grid">
+<div class="card cheat"><h3>Start work</h3>
+<div><button>git switch main</button><span>Go to main</span></div>
+<div><button>git pull</button><span>Get the latest</span></div>
+<div><button>git switch -c feat/SHOP-123-name</button><span>New branch for my ticket</span></div></div>
+<div class="card cheat"><h3>Save work</h3>
+<div><button>git status</button><span>Where am I, what changed?</span></div>
+<div><button>git diff</button><span>What did I edit?</span></div>
+<div><button>git add FILE</button><span>Choose a file for the commit</span></div>
+<div><button>git diff --staged</button><span>What will I commit?</span></div>
+<div><button>git commit -m "SHOP-123 Message"</button><span>Save it</span></div></div>
+<div class="card cheat"><h3>Share work</h3>
+<div><button>git push -u origin BRANCH</button><span>First push of a branch</span></div>
+<div><button>git push</button><span>Every push after that</span></div>
+<div><button>git fetch</button><span>See what is new, safely</span></div>
+<div><button>git rebase origin/main</button><span>Put my branch on top of main</span></div>
+<div><button>git merge origin/main</button><span>Or merge main into it</span></div></div>
+<div class="card cheat"><h3>Pause and copy</h3>
+<div><button>git stash push -u</button><span>Put work on the shelf</span></div>
+<div><button>git stash pop</button><span>Take it back</span></div>
+<div><button>git cherry-pick COMMIT</button><span>Copy one commit here</span></div></div>
+<div class="card cheat"><h3>Undo</h3>
+<div><button>git restore FILE</button><span>Throw away my edit</span></div>
+<div><button>git restore --staged FILE</button><span>Take it out of the commit</span></div>
+<div><button>git commit --amend</button><span>Fix my last commit</span></div>
+<div><button>git reset --soft HEAD~1</button><span>Uncommit, keep the code</span></div>
+<div><button>git revert COMMIT</button><span>Cancel a shared commit</span></div>
+<div><button>git reflog</button><span>Find a lost commit</span></div></div>
+<div class="card cheat"><h3>Investigate</h3>
+<div><button>git log --oneline -10</button><span>Last 10 commits</span></div>
+<div><button>git show COMMIT</button><span>What did it change?</span></div>
+<div><button>git blame FILE</button><span>Who changed each line last?</span></div>
+<div><button>git log --oneline -- FILE</button><span>History of one file</span></div>
+<div><button>git bisect start BAD GOOD</button><span>Search for the bad commit</span></div></div></div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+        // ---------- Copy ----------
+        let toastTimer;
+        function toast(text) {
+            const t = $('#toast');
+            t.textContent = text;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+        function copyText(text) {
+            const fallback = () => {
+                const a = document.createElement('textarea');
+                a.value = text;
+                document.body.appendChild(a);
+                a.select();
+                const ok = document.execCommand('copy');
+                a.remove();
+                toast(ok ? 'Copied' : 'Could not copy. Select the text instead.');
+            };
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied'), fallback);
+            else fallback();
+        }
+        // Only the commands are copied, never the output or the comments.
+        const commandsIn = el => $$('.c', el).map(c => c.textContent).join('\n') + '\n';
+        // Teammates act in hidden "setup" blocks. Copying includes them, so the story also works on a real computer.
+        const blocks = (root, sel = '.term[data-run], .setup') => $$(sel, root);
+        const script = list => list.map(e => e.matches('.setup') ? e.textContent + '\n' : commandsIn(e)).join('');
+        $$('.copy').forEach(b => b.addEventListener('click', () => {
+            const term = b.parentElement;
+            const lesson = term.closest('.lesson');
+            if (!lesson) return copyText(commandsIn(term));
+            const all = blocks(lesson), i = all.indexOf(term);
+            copyText(script(i && all[i - 1].matches('.setup') ? [all[i - 1], term] : [term]));
+        }));
+        $$('.cheat button').forEach(b => b.addEventListener('click', () => {
+            if (b.closest('.hide') && !b.classList.contains('seen')) { b.classList.add('seen'); b.removeAttribute('aria-label'); }
+            else copyText(b.textContent);
+        }));
+
+        // ---------- Views, lessons and progress ----------
+        const lessons = $$('.lesson');
+        const views = $$('.view').map(v => v.id);
+        let done = [];
+        try { done = JSON.parse(localStorage.getItem('git-at-work-done')) || []; } catch (e) { /* storage is off */ }
+
+        function drawProgress() {
+            const n = lessons.filter(l => done.includes(l.id)).length;
+            $('#count').textContent = n + ' of ' + lessons.length + ' missions done';
+            $('#fill').style.width = (100 * n / lessons.length) + '%';
+            $$('.side a').forEach(a => a.classList.toggle('done', done.includes(a.hash.slice(1))));
+            lessons.forEach(l => $('.mark', l).textContent = done.includes(l.id) ? 'Done ✓ (undo)' : 'Mark as done');
+        }
+        function setDone(id, on) {
+            done = done.filter(d => d !== id).concat(on ? id : []);
+            try { localStorage.setItem('git-at-work-done', JSON.stringify(done)); } catch (e) { /* storage is off */ }
+            drawProgress();
+            if (on) toast(lessons.every(l => done.includes(l.id)) ? 'All missions done. You are ready for work!' : 'Mission complete');
+        }
+        function route() {
+            const id = location.hash.slice(1);
+            const lesson = lessons.find(l => l.id === id);
+            const view = lesson ? 'learn' : (views.includes(id) ? id : 'learn');
+            $$('.view').forEach(v => v.classList.toggle('active', v.id === view));
+            $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            if (view === 'learn') {
+                const current = lesson || lessons.find(l => !done.includes(l.id)) || lessons[0];
+                lessons.forEach(l => l.classList.toggle('active', l === current));
+                $$('.side a').forEach(a => a.classList.toggle('active', a.hash === '#' + current.id));
+                $('#pick').value = current.id;
+            }
+        }
+        function go(id) { location.hash = id; }
+        window.addEventListener('hashchange', () => {
+            route();
+            const top = $('.nav-toggle').offsetTop - 15;
+            window.scrollTo(0, top);
+        });
+        $$('.nav-btn').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+        $('#pick').addEventListener('change', e => go(e.target.value));
+
+        lessons.forEach((l, i) => {
+            const foot = document.createElement('div');
+            foot.className = 'foot';
+            foot.innerHTML = '<button class="prev">← Previous</button><button class="mark"></button><button class="next">Next →</button>';
+            l.appendChild(foot);
+            $('.prev', foot).disabled = i === 0;
+            $('.next', foot).disabled = i === lessons.length - 1;
+            $('.prev', foot).onclick = () => go(lessons[i - 1].id);
+            $('.next', foot).onclick = () => go(lessons[i + 1].id);
+            $('.mark', foot).onclick = () => setDone(l.id, !done.includes(l.id));
+            const p = document.createElement('p');
+            p.className = 'catch';
+            p.innerHTML = i ? 'Want to do it on your own computer? <button>Copy everything before this mission</button>, paste it in a terminal, then use Copy on each block.'
+                : 'Press Run, or type the commands yourself. To do it on your own computer, use <b>Copy</b> on each block and paste it in a terminal (Git Bash on Windows). It creates a <code>git-practice</code> folder in your home folder.';
+            const c = $('button', p);
+            if (c) c.onclick = () => copyText('export GIT_PAGER=cat\n' + script(lessons.slice(0, i).flatMap(x => blocks(x))));
+            $('.sub', l).after(p);
+        });
+        drawProgress();
+        route();
+
+        // ---------- Simulator: the four places ----------
+        (function () {
+            const box = $('#sim');
+            box.className = 'widget';
+            const names = [['work', 'Working directory'], ['stage', 'Staging area'], ['local', 'Local repository'], ['remote', 'Remote repository']];
+            let s, msg;
+            const reset = () => { s = { work: 1, stage: 1, local: 1, remote: 1 }; msg = 'Everything is the same everywhere. Press "Edit file" to begin.'; };
+            const act = {
+                'Edit file': () => { s.work = Math.max(s.work, s.stage, s.local) + 1; msg = 'You saved version ' + s.work + ' on your disk. Git has not stored it.'; },
+                'git add': () => { if (s.stage === s.work) { msg = 'Nothing new to add.'; return; } s.stage = s.work; msg = 'Version ' + s.stage + ' is in the box, ready for the next commit.'; },
+                'git commit': () => { if (s.stage === s.local) { msg = s.work === s.stage ? 'Nothing to commit.' : 'Nothing is staged. Run git add first.'; return; } s.local = s.stage; msg = 'Version ' + s.local + ' is in your history. Your team cannot see it yet.' + (s.work !== s.local ? ' Your newer edit was not included.' : ''); },
+                'git push': () => { if (s.remote === s.local) { msg = 'Everything up-to-date. Push only sends commits.'; return; } s.remote = s.local; msg = 'Version ' + s.remote + ' is on the server. Your team can get it now.'; },
+                'git restore': () => { if (s.work === s.stage) { msg = 'Nothing to restore.'; return; } msg = 'Your edit (version ' + s.work + ') is gone. The file is back to the staged version.'; s.work = s.stage; },
+                'git restore --staged': () => { if (s.stage === s.local) { msg = 'Nothing is staged.'; return; } s.stage = s.local; msg = 'Taken out of the box. Your edit is still on your disk.'; },
+                'Start again': reset
+            };
+            reset();
+            box.innerHTML = '<div class="places">' + names.map(n => '<div class="place"><b>' + n[1] + '</b><span class="ver" data-k="' + n[0] + '"></span></div>').join('') +
+                '</div><div class="btns">' + Object.keys(act).map(k => '<button>' + k + '</button>').join('') + '</div><p class="msg" aria-live="polite"></p>';
+            const draw = () => {
+                const newest = Math.max(s.work, s.stage, s.local, s.remote);
+                $$('.ver', box).forEach(v => { const n = s[v.dataset.k]; v.textContent = 'Version ' + n; v.classList.toggle('new', n === newest); });
+                $('.msg', box).textContent = msg;
+            };
+            $$('button', box).forEach(b => b.onclick = () => { act[b.textContent](); draw(); });
+            draw();
+        })();
+
+        // ---------- Pictures: ways to combine work ----------
+        (function () {
+            const box = $('#graph');
+            box.className = 'widget';
+            const M = '#2471a3', F = '#b9770e', N = '#1e8449', G = '#aab7b8';
+            // node: [label, x, y, colour]; line: [from, to]
+            const base = { A: ['A', 50, 120, M], B: ['B', 140, 120, M], C: ['C', 230, 120, M], X: ['X', 230, 45, F], Y: ['Y', 320, 45, F] };
+            const lines = [['A', 'B'], ['B', 'C'], ['B', 'X'], ['X', 'Y']];
+            const pics = {
+                'Start': { n: base, l: lines, tags: [['main', 230, 158, M], ['feature', 320, 20, F]], t: 'You made X and Y on a feature branch. Meanwhile, someone added C to main.' },
+                'Merge': { n: { ...base, m: ['M', 410, 120, N] }, l: [...lines, ['C', 'm'], ['Y', 'm']], tags: [['main', 410, 158, M], ['feature', 320, 20, F]], t: 'A new merge commit M joins both lines. X and Y stay as they were.' },
+                'Squash merge': { n: { ...base, s: ['XY', 320, 120, N] }, l: [...lines, ['C', 's']], tags: [['main', 320, 158, M], ['feature', 320, 20, F]], t: 'All your work becomes one new commit on main. Many teams choose this in the PR merge button.' },
+                'Rebase': { n: { ...base, X: ['X', 230, 45, G], Y: ['Y', 320, 45, G], p: ["X'", 320, 120, N], q: ["Y'", 410, 120, N] }, l: [...lines, ['C', 'p'], ['p', 'q']], tags: [['main', 230, 158, M], ['feature', 410, 158, F]], t: "X and Y are copied on top of C as X' and Y', with new IDs. The grey originals are no longer used. main can now fast-forward." },
+                'Cherry-pick': { n: { ...base, y: ["Y'", 320, 120, N] }, l: [...lines, ['C', 'y']], tags: [['main', 320, 158, M], ['feature', 320, 20, F]], t: 'Only Y is copied to main. X stays on the feature branch.' }
+            };
+            box.innerHTML = '<div class="btns">' + Object.keys(pics).map(k => '<button>' + k + '</button>').join('') + '</div><div class="scroll"></div><p class="msg" aria-live="polite"></p>';
+            const draw = k => {
+                const p = pics[k];
+                $('.scroll', box).innerHTML = '<svg viewBox="0 0 460 170" role="img" aria-label="' + k + ' diagram" style="max-width:640px">' +
+                    p.l.map(([a, b]) => '<line x1="' + p.n[a][1] + '" y1="' + p.n[a][2] + '" x2="' + p.n[b][1] + '" y2="' + p.n[b][2] + '" stroke="#95a5a6" stroke-width="3"/>').join('') +
+                    Object.values(p.n).map(([t, x, y, c]) => '<circle cx="' + x + '" cy="' + y + '" r="18" fill="' + c + '"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + (c === G ? '#2c3e50' : '#fff') + '">' + t + '</text>').join('') +
+                    p.tags.map(([t, x, y, c]) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + c + '">' + t + '</text>').join('') + '</svg>';
+                $('.msg', box).textContent = p.t;
+                $$('button', box).forEach(b => b.setAttribute('aria-pressed', b.textContent === k));
+            };
+            $$('button', box).forEach(b => b.onclick = () => draw(b.textContent));
+            draw('Start');
+        })();
+
+        // ---------- Terminals: run one step at a time ----------
+        const tidy = t => t.trim().replace(/\s+/g, ' ').replace(/["\u201c\u201d\u2018\u2019]/g, "'");
+        $$('.term[data-run]').forEach(term => {
+            const steps = $$('.step', term);
+            let at = 0;
+            const ask = document.createElement('div');
+            ask.className = 'ask';
+            ask.innerHTML = '<div class="hint" aria-live="polite"></div><form><input aria-label="Type the command" placeholder="Type it, or press Run" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Run</button></form><button type="button" class="all">Show all steps</button>';
+            term.appendChild(ask);
+            term.classList.add('play');
+            steps.forEach(s => s.classList.add('todo'));
+            const input = $('input', ask), hint = $('.hint', ask);
+            const draw = problem => {
+                term.classList.toggle('fresh', at === 0);
+                if (at === steps.length) { ask.hidden = true; return; }
+                hint.textContent = problem || '';
+                const note = $('.r', steps[at]);
+                if (note) hint.append(note.textContent + '\n');
+                hint.append(problem || note ? '' : 'Next: ');
+                const b = document.createElement('b');
+                b.textContent = $('.c', steps[at]).textContent;
+                hint.append(b);
+            };
+            const run = () => { steps[at].classList.remove('todo'); steps[at].classList.add('now'); at++; input.value = ''; draw(); };
+            $('form', ask).onsubmit = e => {
+                e.preventDefault();
+                const typed = tidy(input.value);
+                if (!typed || typed === tidy($('.c', steps[at]).textContent)) run();
+                else draw('Not quite. Compare it with this:\n');
+            };
+            $('.all', ask).onclick = () => { while (at < steps.length) run(); };
+            draw();
+        });
+
+        // ---------- Quizzes: all correct completes the mission ----------
+        $$('.quiz').forEach(q => $$('button', q).forEach(b => b.onclick = () => {
+            const ok = b.hasAttribute('data-ok');
+            b.classList.add(ok ? 'good' : 'wrong');
+            b.disabled = true;
+            if (!ok) { toast('Not that one. Try again.'); return; }
+            $$('button', q).forEach(x => x.disabled = true);
+            $('.why-ans', q).hidden = false;
+            q.dataset.done = '1';
+            const l = q.closest('.lesson');
+            if ($$('.quiz', l).every(x => x.dataset.done) && !done.includes(l.id)) setDone(l.id, true);
+        }));
+
+        const buttons = list => '<div class="btns">' + list.map(t => '<button>' + t + '</button>').join('') + '</div>';
+        const say = (box, text, win) => { const m = $('.msg', box); m.textContent = text; m.classList.toggle('win', !!win); };
+        const msgLine = '<p class="msg" aria-live="polite"></p>';
+
+        // ---------- Game: .gitignore (a simplified matcher) ----------
+        (function () {
+            const box = $('#ignore');
+            box.className = 'widget';
+            const files = [['.env', 1], ['app.log', 1], ['logs/error.log', 1], ['node_modules/lib/index.js', 1], ['dist/app.js', 1], ['login.js', 0], ['login.test.js', 0], ['package.json', 0], ['.env.example', 0]];
+            const glob = p => new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]') + '$');
+            const hit = (rule, file) => {
+                const dir = rule.endsWith('/');
+                const p = rule.replace(/\/$/, '');
+                const parts = file.split('/');
+                const names = dir ? parts.slice(0, -1) : parts;
+                if (!p.includes('/')) return names.some(n => glob(p).test(n));
+                const g = glob(p.replace(/^\//, ''));
+                return names.some((_, i) => g.test(names.slice(0, i + 1).join('/')));
+            };
+            box.innerHTML = '<textarea rows="5" aria-label=".gitignore rules" spellcheck="false">node_modules/\n*.js\n</textarea><div class="files"></div>' + msgLine;
+            const draw = () => {
+                const rules = $('textarea', box).value.split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#');
+                const state = files.map(([f, junk]) => [f, junk, rules.some(r => hit(r, f))]);
+                $('.files', box).innerHTML = state.map(([f, , off]) => '<div class="' + (off ? 'off' : '') + '">' + f + '<small>' + (off ? 'ignored' : 'Git sees it') + '</small></div>').join('');
+                const code = state.filter(x => !x[1] && x[2]).length, junk = state.filter(x => x[1] && !x[2]).length;
+                if (!code && !junk) say(box, 'Perfect. Junk and secrets are hidden, and your team gets all the code.', true);
+                else say(box, (code ? 'Careful: you are hiding ' + code + ' file(s) the team needs. ' : '') + (junk ? junk + ' junk or secret file(s) can still be committed. ' : '') + 'Hint: name/ hides a folder, *.log hides a file type.');
+            };
+            $('textarea', box).oninput = draw;
+            draw();
+        })();
+
+        // ---------- Game: order of the day ----------
+        (function () {
+            const box = $('#order');
+            box.className = 'widget';
+            const right = ['Pull latest main', 'Create a branch', 'Commit', 'Push', 'Open the PR', 'Fix review comments', 'Merge', 'Delete the branch'];
+            box.innerHTML = buttons([5, 2, 7, 0, 4, 6, 1, 3].map(i => right[i])) + msgLine;
+            let at = 0;
+            say(box, 'What do you do first?');
+            $$('button', box).forEach(b => b.onclick = () => {
+                if (b.textContent !== right[at]) { say(box, 'Not yet. What comes after "' + (right[at - 1] || 'arriving at work') + '"?'); return; }
+                b.classList.add('good');
+                b.disabled = true;
+                at++;
+                b.textContent = at + '. ' + b.textContent;
+                say(box, at === right.length ? 'That is the whole job. You will repeat it for every ticket.' : 'Yes. And then?', at === right.length);
+            });
+        })();
+
+        // ---------- Game: fix the conflict ----------
+        (function () {
+            const box = $('#conflictfix');
+            box.className = 'widget';
+            const top = 'api.url=https://api.shop.example\n', end = 'retries=1\n';
+            const start = top + '<<<<<<< HEAD\ntimeout=30\n=======\ntimeout=15\n>>>>>>> origin/main\n' + end;
+            box.innerHTML = '<textarea rows="8" aria-label="config.properties" spellcheck="false"></textarea>' + buttons(['Keep mine', 'Keep theirs', 'Keep both', 'Start again', 'Check my fix']) + msgLine;
+            const t = $('textarea', box);
+            t.value = start;
+            const set = (v, m) => () => { t.value = v; say(box, m); };
+            const act = {
+                'Keep mine': set(top + 'timeout=30\n' + end, 'Ravi\'s change is gone. Is that what you agreed?'),
+                'Keep theirs': set(top + 'timeout=15\n' + end, 'Your change is gone. Is that what you agreed?'),
+                'Keep both': set(top + 'timeout=30\ntimeout=15\n' + end, 'Two timeouts now. Keeping both works for two functions, not for one setting.'),
+                'Start again': set(start, ''),
+                'Check my fix': () => {
+                    const lines = t.value.split('\n').map(x => x.trim()).filter(Boolean);
+                    const times = lines.filter(x => /^timeout\s*=/.test(x));
+                    if (lines.some(x => /^(<{7}|={7}|>{7})/.test(x))) say(box, 'A marker line is still there. Remove all three: <<<<<<<, ======= and >>>>>>>.');
+                    else if (!lines.includes(top.trim()) || !lines.includes(end.trim())) say(box, 'You removed or changed a line that was not part of the conflict.');
+                    else if (times.length !== 1) say(box, 'There should be exactly one timeout line. You have ' + times.length + '.');
+                    else if (!/^timeout\s*=\s*20$/.test(times[0])) say(box, 'No markers left, good. But you and Ravi agreed on 20.');
+                    else if (lines.length !== 3) say(box, 'There is an extra line that does not belong here.');
+                    else say(box, 'Solved. You wrote the right answer instead of just picking a side.', true);
+                }
+            };
+            $$('button', box).forEach(b => b.onclick = act[b.textContent]);
+        })();
+
+        // ---------- Play: you and a teammate ----------
+        (function () {
+            const box = $('#team');
+            box.className = 'widget';
+            let server, known, mine, a, r, failed;
+            const reset = () => { server = ['Start']; known = ['Start']; mine = ['Start']; a = r = 0; failed = false; say(box, 'Commit something, then let Ravi push before you do.'); };
+            const extra = () => mine.filter(c => !known.includes(c));
+            const act = {
+                'I commit': () => { mine.push('A' + ++a); say(box, 'Your commit is only on your computer.'); },
+                'Ravi pushes': () => { server.push('R' + ++r); say(box, 'The server moved. Your computer does not know yet.'); },
+                'git fetch': () => { known = [...server]; const n = known.filter(c => !mine.includes(c)).length; say(box, n ? 'Now you know: ' + n + ' new commit(s). Your own work has not changed.' : 'Nothing new.'); },
+                'git pull --rebase': () => {
+                    const up = extra(), fresh = server.some(c => !mine.includes(c));
+                    known = [...server];
+                    if (!fresh) { say(box, 'Already up to date.'); return; }
+                    mine = [...server, ...up.map(c => c + "'")];
+                    say(box, up.length ? "Ravi's work first, then yours on top. The ' means a new copy with a new ID." : "You have Ravi's work now.");
+                },
+                'git push': () => {
+                    if (server.some(c => !mine.includes(c))) { failed = true; say(box, 'Rejected! The server has work you do not have. What do you run?'); return; }
+                    if (mine.length === server.length) { say(box, 'Everything up-to-date.'); return; }
+                    server = [...mine]; known = [...mine];
+                    say(box, failed ? 'Pushed. Nobody lost anything.' : 'Pushed. Now try it when Ravi pushes first.', failed);
+                    failed = false;
+                },
+                'Start again': reset
+            };
+            box.innerHTML = '<div class="rows"></div>' + buttons(Object.keys(act)) + msgLine;
+            const draw = () => $('.rows', box).innerHTML = [['Server', server], ['What you know of it', known], ['Your branch', mine]].map(([n, l]) => '<div><b>' + n + '</b> ' + l.map(c => '<span class="chip ' + (c[0] === 'A' ? 'a' : c[0] === 'R' ? 'r' : '') + '">' + c + '</span>').join('') + '</div>').join('');
+            $$('button', box).forEach(b => b.onclick = () => { act[b.textContent](); draw(); });
+            reset();
+            draw();
+        })();
+
+        // ---------- Picker: which undo? ----------
+        (function () {
+            const box = $('#undopick');
+            box.className = 'widget';
+            const list = {
+                'I only edited the file': ['git restore FILE', 'Your edit is deleted for good, so check it with git diff first.'],
+                'I ran git add': ['git restore --staged FILE', 'The file leaves the next commit. Your edit stays.'],
+                'I committed, message is wrong': ['git commit --amend -m "Better message"', 'Only before you push. Forgot a file? git add it first, then amend.'],
+                'I committed too early': ['git reset --soft HEAD~1', 'Only before you push. The commit goes away. All your code stays, ready to commit again.'],
+                'It is pushed and shared': ['git revert COMMIT', 'Adds a new commit that cancels the old one. Safe for everyone.']
+            };
+            box.innerHTML = buttons(Object.keys(list)) + '<p><code></code></p>' + msgLine;
+            const pick = k => { $('code', box).textContent = list[k][0]; say(box, list[k][1]); $$('button', box).forEach(b => b.setAttribute('aria-pressed', b.textContent === k)); };
+            $$('button', box).forEach(b => b.onclick = () => pick(b.textContent));
+            pick('I only edited the file');
+        })();
+
+        // ---------- Game: bisect ----------
+        (function () {
+            const box = $('#bisect');
+            box.className = 'widget';
+            const N = 16;
+            let bad, lo, hi, tests;
+            const start = () => {
+                bad = 2 + Math.floor(Math.random() * (N - 1));
+                lo = 1; hi = N; tests = 0;
+                box.innerHTML = buttons([...Array(N)].map((_, i) => i + 1)) + msgLine + '<button class="link">New game</button>';
+                $('.link', box).onclick = start;
+                $$('.btns button', box).forEach((b, i) => b.onclick = () => test(i + 1));
+                draw();
+                say(box, 'Commit 1 worked. Commit 16 is broken. Click a commit to test it.');
+            };
+            const draw = () => $$('.btns button', box).forEach((b, i) => {
+                const n = i + 1;
+                b.className = n === lo ? 'good' : n === hi ? 'wrong' : n < lo || n > hi ? 'dim' : '';
+                b.disabled = n <= lo || n >= hi;
+                b.setAttribute('aria-label', 'Commit ' + n + (n <= lo ? ', works' : n >= hi ? ', broken' : ', not tested'));
+            });
+            const test = n => {
+                tests++;
+                const broken = n >= bad;
+                if (broken) hi = n; else lo = n;
+                draw();
+                if (hi - lo === 1) say(box, 'Commit ' + hi + ' broke it. You needed ' + tests + (tests === 1 ? ' test. ' : ' tests. ') + (tests <= 4 ? 'Excellent.' : 'Try again, and always test the middle.'), tests <= 4);
+                else say(box, 'Commit ' + n + (broken ? ' is broken, so the problem started there or earlier. ' : ' works, so the problem started later. ') + (hi - lo - 1) + ' left to check. Tests used: ' + tests + '.');
+            };
+            start();
+        })();
+
+        // ---------- Interview cards ----------
+        (function () {
+            const box = $('#cards');
+            box.className = 'flash';
+            const all = $$('#qalist details').map(d => [$('summary', d).textContent, $('p', d).textContent]);
+            let deck;
+            const start = () => { deck = [...all]; draw(); };
+            const draw = () => {
+                if (!deck.length) {
+                    box.innerHTML = '<h2>You know all ' + all.length + '. Good luck!</h2>' + buttons(['Start again']);
+                    $('button', box).onclick = start;
+                    return;
+                }
+                const [q, a] = deck[0];
+                box.innerHTML = '<p class="left">' + deck.length + ' cards left</p><h2></h2><p class="ans" hidden></p>' + buttons(['Turn the card']);
+                $('h2', box).textContent = q;
+                $('.ans', box).textContent = a;
+                $('.btns button', box).onclick = () => {
+                    $('.ans', box).hidden = false;
+                    $('.btns', box).innerHTML = '<button>I knew it</button><button>Ask me again</button>';
+                    const [yes, no] = $$('.btns button', box);
+                    yes.onclick = () => { deck.shift(); draw(); };
+                    no.onclick = () => { deck.push(deck.shift()); draw(); };
+                    yes.focus();
+                };
+            };
+            start();
+            $('#showall').onclick = e => {
+                const l = $('#qalist');
+                l.hidden = !l.hidden;
+                e.target.setAttribute('aria-expanded', !l.hidden);
+                e.target.textContent = l.hidden ? 'Show all questions as a list' : 'Hide the list';
+            };
+        })();
+
+        // ---------- Search problems, and hide commands to test yourself ----------
+        $('.search').oninput = e => {
+            const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+            $$('#fix .card').forEach(c => c.hidden = !words.every(w => c.textContent.toLowerCase().includes(w)));
+        };
+        $('#testme').onclick = e => {
+            const on = e.target.getAttribute('aria-pressed') !== 'true';
+            e.target.setAttribute('aria-pressed', on);
+            e.target.textContent = on ? 'Show the commands again' : 'Test me: hide the commands';
+            $$('.cheat').forEach(c => c.classList.toggle('hide', on));
+            $$('.cheat button').forEach(b => { b.classList.remove('seen'); on ? b.setAttribute('aria-label', 'Hidden command. Click to show it') : b.removeAttribute('aria-label'); });
+        };
+    </script>
+</body>
+</html>
