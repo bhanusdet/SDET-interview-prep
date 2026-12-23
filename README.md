@@ -2,6 +2,18 @@
 
 This repository contains **comprehensive collections of tricky Java MCQs, guides, and comparisons** with detailed answers and explanations covering all major Java topics.
 
+## ✏️ The Interview Notebook
+
+Every page looks like a colourful hand-drawn notebook, with its own colour and picture, and teaches with short stories instead of long text:
+
+- **Arguments**: `==` and `equals()`, Heap and Stack, and others explain themselves by arguing
+- **Your turn**: guess first, then check the answer
+- **Scrambled code**: put the lines of a solution back in order before you see it
+- **Mystery guest**: work out which class, pattern or command is talking
+- **Sticky notes**: the one sentence to remember
+
+The look lives in `theme.css` and the puzzles in `theme.js`, shared by all pages. All drawings and texts are original.
+
 ## 🌐 Available Interactive Collections
 
 ### 1. **[OOPs-MCQs.html](OOPs-MCQs.html)** - Object-Oriented Programming  
@@ -88,6 +100,43 @@ This repository contains **comprehensive collections of tricky Java MCQs, guides
 - Process management and system control
 - Advanced shell scripting and automation
 
+### 9. **[Git-Practical-Guide.html](Git-Practical-Guide.html)** - Git at Work
+🔹 **11 short interactive missions covering a developer's daily Git work**:
+- Clone, branch, commit, push and open a pull request
+- Review a teammate's branch and keep yours up to date
+- Fix merge conflicts and rejected pushes
+- Pause for an urgent fix (stash, cherry-pick)
+- Undo mistakes and recover lost commits
+- Squash messy commits before review
+- Find what broke the build (blame, bisect)
+- Step-by-step terminals, games and quizzes, plus quick fixes, interview cards and a cheat sheet
+
+### 10. **[SQL-Practical-Guide.html](SQL-Practical-Guide.html)** - SQL at Work
+🔹 **12 short missions with a real query box**, based on everyday work tickets:
+- Filters, NULL, GROUP BY, HAVING and joins
+- Doubled totals, date ranges, CASE and window functions
+- Safe UPDATE and DELETE, upserts, table design and migrations
+- Indexes and slow queries, SQL injection, N+1, transactions and locks
+- 21 tickets that check your answer, plus quick fixes, interview cards and a cheat sheet
+- Runs on `sql-engine.js`, a small practice engine in this repository that follows PostgreSQL rules. No database needed.
+
+### 11. **[Selenium-Interview-Guide.html](Selenium-Interview-Guide.html)** - Selenium, Last Minute
+🔹 **73 interview questions with short answers**, 48 of them marked must-know:
+- Basics, locators, waits, clicks and dropdowns, alerts, frames and windows
+- Exceptions, framework design, TestNG, parallel runs and Grid
+- 11 tricky problems with solutions: toasts, calendars, paged tables, cookies and more
+- Scenario questions, and the code interviewers ask you to write
+- Tick what you know, hide the answers to test yourself, or use quick cards
+- Locator practice: write CSS and XPath for a small page and see what matches
+
+### 12. **[API-Testing-Guide.html](API-Testing-Guide.html)** - API Testing, Last Minute
+🔹 **58 interview questions with short answers**, 43 of them marked must-know:
+- HTTP methods, status codes, login and tokens
+- REST Assured with code examples, what to test, and scenario questions
+- 12 tricky problems with solutions: CORS, expired tokens, idempotency, race conditions and more
+- The waiter game: guess the status code
+- A small practice API inside the page: send GET, POST, PUT, PATCH and DELETE requests
+
 ## 🚀 How to Use
 
 ### Option 1: Online Viewing (Recommended)
@@ -111,10 +160,14 @@ This repository contains **comprehensive collections of tricky Java MCQs, guides
    - `Java-Design-Patterns-Guide.html` - Design patterns with examples
    - `Java-Core-Comparisons.html` - Side-by-side concept comparisons
    - `Linux-Complete-Guide.html` - Comprehensive Linux commands reference
+   - `Git-Practical-Guide.html` - Daily-work Git in interactive missions
+   - `SQL-Practical-Guide.html` - Daily-work SQL with a real query box
+   - `Selenium-Interview-Guide.html` - Last-minute Selenium questions and answers
+   - `API-Testing-Guide.html` - Last-minute API testing, with a waiter game
 
 ## 💡 Features
 
-- **🎨 Beautiful Interface**: Professional, responsive design optimized for all devices
+- **🎨 Hand-Drawn Notebook Look**: One theme on every page, on all devices
 - **📱 Mobile-Friendly**: Perfect viewing experience on phones and tablets  
 - **⚡ Interactive Elements**: Clickable options, navigation, and progress tracking
 - **🎯 Instant Feedback**: Immediate answers and detailed explanations
@@ -210,10 +263,10 @@ This project is open source and available under the [MIT License](LICENSE).
 - **Total MCQs**: 128+ interactive questions across all major Java topics
 - **Programming Problems**: 40 essential SDET problems (20 Array + 20 String) with **navigation-based interface**
 - **Solution Approaches**: 80+ different implementation methods across all programming problems
-- **Comprehensive Guides**: 4 complete guides (Collections, Design Patterns, Core Comparisons, Linux Commands)
+- **Comprehensive Guides**: 5 complete guides (Collections, Design Patterns, Core Comparisons, Linux Commands, Git)
 - **Comparison Tables**: 17+ detailed side-by-side comparisons
 - **Linux Commands**: 100+ essential commands with examples and explanations
-- **Topics Covered**: OOP, Exception Handling, Array Programming, String Programming, Collections, Design Patterns, Core Java, Linux System Administration
+- **Topics Covered**: OOP, Exception Handling, Array Programming, String Programming, Collections, Design Patterns, Core Java, Linux System Administration, Git
 - **Manual Implementation Focus**: No built-in functions - pure algorithmic thinking
 - **Interface Types**: Both accordion (MCQs/Guides) and navigation-based (Programming Problems)
 - **Mobile Optimized**: 100% responsive design for all devices

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -313,246 +313,128 @@
             100% { opacity: 1; }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="header">
-        <div class="container">
-            <h1>Java Interview Prep 🚀</h1>
-            <p>Comprehensive collections of tricky Java MCQs, programming problems, guides, and comparisons with detailed explanations</p>
-            <div class="stats">
-                <div class="stat-item">
-                    <span class="stat-number">168+</span>
-                    <span class="stat-label">MCQs & Programs</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">8</span>
-                    <span class="stat-label">Interactive Collections</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">Manual</span>
-                    <span class="stat-label">Implementation</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">Interview Ready</span>
-                </div>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <h1>The Interview Notebook</h1>
+                <p>Selenium, API testing, Java, SQL, Linux and Git for SDET interviews. With arguments, puzzles and a cat.</p>
             </div>
+            <div class="hero-art" data-hero="home" aria-hidden="true"></div>
         </div>
     </div>
 
+
     <div class="collections">
         <div class="container">
-            <h2>🌐 Interactive Collections</h2>
-            <div class="collections-grid">
-                
-                <!-- OOPs MCQs -->
-                <div class="collection-card">
-                    <div class="collection-header">
-                        <span class="collection-icon">🎯</span>
-                        <div class="collection-title">Object-Oriented Programming MCQs</div>
-                    </div>
-                    <div class="collection-description">
-                        93 carefully selected tricky OOP MCQs covering all major object-oriented programming concepts with detailed explanations.
-                    </div>
-                    <ul class="collection-features">
-                        <li>Inheritance & Polymorphism</li>
-                        <li>Encapsulation & Abstraction</li>
-                        <li>Overloading & Overriding</li>
-                        <li>String Immutability</li>
-                        <li>Wrapper Class Caching</li>
-                        <li>Interfaces & Anonymous Classes</li>
-                    </ul>
-                    <a href="OOPs-MCQs.html" class="collection-button">Start OOPs Quiz →</a>
-                </div>
-
-                <!-- Exception Handling MCQs -->
-                <div class="collection-card">
-                    <div class="collection-header">
-                        <span class="collection-icon">⚠️</span>
-                        <div class="collection-title">Exception Handling MCQs</div>
-                    </div>
-                    <div class="collection-description">
-                        35 comprehensive exception handling MCQs covering error management, try-catch blocks, and best practices.
-                    </div>
-                    <ul class="collection-features">
-                        <li>Try-Catch-Finally Blocks</li>
-                        <li>Checked vs Unchecked Exceptions</li>
-                        <li>Custom Exception Classes</li>
-                        <li>Exception Propagation</li>
-                        <li>Resource Management</li>
-                        <li>Error Handling Best Practices</li>
-                    </ul>
-                    <a href="Java-Exception-Handling-MCQs.html" class="collection-button">Start Exception Quiz →</a>
-                </div>
-
-                <!-- Array Programs -->
-                <div class="collection-card">
-                    <div class="collection-header">
-                        <span class="collection-icon">💻</span>
-                        <div class="collection-title">Array Programming Problems</div>
-                    </div>
-                    <div class="collection-description">
-                        20 essential SDET array programming problems with optimized solutions, complexity analysis, and interview tips.
-                    </div>
-                    <ul class="collection-features">
-                        <li>Two Sum & Maximum Subarray</li>
-                        <li>Array Rotation & Reversal</li>
-                        <li>Duplicate Detection & Removal</li>
-                        <li>Sorting Algorithms (Dutch Flag)</li>
-                        <li>Binary Search Variants</li>
-                        <li>Sliding Window & Two Pointers</li>
-                    </ul>
-                    <a href="Java-Array-Programs.html" class="collection-button">Explore Array Programs →</a>
-                </div>
-
-                <!-- String Programs - NEW -->
-                <div class="collection-card featured">
-                    <div class="collection-header">
-                        <span class="collection-icon">🔥</span>
-                        <div class="collection-title">String Programming Problems<span class="new-badge">NEW</span></div>
-                    </div>
-                    <div class="collection-description">
-                        20 high-frequency string problems with manual implementations - no built-in functions allowed!
-                    </div>
-                    <ul class="collection-features">
-                        <li>String Reversal & Palindrome Check</li>
-                        <li>Anagram Detection & Character Frequency</li>
-                        <li>Manual Implementation (No Built-ins)</li>
-                        <li>Character Manipulation Techniques</li>
-                        <li>ASCII Value Operations</li>
-                        <li>Real SDET Interview Questions</li>
-                    </ul>
-                    <a href="Java-String-Programs.html" class="collection-button featured">Master String Problems →</a>
-                </div>
-
-                <!-- Collections Framework Guide -->
-                <div class="collection-card">
-                    <div class="collection-header">
-                        <span class="collection-icon">📚</span>
-                        <div class="collection-title">Collections Framework Guide</div>
-                    </div>
-                    <div class="collection-description">
-                        Complete Collections Framework guide with detailed explanations, performance comparisons, and practical examples.
-                    </div>
-                    <ul class="collection-features">
-                        <li>Collection Hierarchy & Interfaces</li>
-                        <li>List, Set, Queue, Map Implementations</li>
-                        <li>Performance Comparisons</li>
-                        <li>Thread-Safe Collections</li>
-                        <li>Best Practices & Use Cases</li>
-                        <li>Real-World Examples</li>
-                    </ul>
-                    <a href="Java-Collections-Framework-Guide.html" class="collection-button">Read Collections Guide →</a>
-                </div>
-
-                <!-- Design Patterns Guide -->
-                <div class="collection-card">
-                    <div class="collection-header">
-                        <span class="collection-icon">🏗️</span>
-                        <div class="collection-title">Design Patterns Guide</div>
-                    </div>
-                    <div class="collection-description">
-                        Essential design patterns guide covering creational, structural, and behavioral patterns with Java implementations.
-                    </div>
-                    <ul class="collection-features">
-                        <li>Creational Patterns (Singleton, Factory)</li>
-                        <li>Structural Patterns (Adapter, Decorator)</li>
-                        <li>Behavioral Patterns (Observer, Strategy)</li>
-                        <li>Real-World Use Cases</li>
-                        <li>Implementation Examples</li>
-                        <li>Best Practices</li>
-                    </ul>
-                    <a href="Java-Design-Patterns-Guide.html" class="collection-button">Learn Design Patterns →</a>
-                </div>
-
-                <!-- Core Comparisons -->
-                <div class="collection-card">
-                    <div class="collection-header">
-                        <span class="collection-icon">⚖️</span>
-                        <div class="collection-title">Core Concepts & Comparisons</div>
-                    </div>
-                    <div class="collection-description">
-                        17 detailed comparison tables covering core Java concepts, data structures, and framework components.
-                    </div>
-                    <ul class="collection-features">
-                        <li>String vs StringBuilder vs StringBuffer</li>
-                        <li>ArrayList vs LinkedList vs Vector</li>
-                        <li>HashMap vs TreeMap vs LinkedHashMap</li>
-                        <li>Synchronized vs Concurrent Collections</li>
-                        <li>Abstract Classes vs Interfaces</li>
-                        <li>Checked vs Unchecked Exceptions</li>
-                    </ul>
-                    <a href="Java-Core-Comparisons.html" class="collection-button">View Comparisons →</a>
-                </div>
-
-                <!-- Linux Complete Guide - NEW -->
-                <div class="collection-card featured">
-                    <div class="collection-header">
-                        <span class="collection-icon">🐧</span>
-                        <div class="collection-title">Linux Complete Guide<span class="new-badge">NEW</span></div>
-                    </div>
-                    <div class="collection-description">
-                        Comprehensive Linux guide covering essential commands, system administration, and shell scripting for developers.
-                    </div>
-                    <ul class="collection-features">
-                        <li>Essential Linux Commands</li>
-                        <li>File System & Permissions</li>
-                        <li>Process Management</li>
-                        <li>Shell Scripting & Automation</li>
-                        <li>System Administration</li>
-                        <li>DevOps & Server Management</li>
-                    </ul>
-                    <a href="Linux-Complete-Guide.html" class="collection-button featured">Master Linux →</a>
-                </div>
-
+            <h2>Pick a card</h2>
+            <div class="tcards">
+                <a class="tcard t-sql" href="SQL-Practical-Guide.html">
+                    <div class="art" data-art="sql" aria-hidden="true"></div>
+                    <span class="tag">New</span>
+                    <h3>SQL at work</h3>
+                    <p>12 tickets, one little shop, and a real query box.</p>
+                    <span class="go">Open the first ticket →</span>
+                </a>
+                <a class="tcard t-oop" href="OOPs-MCQs.html">
+                    <div class="art" data-art="oop" aria-hidden="true"></div>
+                    <h3>OOP quiz</h3>
+                    <p>93 questions. The parent says one thing, the child does another.</p>
+                    <span class="go">Start guessing →</span>
+                </a>
+                <a class="tcard t-exc" href="Java-Exception-Handling-MCQs.html">
+                    <div class="art" data-art="exc" aria-hidden="true"></div>
+                    <h3>Exceptions quiz</h3>
+                    <p>35 questions about what flies, and who catches it.</p>
+                    <span class="go">Try to catch →</span>
+                </a>
+                <a class="tcard t-arr" href="Java-Array-Programs.html">
+                    <div class="art" data-art="arr" aria-hidden="true"></div>
+                    <h3>Array puzzles</h3>
+                    <p>20 programs. Rebuild the code from scrambled lines.</p>
+                    <span class="go">Open the boxes →</span>
+                </a>
+                <a class="tcard t-str" href="Java-String-Programs.html">
+                    <div class="art" data-art="str" aria-hidden="true"></div>
+                    <h3>String puzzles</h3>
+                    <p>20 word games, without any ready-made methods.</p>
+                    <span class="go">Play with words →</span>
+                </a>
+                <a class="tcard t-col" href="Java-Collections-Framework-Guide.html">
+                    <div class="art" data-art="col" aria-hidden="true"></div>
+                    <h3>Collections</h3>
+                    <p>List, Set or Map? Learn to pick the right box.</p>
+                    <span class="go">Look inside →</span>
+                </a>
+                <a class="tcard t-pat" href="Java-Design-Patterns-Guide.html">
+                    <div class="art" data-art="pat" aria-hidden="true"></div>
+                    <h3>Design patterns</h3>
+                    <p>Nine patterns explain themselves, in their own words.</p>
+                    <span class="go">Meet them →</span>
+                </a>
+                <a class="tcard t-cmp" href="Java-Core-Comparisons.html">
+                    <div class="art" data-art="cmp" aria-hidden="true"></div>
+                    <h3>This or that?</h3>
+                    <p>19 pairs that people mix up, arguing at one table.</p>
+                    <span class="go">Watch the fight →</span>
+                </a>
+                <a class="tcard t-lin" href="Linux-Complete-Guide.html">
+                    <div class="art" data-art="lin" aria-hidden="true"></div>
+                    <h3>Linux</h3>
+                    <p>The commands you need when the server misbehaves.</p>
+                    <span class="go">Talk to it →</span>
+                </a>
+                <a class="tcard t-git" href="Git-Practical-Guide.html">
+                    <div class="art" data-art="git" aria-hidden="true"></div>
+                    <h3>Git at work</h3>
+                    <p>11 missions from a normal week in a real team.</p>
+                    <span class="go">Start mission 1 →</span>
+                </a>
+                <a class="tcard t-sel" href="Selenium-Interview-Guide.html">
+                    <div class="art" data-art="sel" aria-hidden="true"></div>
+                    <span class="tag">New</span>
+                    <h3>Selenium</h3>
+                    <p>73 questions, short answers, and locator practice.</p>
+                    <span class="go">Get ready →</span>
+                </a>
+                <a class="tcard t-api" href="API-Testing-Guide.html">
+                    <div class="art" data-art="api" aria-hidden="true"></div>
+                    <span class="tag">New</span>
+                    <h3>API testing</h3>
+                    <p>A waiter takes the orders. You guess: 401 or 403?</p>
+                    <span class="go">Take a seat →</span>
+                </a>
             </div>
+
+<div class="scene"><h4>It is 9 p.m. The interview is tomorrow. <small></small></h4>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>I have read 300 pages about Java. I remember four.</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Because you only read. Brains like stories, puzzles and mistakes.</p></div>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>So what do I do?</p></div>
+<div class="say r"><div class="face" data-who="cat" data-n="1">Semi</div><p>Pick a card. Guess first. Be wrong. Laugh. Then you will remember it.</p></div>
+</div>
+
         </div>
     </div>
 
     <div class="features">
         <div class="container">
-            <h2>💡 Why Choose This Collection?</h2>
+            <h2>How to use this notebook</h2>
             <div class="features-grid">
-                <div class="feature-card">
-                    <span class="feature-icon">🎨</span>
-                    <div class="feature-title">Beautiful Interface</div>
-                    <div class="feature-description">Professional, responsive design optimized for all devices with smooth interactions</div>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">📱</span>
-                    <div class="feature-title">Mobile-Friendly</div>
-                    <div class="feature-description">Perfect viewing experience on phones, tablets, and desktop devices</div>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">⚡</span>
-                    <div class="feature-title">Interactive Elements</div>
-                    <div class="feature-description">Clickable options, smooth navigation, search functionality, and progress tracking</div>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🎯</span>
-                    <div class="feature-title">Instant Feedback</div>
-                    <div class="feature-description">Immediate answers with detailed explanations and key learning points</div>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🔍</span>
-                    <div class="feature-title">Quick Navigation</div>
-                    <div class="feature-description">Table of contents, search functionality, and smooth scrolling for easy browsing</div>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">💾</span>
-                    <div class="feature-title">No Installation</div>
-                    <div class="feature-description">Works directly in any modern web browser with zero dependencies</div>
-                </div>
+                <div class="feature-card"><div class="feature-title">Guess first</div><div class="feature-description">A wrong guess teaches more than a page you only read.</div></div>
+                <div class="feature-card"><div class="feature-title">Say it out loud</div><div class="feature-description">If you can explain it to a cat, you can explain it to an interviewer.</div></div>
+                <div class="feature-card"><div class="feature-title">Stop after 20 minutes</div><div class="feature-description">Take a break, and come back tomorrow. That is when it sticks.</div></div>
             </div>
         </div>
     </div>
 
     <div class="footer">
         <div class="container">
-            <h2>🚀 Ready to Master Java Interviews?</h2>
+            <h2>Ready? Pick one and start.</h2>
             <p>Start with any collection above and build your confidence with comprehensive, well-explained content designed for interview success.</p>
             <a href="https://github.com/bhanusdet/Java-OOPs-MCQs" class="github-link">
-                ⭐ Star on GitHub
+                Star it on GitHub
             </a>
         </div>
     </div>
@@ -584,5 +466,6 @@
             });
         });
     </script>
+    <script src="theme.js"></script>
 </body>
 </html>

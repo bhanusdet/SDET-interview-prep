@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-str">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔥 Java String Programs - SDET Interview Collection</title>
+    <title>Java String Programs - SDET Interview Collection</title>
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -396,36 +396,30 @@
             margin-left: 8px;
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🔥 Java String Programs</h1>
-            <p>SDET Interview Collection - 20 Essential String Programming Problems</p>
-            <div class="stats">
-                <div class="stat-item">
-                    <span class="stat-number">20</span>
-                    <span class="stat-label">String Problems</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">Manual</span>
-                    <span class="stat-label">Implementation</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">Interview Ready</span>
-                </div>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Strings: 20 word games</h1>
+                <p>Solve them by hand, without the ready-made methods. The interviewer will ask you to.</p>
             </div>
+            <div class="hero-art" data-hero="str" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <!-- Index View -->
         <div id="indexView" class="index-view">
             <div class="search-container">
-                <input type="text" class="search-box" placeholder="🔍 Search string problems... (e.g., 'palindrome', 'anagram', 'reverse')" id="searchBox">
+                <input type="text" class="search-box" placeholder="Search string problems... (e.g., 'palindrome', 'anagram', 'reverse')" id="searchBox">
             </div>
 
             <div class="toc">
-                <h2>📋 String Problems Index</h2>
+                <h2>String Problems Index</h2>
                 <div class="toc-grid" id="tocGrid">
                     <div class="toc-item" onclick="showProgram(1)">
                         <div class="program-number">1.</div>
@@ -539,7 +533,7 @@
         <!-- Program View -->
         <div id="programView" class="program-view">
             <div class="program-header">
-                <button class="nav-btn" onclick="showIndex()">📋 Back to Index</button>
+                <button class="nav-btn" onclick="showIndex()">← Back to Index</button>
                 <div class="program-navigation">
                     <button class="nav-btn" onclick="navigateProgram(-1)" id="prevBtn">Previous</button>
                     <span id="currentProgramTitle">Program 1</span>
@@ -552,10 +546,10 @@
         </div>
 
         <div class="tips-section">
-            <h2>🎯 SDET String Interview Tips</h2>
+            <h2>SDET String Interview Tips</h2>
             <div class="tips-grid">
                 <div class="tip-card">
-                    <h3>🕒 Time & Space Complexity</h3>
+                    <h3>Time & Space Complexity</h3>
                     <ul>
                         <li>Always discuss complexity before coding</li>
                         <li>Consider multiple approaches and trade-offs</li>
@@ -563,7 +557,7 @@
                     </ul>
                 </div>
                 <div class="tip-card">
-                    <h3>🚨 Edge Cases</h3>
+                    <h3>Edge Cases</h3>
                     <ul>
                         <li>Null strings</li>
                         <li>Empty strings</li>
@@ -573,7 +567,7 @@
                     </ul>
                 </div>
                 <div class="tip-card">
-                    <h3>🔄 Common Patterns</h3>
+                    <h3>Common Patterns</h3>
                     <ul>
                         <li><strong>Two Pointers:</strong> For palindromes, reversals</li>
                         <li><strong>HashMap/Frequency:</strong> For character counting, anagrams</li>
@@ -583,7 +577,7 @@
                     </ul>
                 </div>
                 <div class="tip-card">
-                    <h3>💻 String Best Practices</h3>
+                    <h3>String Best Practices</h3>
                     <ul>
                         <li>Use StringBuilder for multiple concatenations</li>
                         <li>Consider case sensitivity in comparisons</li>
@@ -596,7 +590,7 @@
         </div>
 
         <div class="footer">
-            <h2>💡 Master String Programming!</h2>
+            <h2>Master String Programming!</h2>
             <p>Practice these 20 essential string problems to ace your SDET interviews</p>
         </div>
     </div>
@@ -2432,23 +2426,23 @@ public static BalanceResult checkBalanceDetailed(String str) {
             
             const content = `
                 <div class="problem-statement">
-                    <h3>🎯 Problem</h3>
+                    <h3>Problem</h3>
                     <p><strong>Companies:</strong> ${data.companies}</p>
                     <p>${data.problem}</p>
                 </div>
                 
                 <div class="approach">
-                    <h3>💡 Approach</h3>
+                    <h3>Approach</h3>
                     <p>${data.approach}</p>
                 </div>
 
                 <div class="code-container">
                     <div class="code-header">Java Implementation</div>
-                    <div class="code">${data.code}</div>
+                    <div class="code">${String(data.code).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
                 </div>
 
                 <div class="key-points">
-                    <h3>🔑 Key Points</h3>
+                    <h3>Key Points</h3>
                     <ul>
                         ${data.keyPoints.map(point => `<li>${point}</li>`).join('')}
                     </ul>
@@ -2496,5 +2490,7 @@ public static BalanceResult checkBalanceDetailed(String str) {
             // Start with index view
         });
     </script>
+    <script>window.STORIES = [["mia", "Read your name in a mirror. The first letter goes last, the last goes first.", "Why can't you swap the letters inside the String itself?", "A String never changes. So we copy it into a char array, swap there, and make a new String."], ["cat", "\"level\" reads the same from both ends. One paw on each side, and walk to the middle.", "How many comparisons do you need for a word with 7 letters?", "3. The middle letter only looks at itself."], ["sam", "At the party, who was the first person to come alone?", "int[26], int[256] or a HashMap: when do you use which?", "26 for only a to z. 256 for simple text with symbols. A HashMap when any character in the world may appear."], ["mia", "I make a small line on paper every time I see a letter. Then I count the lines.", "What does `count[c - 'a']++` do?", "'a' - 'a' is 0, 'b' - 'a' is 1. It turns a letter into a box number, then adds one to that box."], ["cat", "LISTEN and SILENT. Same letters, different seats.", "What is the first and cheapest thing to check?", "The length. Different length means no anagram, and you are done."], ["sam", "Three friends, three chairs. In how many ways can they sit?", "How many ways for 5 different letters? And for 10?", "5! = 120. 10! = 3,628,800. That's why this gets slow so quickly."], ["mia", "Every letter gets a stamp at the door. If it already has a stamp, we have a twin.", "The text has 200 characters, all plain ASCII. Can they all be different?", "No. ASCII has only 128 characters. You can return false at once."], ["cat", "A letter comes to the door. Seen you before? No entry.", "Why StringBuilder, and not result += c?", "+= copies the whole text every time, so it gets slower and slower: O(n²)."], ["sam", "Drop a stone in water, and the ring grows on both sides. Do this at every letter.", "Why do we also need to start between two letters?", "For palindromes with an even length, like \"abba\". Its centre is between the two b's."], ["mia", "I slide a small word along a long text until all the letters match.", "What does KMP do better than the simple way?", "After a mismatch, it remembers what already matched and never goes back in the text. O(n + m)."], ["cat", "flower, flow, flight. Walk letter by letter until somebody disagrees.", "What do you return for \"dog\" and \"car\"?", "An empty string. Not null."], ["sam", "Write a word on a ring. Turn the ring, and you get all its rotations.", "Why do we search in s1 + s1?", "Every rotation of s1 is hiding in it. But first check that both words have the same length."], ["mia", "\"I love tests\" becomes \"tests love I\". The words move. The letters inside do not.", "What do two spaces in a row do to split(\" \")?", "You get an empty word. Use trim() and split(\"\\\\s+\"), or skip spaces yourself."], ["cat", "a, e, i, o, u go left. Other letters go right.", "Is a space a consonant? Is 7?", "No. First check that it is a letter. Otherwise everything that is not a vowel is counted."], ["sam", "\"the test and the bug\". Which word came twice?", "Are \"The\" and \"the\" the same word?", "Ask the interviewer. Usually yes, so make everything lower case first."], ["mia", "Which letter wins the popularity contest?", "Two letters have the same count. Who wins?", "It depends on your code. With > the first one checked stays the winner. With >= the last one takes over."], ["cat", "Check the phone number. One strange character, and we stop.", "Is \"-5\" digits only? And an empty text?", "No, the minus is not a digit. For the empty text, most people say false, but ask."], ["sam", "You read 4, then 2. How does it become 42? Four times ten, plus two.", "What happens with \"99999999999\"?", "It is too big for an int. Check before you multiply by 10, or you get a strange wrong number."], ["mia", "Pick a start. Pick an end. Cut. Now do that for every start and every end.", "How many substrings does \"abc\" have?", "6: a, b, c, ab, bc, abc. In general n × (n + 1) / 2."], ["cat", "A stack of plates. The last bracket you opened is the first one you must close.", "\"(((\" never has a wrong bracket. Is it balanced?", "No. The stack must be empty at the end."]];</script>
+    <script src="theme.js"></script>
 </body>
 </html>

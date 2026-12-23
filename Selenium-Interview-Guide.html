@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="sk t-sel">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selenium - Last-Minute Interview Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #333; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 45px 0; text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 10px; }
+        .header p { font-size: 1.15rem; max-width: 640px; margin: 0 auto; }
+        .header a { color: white; display: inline-block; margin-top: 14px; }
+        .nav-toggle { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; gap: 12px; }
+        .nav-btn { background: #2471a3; color: white; border: none; padding: 11px 24px; border-radius: 25px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: inherit; }
+        .nav-btn:hover { background: #1f618d; }
+        .nav-btn.active { background: #2c3e50; }
+        button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #f39c12; outline-offset: 2px; }
+        .view { display: none; margin-bottom: 50px; }
+        .view.active { display: block; }
+        .intro { max-width: 760px; margin: 0 auto 25px; text-align: center; }
+
+        .learn { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 30px; align-items: start; }
+        .side { position: sticky; top: 15px; background: white; border-radius: 10px; padding: 16px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-height: calc(100vh - 30px); overflow-y: auto; }
+        .side a { display: block; padding: 6px 10px; border-radius: 6px; color: #2c3e50; text-decoration: none; font-size: 0.93rem; }
+        .side a:hover { background: #ecf0f1; }
+        .side a.active { background: #2c3e50; color: white; }
+        .side a.done::after { content: ' ✓'; color: #1e8449; font-weight: bold; }
+        .side a.active.done::after { color: #7dcea0; }
+        .progress { padding: 0 10px 10px; font-size: 0.9rem; color: #555; }
+        .bar { height: 6px; background: #e0e6ed; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+        .bar div { height: 100%; width: 0; background: #27ae60; }
+        .pick { display: none; width: 100%; padding: 12px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; }
+
+        .lesson { display: none; background: white; border-radius: 10px; padding: 35px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .lesson.active { display: block; }
+        .lesson h2 { color: #2c3e50; font-size: 1.9rem; line-height: 1.25; }
+        .lesson .sub { color: #5d6d7e; border-bottom: 3px solid #3498db; padding-bottom: 12px; margin-bottom: 20px; }
+        .lesson h3 { color: #2c3e50; font-size: 1.25rem; margin: 30px 0 10px; }
+        .lesson > p, .lesson > ul { max-width: 74ch; margin-bottom: 14px; }
+        .lesson ul { padding-left: 22px; }
+        .lesson li { margin-bottom: 6px; }
+        .why { background: #eaf4fb; border-radius: 8px; padding: 14px 18px; }
+        .note, .warn { max-width: 74ch; border-radius: 8px; padding: 13px 18px; margin: 18px 0; }
+        .note { background: #e9f7ef; }
+        .warn { background: #fdedec; }
+        code { background: #ecf0f1; padding: 2px 6px; border-radius: 4px; font-family: Monaco, Consolas, monospace; font-size: 0.86em; color: #a93226; overflow-wrap: break-word; }
+        kbd { border: 1px solid #95a5a6; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-family: inherit; background: white; }
+        details { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 8px; padding: 12px 18px; margin: 12px 0; background: white; }
+        summary { cursor: pointer; font-weight: 600; color: #2c3e50; }
+        details p { margin-top: 10px; }
+
+        .term { position: relative; background: #2c3e50; border-radius: 8px; margin: 14px 0 18px; }
+        .term pre { color: #ecf0f1; padding: 16px 18px; font-family: Monaco, Consolas, monospace; font-size: 0.86rem; line-height: 1.6; overflow-x: auto; }
+        .term:not(.plain) pre { padding-top: 40px; }
+        .term .c { color: #ffffff; font-weight: 600; }
+        .term .c::before { content: '$ '; color: #2ecc71; }
+        .term .o { color: #b9c6d0; }
+        .term .r { color: #f8c471; }
+        .copy { position: absolute; top: 8px; right: 8px; background: #46627f; color: white; border: none; border-radius: 5px; padding: 4px 12px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+        .copy:hover { background: #5d7b9a; }
+
+        .scroll { overflow-x: auto; margin: 14px 0 18px; }
+        table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 0.95rem; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e0e6ed; }
+        th { background: #ecf0f1; color: #2c3e50; }
+        td.ok { color: #1e8449; font-weight: 600; }
+        td.bad { color: #c0392b; font-weight: 600; }
+
+        .widget { border: 1px solid #d5dbdb; border-radius: 10px; padding: 18px; margin: 14px 0 18px; }
+        .places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .place { background: #ecf0f1; border-radius: 8px; padding: 12px; text-align: center; font-size: 0.9rem; }
+        .place b { display: block; }
+        .ver { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 15px; background: #616a6b; color: white; font-weight: 600; }
+        .ver.new { background: #1e8449; }
+        .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+        .btns button { background: white; border: 1px solid #2471a3; color: #1f618d; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-size: 0.9rem; font-family: inherit; }
+        .btns button:hover { background: #eaf4fb; }
+        .btns button[aria-pressed="true"] { background: #2471a3; color: white; }
+        .msg { min-height: 3.3em; }
+        .widget svg { width: 100%; min-width: 460px; display: block; }
+
+        .foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 35px; padding-top: 20px; border-top: 1px solid #e0e6ed; }
+        .foot button { background: #2471a3; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-family: inherit; }
+        .foot button:hover { background: #1f618d; }
+        .foot .mark { background: #1e8449; }
+        .foot .mark:hover { background: #196f3d; }
+        .foot button:disabled { visibility: hidden; }
+        .catch { font-size: 0.92rem; color: #555; margin-bottom: 14px; }
+        .catch button { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+        .card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h3 { color: #2c3e50; font-size: 1.12rem; line-height: 1.35; margin-bottom: 8px; }
+        .card .term pre { font-size: 0.8rem; }
+        .card a { color: #1f618d; }
+        .cheat div { padding: 8px 0; border-bottom: 1px solid #ecf0f1; }
+        .cheat div:last-child { border: none; }
+        .cheat button { background: #2c3e50; color: white; border: none; border-radius: 5px; padding: 5px 10px; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+        .cheat button:hover { background: #46627f; }
+        .cheat span { display: block; color: #555; font-size: 0.92rem; margin-top: 3px; }
+        .qa { max-width: 860px; margin: 0 auto; }
+        .qa h2 { color: #2c3e50; font-size: 1.4rem; margin: 30px 0 10px; }
+        .qa details { max-width: none; }
+
+        .term .step { display: block; }
+        .term .step.todo { display: none; }
+        .term .step.now { animation: show 0.25s; }
+        @keyframes show { from { opacity: 0; transform: translateY(4px); } }
+        .term.play pre:empty, .term.play.fresh pre { padding-bottom: 0; }
+        .ask { padding: 4px 18px 16px; }
+        .ask .hint { color: #f8c471; font-size: 0.85rem; margin-bottom: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Monaco, Consolas, monospace; }
+        .ask .hint b { color: #ecf0f1; font-weight: 400; }
+        .ask form { display: flex; gap: 8px; }
+        .ask input { flex: 1; min-width: 0; background: #1f2d3a; border: 1px solid #5d7b9a; border-radius: 6px; color: #fff; padding: 9px 12px; font-family: Monaco, Consolas, monospace; font-size: 0.88rem; }
+        .ask input::placeholder { color: #a9b7c3; }
+        .ask button { background: #1e8449; color: white; border: none; border-radius: 6px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+        .ask button:hover { background: #196f3d; }
+        .ask .all { background: none; padding: 6px 0 0; font-weight: 400; font-size: 0.85rem; color: #d6e4ef; text-decoration: underline; }
+        .ask .all:hover { background: none; }
+        .quiz { max-width: 74ch; border: 1px solid #d5dbdb; border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+        .quiz button { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px 14px; border: 1px solid #95a5a6; border-radius: 8px; background: white; color: #2c3e50; font: inherit; cursor: pointer; }
+        .quiz button:hover:not(:disabled) { background: #eaf4fb; }
+        .quiz button.good { background: #e9f7ef; border-color: #1e8449; font-weight: 600; }
+        .quiz button.wrong { background: #fdedec; border-color: #c0392b; }
+        .why-ans { margin-top: 10px; }
+        .widget textarea { width: 100%; font-family: Monaco, Consolas, monospace; font-size: 0.9rem; line-height: 1.6; padding: 12px; border: 1px solid #95a5a6; border-radius: 8px; background: #fdfefe; color: #2c3e50; }
+        .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 12px 0; font-family: Monaco, Consolas, monospace; font-size: 0.82rem; }
+        .files div { padding: 8px 10px; border-radius: 6px; background: #eaf4fb; overflow-wrap: anywhere; }
+        .files .off { background: #ecf0f1; color: #616a6b; text-decoration: line-through; }
+        .files small { display: block; font-family: -apple-system, 'Segoe UI', sans-serif; }
+        .win { color: #1e8449; font-weight: 600; }
+        .rows { display: grid; gap: 8px; }
+        .rows div { background: #ecf0f1; border-radius: 8px; padding: 8px 12px; min-height: 46px; }
+        .rows b { display: inline-block; min-width: 190px; font-size: 0.9rem; }
+        .chip { display: inline-block; background: #616a6b; color: white; border-radius: 12px; padding: 2px 10px; margin: 2px; font-size: 0.82rem; }
+        .chip.a { background: #1e8449; } .chip.r { background: #9c640c; }
+        .btns button.good { background: #1e8449; border-color: #1e8449; color: white; } .btns button.wrong { background: #c0392b; border-color: #c0392b; color: white; }
+        .btns button.dim { opacity: 0.45; }
+        .btns button:disabled { cursor: default; }
+        .flash { max-width: 620px; margin: 0 auto 20px; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .flash h2 { color: #2c3e50; font-size: 1.35rem; line-height: 1.35; margin: 10px 0 18px; }
+        .flash .btns { justify-content: center; }
+        .flash p { text-align: left; }
+        .flash .left { text-align: center; color: #555; font-size: 0.92rem; }
+        .search { display: block; width: 100%; max-width: 480px; margin: 0 auto 25px; padding: 12px 16px; font-size: 1rem; border: 1px solid #95a5a6; border-radius: 25px; }
+        .link { background: none; border: none; color: #1f618d; text-decoration: underline; cursor: pointer; font: inherit; }
+        .cheat.hide button:not(.seen) { color: transparent; }
+        [hidden] { display: none !important; }
+
+        .toast { position: fixed; top: 20px; right: 20px; background: #1e8449; color: white; padding: 10px 20px; border-radius: 5px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 10; }
+        .toast.show { opacity: 1; }
+
+        @media (max-width: 860px) {
+            .learn { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+            .side { position: static; max-height: none; padding: 14px; }
+            .side nav { display: none; }
+            .pick { display: block; }
+            .lesson { padding: 24px 18px; }
+            .header h1 { font-size: 2rem; }
+            .places { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+        @media print { .ask { display: none; } .term .step.todo { display: block; } .side, .nav-toggle, .copy, .foot, .catch { display: none; } .learn { display: block; } }
+
+        .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+        .tools button { padding: 7px 16px; border: 2px solid var(--ink); border-radius: var(--wob); background: white; color: var(--ink); font-weight: 700; font-size: 0.98rem; cursor: pointer; }
+        .tools button:hover { background: var(--mark); }
+        .tools button[aria-pressed="true"] { background: var(--topic); }
+        .tools input { flex: 1 1 200px; min-width: 0; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 8px; background: white; color: var(--ink); font-size: 1rem; }
+        .part { margin-bottom: 44px; scroll-margin-top: 12px; }
+        .part > h2 { font-size: 1.8rem; margin-bottom: 10px; }
+        .q { position: relative; background: white; border: 2.5px solid var(--ink); border-radius: 12px; padding: 16px 20px 14px; margin: 16px 0; }
+        .q.must { border-left: 10px solid var(--topic); }
+        .q h3 { margin: 0 0 6px; padding-right: 96px; font-size: 1.2rem; line-height: 1.35; }
+        .q p { max-width: 74ch; margin: 6px 0; }
+        .q .add { background: var(--tint); border-radius: 8px; padding: 7px 12px; }
+        .q .add b { font-family: var(--hand); }
+        .q .know { position: absolute; top: 14px; right: 14px; padding: 3px 11px; border: 2px solid var(--ink); border-radius: 99px; background: white; color: var(--ink); font: 700 0.88rem var(--hand); cursor: pointer; }
+        .q .know[aria-pressed="true"] { background: #8fdc9f; }
+        .q details { margin-top: 8px; }
+        .q summary { cursor: pointer; font: 700 1rem var(--hand); }
+        .q .term { margin: 8px 0 4px; }
+        .q .turn { display: none; margin-top: 4px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: var(--wob); background: var(--topic); color: var(--ink); font: 700 1rem var(--hand); cursor: pointer; }
+        .quizme .q:not(.open) .ans { display: none; }
+        .quizme .q:not(.open) .turn { display: inline-block; }
+        .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .lab > * { min-width: 0; }
+        .lab .page { border: 3px solid var(--ink); border-radius: 10px; background: white; padding: 6px 16px; overflow-x: auto; }
+        .lab .term { margin: 0; max-height: 470px; overflow: auto; }
+        .lab pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+        #flash h2, .q h3 { overflow-wrap: anywhere; }
+        .lab h3 { margin: 0 0 8px; }
+        .try form { display: flex; flex-wrap: wrap; gap: 10px; }
+        .try input { flex: 1 1 260px; min-width: 0; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 8px; background: white; color: var(--ink); font: 1rem var(--type); }
+        .try .ask { font-size: 1.15rem; }
+        @media (max-width: 860px) { .lab { grid-template-columns: 1fr; } .q { padding: 14px 14px 12px; } .q h3 { padding-right: 84px; } }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>Selenium: the night before</h1>
+                <p>73 common interview questions with short answers you can say out loud. In a hurry? Read only the 48 must-know ones.</p>
+            </div>
+            <div class="hero-art" data-hero="sel" aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="nav-toggle">
+            <button class="nav-btn" data-view="questions">Questions</button>
+            <button class="nav-btn" data-view="cards">Quick cards</button>
+            <button class="nav-btn" data-view="practice">Locator practice</button>
+            <button class="nav-btn" data-view="cheat">Cheat sheet</button>
+        </div>
+
+        <div id="questions" class="view">
+            <div class="learn">
+                <div class="side">
+                    <div class="progress"><span id="count"></span><div class="bar"><div id="fill"></div></div></div>
+                    <select class="pick" id="pick" aria-label="Choose a part"><option value="basics">The basics</option><option value="locators">Locators</option><option value="waits">Waits</option><option value="actions">Clicks, lists and files</option><option value="switch">Alerts, frames and windows</option><option value="errors">Exceptions</option><option value="framework">Your framework</option><option value="tricky">Tricky ones</option><option value="stories">"What would you do if..."</option><option value="code">Write this code</option></select>
+                    <nav aria-label="Parts"><a href="#basics">The basics</a><a href="#locators">Locators</a><a href="#waits">Waits</a><a href="#actions">Clicks, lists and files</a><a href="#switch">Alerts, frames and windows</a><a href="#errors">Exceptions</a><a href="#framework">Your framework</a><a href="#tricky">Tricky ones</a><a href="#stories">"What would you do if..."</a><a href="#code">Write this code</a></nav>
+                </div>
+                <div>
+                    <div class="tools">
+                        <button id="only" aria-pressed="false">Must-know only</button>
+                        <button id="left" aria-pressed="false">Hide what I know</button>
+                        <button id="quizme" aria-pressed="false">Hide the answers</button>
+                        <input type="search" id="find" placeholder="Search, for example: stale" aria-label="Search the questions">
+                    </div>
+                    <p class="intro" id="none" hidden>No questions here. Switch off a filter, or try another word.</p>
+<section class="part" id="basics">
+<h2>The basics</h2>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>They always start here. Be quick, be clear.</p></div>
+<article class="q must" data-q="basics-0"><h3>What is Selenium?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A free tool that controls real browsers from code. It has three parts: <strong>WebDriver</strong> (drives the browser), <strong>Grid</strong> (runs tests on many machines) and <strong>IDE</strong> (record and play).</p><p class="add"><b>Good to add:</b> It tests web pages only. Not desktop apps, and not CAPTCHA.</p></div></article>
+<article class="q must" data-q="basics-1"><h3>How does Selenium WebDriver work inside?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>My test calls the Selenium library. The library sends an <strong>HTTP request</strong> to the browser's driver, such as chromedriver. The driver tells the browser what to do, and the answer comes back the same way.</p><p class="add"><b>Good to add:</b> Selenium 4 speaks the <strong>W3C standard</strong>. Selenium 3 used the older JSON Wire Protocol.</p></div></article>
+<article class="q must" data-q="basics-2"><h3>Why do we write <code>WebDriver driver = new ChromeDriver();</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>WebDriver</code> is an interface, and <code>ChromeDriver</code> is a class that implements it. So the same test code can run with Chrome, Firefox or Edge. Only the object changes.</p><p class="add"><b>Good to add:</b> This is polymorphism, a favourite follow-up question. <code>ChromeDriver</code> extends <code>ChromiumDriver</code>, which extends <code>RemoteWebDriver</code>.</p></div></article>
+<article class="q must" data-q="basics-3"><h3>What is new in Selenium 4?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>The W3C standard, <strong>Selenium Manager</strong> (finds the driver for you), relative locators, <code>newWindow()</code>, access to browser DevTools, and <code>Duration</code> in waits.</p><details><summary>Code</summary><div class="term plain"><pre>driver.findElement(RelativeLocator.with(By.tagName("input")).below(By.id("email")));
+driver.switchTo().newWindow(WindowType.TAB);</pre></div></details></div></article>
+<article class="q" data-q="basics-4"><h3>Do you still need to download chromedriver?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>No. Since version 4.6, <strong>Selenium Manager</strong> finds or downloads the right driver by itself. Before that, people set a path with <code>System.setProperty</code> or used the WebDriverManager library.</p></div></article>
+<article class="q must" data-q="basics-5"><h3><code>close()</code> or <code>quit()</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>close()</code> closes the current window. <code>quit()</code> closes all windows and ends the session. I call <code>quit()</code> in the teardown.</p><p class="add"><b>Good to add:</b> With only <code>close()</code>, driver processes can stay in memory and slow down the build machine.</p></div></article>
+<article class="q" data-q="basics-6"><h3><code>get()</code> or <code>navigate().to()</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Both open a page and wait for it to load. <code>navigate()</code> can also go <code>back()</code>, <code>forward()</code> and <code>refresh()</code>.</p></div></article>
+<article class="q" data-q="basics-7"><h3>How do you run without a visible browser?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>In <strong>headless</strong> mode, with browser options. It's common on build servers. I also set the window size, because the page may look different.</p><details><summary>Code</summary><div class="term plain"><pre>ChromeOptions options = new ChromeOptions();
+options.addArguments("--headless=new", "--window-size=1920,1080");
+WebDriver driver = new ChromeDriver(options);</pre></div></details></div></article>
+</section>
+<section class="part" id="locators">
+<h2>Locators</h2>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>I find a mouse in the dark. You can find a button.</p></div>
+<article class="q must" data-q="locators-0"><h3>Which locators do you know, and which do you prefer?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Eight: <code>id</code>, <code>name</code>, <code>className</code>, <code>tagName</code>, <code>linkText</code>, <code>partialLinkText</code>, <code>cssSelector</code>, <code>xpath</code>. I prefer a stable <strong>id</strong> or a <strong>data-testid</strong>. Then CSS. XPath when I need text, or must go up to a parent.</p></div></article>
+<article class="q must" data-q="locators-1"><h3>CSS or XPath?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>CSS is shorter and easy to read. XPath can also find by <strong>text</strong>, and move <strong>up</strong> to a parent or ancestor.</p><p class="add"><b>Good to add:</b> Newer browsers can pick a parent in CSS with <code>:has()</code>, but CSS still can't search by text. And don't say "XPath is slow": the difference is very small.</p></div></article>
+<article class="q must" data-q="locators-2"><h3><code>/</code> or <code>//</code> in XPath?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>/</code> is one step down, to a direct child. <code>//</code> searches at any depth. <code>/html/body/div[2]/...</code> is an <strong>absolute</strong> path and breaks with every small change. I use relative paths, starting with <code>//</code>.</p></div></article>
+<article class="q must" data-q="locators-3"><h3>The id changes every time. What do you do?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I look for a part that stays the same, or another attribute, or a stable element nearby.</p><p class="add"><b>Good to add:</b> Then ask the developers for a <code>data-testid</code>. Interviewers like this answer.</p><details><summary>Code</summary><div class="term plain"><pre>By.xpath("//button[starts-with(@id, 'pay-')]");
+By.xpath("//button[contains(@id, 'pay')]");
+By.cssSelector("button[id^='pay-']");   // starts with
+By.cssSelector("button[id$='-now']");   // ends with
+By.cssSelector("button[id*='pay']");    // contains</pre></div></details></div></article>
+<article class="q must" data-q="locators-4"><h3><code>findElement</code> or <code>findElements</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>findElement</code> returns the first match, or throws <strong>NoSuchElementException</strong>. <code>findElements</code> returns a list, and the list is <strong>empty</strong> if nothing is found. No exception.</p><p class="add"><b>Good to add:</b> So to check that something is <strong>not</strong> there, use <code>findElements(...).isEmpty()</code>.</p></div></article>
+<article class="q must" data-q="locators-5"><h3>Which XPath axes do you use?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>parent</code>, <code>ancestor</code>, <code>following-sibling</code> and <code>preceding-sibling</code>. For example, to find the price in the same row as a product name.</p><details><summary>Code</summary><div class="term plain"><pre>By.xpath("//td[text()='Mug']/following-sibling::td[1]");
+By.xpath("//input[@id='email']/ancestor::form");
+By.xpath("//td[text()='Mug']/parent::tr");</pre></div></details></div></article>
+<article class="q" data-q="locators-6"><h3><code>text()</code> or <code>normalize-space()</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>text()='Pay'</code> fails if there are extra spaces or line breaks. <code>normalize-space()='Pay'</code> cleans them first.</p><details><summary>Code</summary><div class="term plain"><pre>By.xpath("//button[normalize-space()='Pay now']");</pre></div></details></div></article>
+<article class="q" data-q="locators-7"><h3><code>(//button)[2]</code> or <code>//button[2]</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>(//button)[2]</code> is the second button of the whole page. <code>//button[2]</code> is every button that is the second button inside its own parent.</p></div></article>
+<article class="q" data-q="locators-8"><h3>How do you reach an element in the shadow DOM?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>First find the host element, then take its shadow root, and search inside. Only CSS works well there, not XPath.</p><details><summary>Code</summary><div class="term plain"><pre>SearchContext root = driver.findElement(By.cssSelector("my-widget")).getShadowRoot();
+root.findElement(By.cssSelector("button")).click();</pre></div></details></div></article>
+</section>
+<section class="part" id="waits">
+<h2>Waits</h2>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>Thread.sleep(10000). Now it works! ...sometimes.</p></div>
+<article class="q must" data-q="waits-0"><h3>Implicit, explicit or fluent wait?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>Implicit:</strong> one setting for every <code>findElement</code>. <strong>Explicit:</strong> waits for one condition on one element. <strong>Fluent:</strong> an explicit wait where I also choose how often to check, and which exceptions to ignore.</p><p class="add"><b>Good to add:</b> I use explicit waits. They are clear, and they wait only as long as needed.</p><details><summary>Code</summary><div class="term plain"><pre>// implicit
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+// explicit
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+wait.until(ExpectedConditions.elementToBeClickable(By.id("pay"))).click();
+
+// fluent
+Wait&lt;WebDriver&gt; fluent = new FluentWait&lt;&gt;(driver)
+        .withTimeout(Duration.ofSeconds(20))
+        .pollingEvery(Duration.ofMillis(500))
+        .ignoring(NoSuchElementException.class);
+fluent.until(d -&gt; d.findElement(By.id("result")));</pre></div></details></div></article>
+<article class="q must" data-q="waits-1"><h3>Why not <code>Thread.sleep()</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>It always waits the full time, even if the page is ready. And if the page is slower than that, the test still fails. So it's slow <strong>and</strong> unreliable.</p></div></article>
+<article class="q must" data-q="waits-2"><h3>Can you mix implicit and explicit waits?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Better not. The waiting times can add up in ways you don't expect. Selenium's own documentation warns about it. I set the implicit wait to 0 and use explicit waits.</p></div></article>
+<article class="q must" data-q="waits-3"><h3>Presence, visibility or clickable?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>Presence:</strong> it's in the HTML, but maybe hidden. <strong>Visibility:</strong> it's there, and you can see it. <strong>Clickable:</strong> visible <strong>and</strong> enabled.</p><p class="add"><b>Good to add:</b> Clickable doesn't check if another element covers it. The click can still fail.</p></div></article>
+<article class="q" data-q="waits-4"><h3>How do you wait for a loading spinner?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I wait until it's gone, and then continue.</p><details><summary>Code</summary><div class="term plain"><pre>wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".spinner")));</pre></div></details></div></article>
+<article class="q" data-q="waits-5"><h3>What if no ready condition fits?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I write my own with a lambda. It runs again and again until it returns true, or something that isn't null.</p><details><summary>Code</summary><div class="term plain"><pre>wait.until(d -&gt; d.findElements(By.cssSelector(".order")).size() == 5);</pre></div></details></div></article>
+<article class="q" data-q="waits-6"><h3>Which timeouts exist, besides waits?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>pageLoadTimeout</code> for loading a page, and <code>scriptTimeout</code> for async JavaScript. With <code>pageLoadStrategy</code> I choose when <code>get()</code> returns: <code>normal</code>, <code>eager</code> or <code>none</code>.</p></div></article>
+</section>
+<section class="part" id="actions">
+<h2>Clicks, lists and files</h2>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>It's a button. How hard can it be?</p></div>
+<article class="q must" data-q="actions-0"><h3>How do you choose from a dropdown?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>If it's a real <code>&lt;select&gt;</code> tag, I use the <strong>Select</strong> class: by visible text, by value or by index.</p><p class="add"><b>Good to add:</b> If it's made of <code>div</code>s, Select throws <strong>UnexpectedTagNameException</strong>. Then I click to open it, wait, and click the option.</p><details><summary>Code</summary><div class="term plain"><pre>Select city = new Select(driver.findElement(By.id("city")));
+city.selectByVisibleText("Delhi");
+city.selectByValue("DEL");
+city.selectByIndex(2);
+String chosen = city.getFirstSelectedOption().getText();</pre></div></details></div></article>
+<article class="q must" data-q="actions-1"><h3>How do you hover, drag, or double-click?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With the <strong>Actions</strong> class. The steps are collected, and <code>perform()</code> runs them.</p><p class="add"><b>Good to add:</b> The classic mistake is to forget <code>perform()</code>. Then nothing happens, and there is no error.</p><details><summary>Code</summary><div class="term plain"><pre>Actions actions = new Actions(driver);
+actions.moveToElement(menu).perform();
+actions.dragAndDrop(source, target).perform();
+actions.doubleClick(row).perform();
+actions.contextClick(row).perform();
+actions.keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL).perform();</pre></div></details></div></article>
+<article class="q must" data-q="actions-2"><h3>The click doesn't work. What do you check?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Is it the right element? Is something covering it, such as a popup or a cookie bar? Is it still loading, or inside a frame? I wait until it's clickable, or scroll to it. A JavaScript click is my <strong>last</strong> choice.</p><p class="add"><b>Good to add:</b> A JavaScript click works even when a real user can't click. So it can hide a real bug.</p></div></article>
+<article class="q must" data-q="actions-3"><h3>When do you use JavascriptExecutor?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>To scroll, to read values Selenium can't reach easily, or as a last way to click.</p><details><summary>Code</summary><div class="term plain"><pre>JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+js.executeScript("arguments[0].click();", element);
+String title = (String) js.executeScript("return document.title;");</pre></div></details></div></article>
+<article class="q must" data-q="actions-4"><h3><code>getText()</code> or <code>getAttribute()</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>getText()</code> gives the visible text between the tags. <code>getAttribute("value")</code> gives what is typed in an input field. For an input, <code>getText()</code> is empty.</p><p class="add"><b>Good to add:</b> Selenium 4 also has <code>getDomAttribute</code> (as written in the HTML) and <code>getDomProperty</code> (the live value).</p></div></article>
+<article class="q" data-q="actions-5"><h3><code>isDisplayed</code>, <code>isEnabled</code>, <code>isSelected</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Can I see it? Can I use it? Is this checkbox, radio button or option chosen?</p><p class="add"><b>Good to add:</b> If the element isn't on the page, you get NoSuchElementException, not <code>false</code>.</p></div></article>
+<article class="q must" data-q="actions-6"><h3>How do you upload a file?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I send the full path to the <code>&lt;input type="file"&gt;</code>. I never open the system's file window, because Selenium can't control it.</p><details><summary>Code</summary><div class="term plain"><pre>driver.findElement(By.cssSelector("input[type='file']"))
+        .sendKeys(new File("src/test/resources/photo.png").getAbsolutePath());</pre></div></details></div></article>
+<article class="q" data-q="actions-7"><h3>How do you test a download?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I set a download folder in the Chrome options. Then I wait until the file is there, and check its name and size.</p><details><summary>Code</summary><div class="term plain"><pre>Map&lt;String, Object&gt; prefs = new HashMap&lt;&gt;();
+prefs.put("download.default_directory", folder);
+ChromeOptions options = new ChromeOptions();
+options.setExperimentalOption("prefs", prefs);</pre></div></details></div></article>
+</section>
+<section class="part" id="switch">
+<h2>Alerts, frames and windows</h2>
+<div class="say"><div class="face" data-who="bot" data-n="0">Robo</div><p>You are looking in the wrong window. Again.</p></div>
+<article class="q must" data-q="switch-0"><h3>How do you handle an alert?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I switch to it, then accept, dismiss, read or type. I wait for it first.</p><details><summary>Code</summary><div class="term plain"><pre>Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+String message = alert.getText();
+alert.accept();      // OK
+// alert.dismiss();  // Cancel
+// alert.sendKeys("text");  // only for a prompt</pre></div></details></div></article>
+<article class="q must" data-q="switch-1"><h3>The element is there, but Selenium can't find it. Why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>It may be inside an <strong>iframe</strong>. Selenium sees only one document at a time, so I switch into the frame first, and back out afterwards.</p><p class="add"><b>Good to add:</b> <code>parentFrame()</code> goes one level up. <code>defaultContent()</code> goes back to the main page.</p><details><summary>Code</summary><div class="term plain"><pre>wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(By.id("payment")));
+driver.findElement(By.name("card")).sendKeys("4111");
+driver.switchTo().defaultContent();</pre></div></details></div></article>
+<article class="q must" data-q="switch-2"><h3>How do you switch to a new window or tab?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Each window has a <strong>handle</strong>. I save the first one, click, wait for two windows, and switch to the one that isn't the first.</p><details><summary>Code</summary><div class="term plain"><pre>String first = driver.getWindowHandle();
+link.click();
+wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+for (String handle : driver.getWindowHandles()) {
+    if (!handle.equals(first)) driver.switchTo().window(handle);
+}
+// ... check the new window ...
+driver.close();
+driver.switchTo().window(first);</pre></div></details></div></article>
+<article class="q" data-q="switch-3"><h3><code>getWindowHandle</code> or <code>getWindowHandles</code>?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>The first returns a <code>String</code>, for the current window. The second returns a <code>Set&lt;String&gt;</code>, with all of them.</p></div></article>
+<article class="q" data-q="switch-4"><h3>The browser asks for a user name and password. How?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>That's not a normal alert. In Selenium 4, I register the login with <code>HasAuthentication</code>. For simple cases, some teams put it in the address: <code>https://user:pass@site</code>.</p><details><summary>Code</summary><div class="term plain"><pre>((HasAuthentication) driver).register(UsernameAndPassword.of("user", "pass"));</pre></div></details></div></article>
+</section>
+<section class="part" id="errors">
+<h2>Exceptions</h2>
+<div class="say"><div class="face" data-who="cat" data-n="0">Semi</div><p>The red text is not angry with you. It wants to help.</p></div>
+<article class="q must" data-q="errors-0"><h3>What is StaleElementReferenceException?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I found the element, but then the page changed, and my reference points to the <strong>old</strong> one. The fix is to <strong>find it again</strong> after the change, or wait until it's refreshed.</p><p class="add"><b>Good to add:</b> A Page Object that keeps <code>By</code> locators avoids most of these, because it searches each time.</p><details><summary>Code</summary><div class="term plain"><pre>wait.until(ExpectedConditions.refreshed(
+        ExpectedConditions.elementToBeClickable(By.id("save")))).click();</pre></div></details></div></article>
+<article class="q must" data-q="errors-1"><h3>NoSuchElementException: what are the reasons?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Wrong locator, not loaded yet, inside an iframe or shadow DOM, or I'm on another page or window. I check the locator in the browser's DevTools first.</p></div></article>
+<article class="q must" data-q="errors-2"><h3>ElementNotInteractable or ElementClickIntercepted?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><strong>Not interactable:</strong> it exists, but it's hidden, or it can't take this action. <strong>Click intercepted:</strong> another element, such as a popup, is on top and would get the click.</p></div></article>
+<article class="q must" data-q="errors-3"><h3>Which exceptions do you see most?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>TimeoutException, NoSuchElement, StaleElementReference, ElementClickIntercepted, ElementNotInteractable, NoAlertPresent, NoSuchWindow, NoSuchFrame, InvalidSelector, SessionNotCreated.</p><p class="add"><b>Good to add:</b> SessionNotCreated often means the driver and browser versions don't match.</p></div></article>
+<article class="q" data-q="errors-4"><h3>NoSuchElement or TimeoutException?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>findElement</code> alone throws NoSuchElement. When a <code>WebDriverWait</code> gives up, it throws <strong>TimeoutException</strong>.</p></div></article>
+</section>
+<section class="part" id="framework">
+<h2>Your framework</h2>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>"Explain your framework." And my mind goes blank.</p></div>
+<article class="q must" data-q="framework-0"><h3>Explain your framework. (Say it in one minute.)</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>"It's a Java project with Maven, Selenium and TestNG. We use the <strong>Page Object Model</strong>: one class per page, with its locators and actions. A <strong>driver factory</strong> starts the browser from a config file, with one driver per thread. Test data comes from JSON or data providers. A <strong>listener</strong> takes a screenshot when a test fails, and we have an HTML report. <strong>Jenkins</strong> runs the smoke tests on every merge, and everything at night."</p><p class="add"><b>Good to add:</b> Change this to what <strong>you</strong> really use. They will ask about every word.</p></div></article>
+<article class="q must" data-q="framework-1"><h3>What is the Page Object Model, and why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>One class for each page. It holds the locators and the actions, and the tests only call methods. If a button changes, I fix <strong>one</strong> place. The test reads like a story.</p><p class="add"><b>Good to add:</b> Keep checks (asserts) in the tests, not in the page classes.</p><details><summary>Code</summary><div class="term plain"><pre>public class LoginPage {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+    private final By email = By.id("email");
+    private final By password = By.id("password");
+    private final By signIn = By.cssSelector("button[type='submit']");
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    public void loginAs(String user, String pass) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(email)).sendKeys(user);
+        driver.findElement(password).sendKeys(pass);
+        driver.findElement(signIn).click();
+    }
+}</pre></div></details></div></article>
+<article class="q" data-q="framework-2"><h3>Page Object Model or Page Factory?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>POM is the design idea. <strong>Page Factory</strong> is one way to write it, with <code>@FindBy</code> and <code>initElements</code>. Many teams now use plain <code>By</code> locators, because they are simpler with waits.</p><details><summary>Code</summary><div class="term plain"><pre>public class CartPage {
+    @FindBy(id = "checkout")
+    private WebElement checkout;
+
+    public CartPage(WebDriver driver) {
+        PageFactory.initElements(driver, this);
+    }
+}</pre></div></details></div></article>
+<article class="q must" data-q="framework-3"><h3>How do you run tests in parallel?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With TestNG: <code>parallel="methods"</code> and a <code>thread-count</code> in <code>testng.xml</code>. Each thread needs its <strong>own</strong> driver, so I keep it in a <strong>ThreadLocal</strong>. One shared static driver would mix the tests up.</p><details><summary>Code</summary><div class="term plain"><pre>public class DriverFactory {
+    private static final ThreadLocal&lt;WebDriver&gt; DRIVER = new ThreadLocal&lt;&gt;();
+
+    public static WebDriver get() {
+        if (DRIVER.get() == null) DRIVER.set(new ChromeDriver());
+        return DRIVER.get();
+    }
+
+    public static void quit() {
+        if (DRIVER.get() != null) {
+            DRIVER.get().quit();
+            DRIVER.remove();
+        }
+    }
+}</pre></div></details></div></article>
+<article class="q must" data-q="framework-4"><h3>In which order do TestNG annotations run?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Suite, Test, Class, Method, then <code>@Test</code>. Afterwards the same way back: <code>@AfterMethod</code>, <code>@AfterClass</code>, <code>@AfterTest</code>, <code>@AfterSuite</code>.</p><p class="add"><b>Good to add:</b> <code>@BeforeMethod</code> runs before <strong>every</strong> test method. <code>@BeforeClass</code> runs once per class. <code>@BeforeTest</code> belongs to the <code>&lt;test&gt;</code> tag in the XML.</p></div></article>
+<article class="q" data-q="framework-5"><h3>How do you run one test with many data sets?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>With a TestNG <strong>DataProvider</strong>. The test runs once for each row.</p><details><summary>Code</summary><div class="term plain"><pre>@DataProvider(name = "logins")
+public Object[][] logins() {
+    return new Object[][] { { "asha@mail.example", true }, { "wrong@mail.example", false } };
+}
+
+@Test(dataProvider = "logins")
+public void login(String email, boolean shouldWork) { /* ... */ }</pre></div></details></div></article>
+<article class="q" data-q="framework-6"><h3>Hard assert or soft assert?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>A hard assert stops the test at once. A soft assert collects all failures, and reports them at <code>assertAll()</code>.</p><p class="add"><b>Good to add:</b> Forget <code>assertAll()</code>, and the test passes even when checks failed.</p></div></article>
+<article class="q must" data-q="framework-7"><h3>How do you take a screenshot when a test fails?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>In a TestNG <strong>listener</strong>, in <code>onTestFailure</code>. So no test has to think about it.</p><details><summary>Code</summary><div class="term plain"><pre>public class ScreenshotListener implements ITestListener {
+    @Override
+    public void onTestFailure(ITestResult result) {
+        File shot = ((TakesScreenshot) DriverFactory.get()).getScreenshotAs(OutputType.FILE);
+        try {
+            Files.copy(shot.toPath(), Path.of("target", result.getName() + ".png"),
+                    StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+}</pre></div></details></div></article>
+<article class="q" data-q="framework-8"><h3>What is Selenium Grid?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>It runs tests on other machines and browsers at the same time. The test uses a <code>RemoteWebDriver</code> with the address of the Grid. Cloud services such as BrowserStack work the same way.</p><details><summary>Code</summary><div class="term plain"><pre>WebDriver driver = new RemoteWebDriver(new URL("http://localhost:4444"), new ChromeOptions());</pre></div></details></div></article>
+</section>
+<section class="part" id="tricky">
+<h2>Tricky ones</h2>
+<div class="say"><div class="face" data-who="sam" data-n="0">Sam</div><p>"One small question..." It is never a small question.</p></div>
+<article class="q must" data-q="tricky-0"><h3>A toast message disappears after 2 seconds. How do you check it?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I wait for it and read the text <strong>in the same step</strong>. If I find it first and read it later, it may be gone.</p><p class="add"><b>Good to add:</b> To see its HTML, run <code>setTimeout(() =&gt; { debugger; }, 3000)</code> in the browser console, then make the toast appear. The page freezes with the toast on it.</p><details><summary>Code</summary><div class="term plain"><pre>String text = wait.until(ExpectedConditions.visibilityOfElementLocated(
+        By.cssSelector(".toast"))).getText();
+Assert.assertEquals(text, "Saved");</pre></div></details></div></article>
+<article class="q must" data-q="tricky-1"><h3>How do you pick a date in a calendar?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>First I try to <strong>type</strong> the date into the field. If the field is read-only, I click "next" until the month is right, and then click the day.</p><p class="add"><b>Good to add:</b> Limit the loop. Otherwise a wrong month name clicks forever.</p><details><summary>Code</summary><div class="term plain"><pre>driver.findElement(By.id("date")).click();
+for (int i = 0; i &lt; 24; i++) {
+    if (driver.findElement(By.cssSelector(".month")).getText().equals("March 2027")) break;
+    driver.findElement(By.cssSelector(".next")).click();
+}
+driver.findElement(By.xpath(
+        "//td[not(contains(@class, 'other-month'))]//button[normalize-space()='15']")).click();</pre></div></details></div></article>
+<article class="q must" data-q="tricky-2"><h3>The row you need is on another page of the table. How do you find it?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I look on this page. If it isn't there, I click "next" and wait until the old rows are gone. I stop when "next" is disabled.</p><details><summary>Code</summary><div class="term plain"><pre>static WebElement findRow(WebDriver driver, WebDriverWait wait, String name) {
+    By row = By.xpath("//tbody/tr[td[normalize-space()='" + name + "']]");
+    while (true) {
+        List&lt;WebElement&gt; found = driver.findElements(row);
+        if (!found.isEmpty()) return found.get(0);
+        WebElement next = driver.findElement(By.cssSelector("button.next"));
+        if (!next.isEnabled()) throw new NoSuchElementException("No row for " + name);
+        WebElement oldRow = driver.findElement(By.cssSelector("tbody tr"));
+        next.click();
+        wait.until(ExpectedConditions.stalenessOf(oldRow));
+    }
+}</pre></div></details></div></article>
+<article class="q" data-q="tricky-3"><h3>The page loads more items when you scroll. How do you get them all?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I scroll down, and wait for more items. When no new ones come within a few seconds, I have them all.</p><p class="add"><b>Good to add:</b> Better: test it with a small amount of data, or check the total by API.</p><details><summary>Code</summary><div class="term plain"><pre>By item = By.cssSelector(".item");
+WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+while (true) {
+    int before = driver.findElements(item).size();
+    ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+    try {
+        shortWait.until(ExpectedConditions.numberOfElementsToBeMoreThan(item, before));
+    } catch (TimeoutException e) {
+        break;   // nothing new came
+    }
+}</pre></div></details></div></article>
+<article class="q must" data-q="tricky-4"><h3>You click links in a loop. The second one is stale. Why, and how do you fix it?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>The first click opened a new page, so the whole list is <strong>old</strong>. I collect the addresses first, as plain text, and then open them one by one.</p><p class="add"><b>Good to add:</b> If I must click, I find the list again in every round and use the index.</p><details><summary>Code</summary><div class="term plain"><pre>List&lt;String&gt; links = driver.findElements(By.cssSelector(".product a"))
+        .stream().map(a -&gt; a.getDomProperty("href")).toList();
+for (String link : links) {
+    driver.get(link);
+    // check the page
+}</pre></div></details></div></article>
+<article class="q must" data-q="tricky-5"><h3><code>getText()</code> returns an empty text, but you see the text in the HTML. Why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p><code>getText()</code> returns only <strong>visible</strong> text. The element may be hidden, or the text is the <code>value</code> of an input. I read the property instead.</p><p class="add"><b>Good to add:</b> First ask: should a user see it? If yes, the empty text may be a real bug.</p><details><summary>Code</summary><div class="term plain"><pre>String hidden = driver.findElement(By.id("note")).getDomProperty("textContent");
+String typed = driver.findElement(By.id("email")).getDomProperty("value");</pre></div></details></div></article>
+<article class="q" data-q="tricky-6"><h3><code>//svg</code> finds nothing, but the icon is there. Why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>SVG belongs to another <strong>namespace</strong>, so the normal tag name doesn't work in XPath. I use <code>name()</code>, or CSS, which has no problem with it.</p><p class="add"><b>Good to add:</b> Often it's easier to click the button around the icon.</p><details><summary>Code</summary><div class="term plain"><pre>By.xpath("//*[name()='svg' and @aria-label='Delete']");
+By.cssSelector("svg[aria-label='Delete']");</pre></div></details></div></article>
+<article class="q must" data-q="tricky-7"><h3>300 tests log in on the screen every time. How do you skip that?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>One test checks the login screen. The others get a session <strong>by API</strong> and put the cookie into the browser. That saves a lot of time.</p><p class="add"><b>Good to add:</b> Open the site first. Selenium can add a cookie only for the site that is open.</p><details><summary>Code</summary><div class="term plain"><pre>driver.get("https://shop.example.com");
+driver.manage().addCookie(new Cookie("session", sessionFromApi));
+driver.navigate().refresh();</pre></div></details></div></article>
+<article class="q must" data-q="tricky-8"><h3>How do you rerun failed tests automatically?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>In TestNG with <strong>IRetryAnalyzer</strong>. It returns <code>true</code> when the test should run once more.</p><p class="add"><b>Good to add:</b> Say it before they do: retries can hide real bugs. I use one or two at most, and look at every test that needed them.</p><details><summary>Code</summary><div class="term plain"><pre>public class Retry implements IRetryAnalyzer {
+    private int count = 0;
+
+    @Override
+    public boolean retry(ITestResult result) {
+        return count++ &lt; 1;   // one more try
+    }
+}
+// @Test(retryAnalyzer = Retry.class)</pre></div></details></div></article>
+<article class="q" data-q="tricky-9"><h3>The test environment shows "Your connection is not private". What do you do?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I tell the browser to accept the certificate, with an option.</p><p class="add"><b>Good to add:</b> Only in test environments. In production, a bad certificate is a bug.</p><details><summary>Code</summary><div class="term plain"><pre>ChromeOptions options = new ChromeOptions();
+options.setAcceptInsecureCerts(true);
+WebDriver driver = new ChromeDriver(options);</pre></div></details></div></article>
+<article class="q must" data-q="tricky-10"><h3>What does a race condition look like in a UI test?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>The test and the page run <strong>at the same time</strong>. If the page is faster, the test passes. If the test is faster, it clicks too early and fails. That's why the same test is green, then red.</p><p class="add"><b>Good to add:</b> The fix is to wait for the <strong>right sign</strong>: not only that the button is there, but that the page has finished its work. For example, the spinner is gone, or the total has changed.</p><details><summary>Code</summary><div class="term plain"><pre>String before = driver.findElement(By.id("total")).getText();
+driver.findElement(By.id("add")).click();
+wait.until(ExpectedConditions.not(
+        ExpectedConditions.textToBe(By.id("total"), before)));
+String after = driver.findElement(By.id("total")).getText();</pre></div></details></div></article>
+</section>
+<section class="part" id="stories">
+<h2>"What would you do if..."</h2>
+<div class="say"><div class="face" data-who="mia" data-n="0">Mia</div><p>No right answer here. They want to hear how you think.</p></div>
+<article class="q must" data-q="stories-0"><h3>Your test is flaky: it passes, then fails. What do you do?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I don't just run it again. I look at the screenshot, the log and the time of the failure. Usual reasons: missing waits, shared test data, tests that depend on each other, animations, or a slow environment. I fix the cause. Until then, I take the test out of the main run, with a ticket.</p><p class="add"><b>Good to add:</b> A retry is a bandage. Say that you use it with care, because it can hide real bugs.</p></div></article>
+<article class="q must" data-q="stories-1"><h3>It passes on your machine, but fails in Jenkins. Why?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I compare the two: browser version, <strong>headless</strong> mode, window size, speed, test data, time zone, network. Then I run it headless with the same size on my machine, and look at the screenshot from Jenkins.</p></div></article>
+<article class="q must" data-q="stories-2"><h3>How do you handle CAPTCHA or OTP?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I don't automate CAPTCHA. It exists to stop robots. In the <strong>test environment</strong>, we turn it off or use a test key. For OTP, we use a fixed test code, or read it from a test API or mailbox.</p></div></article>
+<article class="q must" data-q="stories-3"><h3>What do you automate, and what not?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Yes: smoke and regression tests, important flows, things we repeat often with many data sets. No: things that change every week, one-time checks, look and feel, CAPTCHA.</p><p class="add"><b>Good to add:</b> Bonus point: say that many checks are faster and more stable as <strong>API tests</strong>.</p></div></article>
+<article class="q" data-q="stories-4"><h3>500 tests take 6 hours. How do you make it faster?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Run in parallel, remove <code>Thread.sleep</code>, prepare data by API instead of clicking, log in once by cookie, move checks from UI to API, and run only the smoke tests on each merge.</p></div></article>
+<article class="q" data-q="stories-5"><h3>You start tomorrow with no automation at all. What first?</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>I learn the product and its biggest risks. Then I pick the tool with the team, automate 5 to 10 important flows, and connect them to the pipeline early. I grow from there.</p></div></article>
+</section>
+<section class="part" id="code">
+<h2>Write this code</h2>
+<div class="say"><div class="face" data-who="bot" data-n="0">Robo</div><p>The whiteboard is empty. The room is silent. You are ready.</p></div>
+<article class="q must" data-q="code-0"><h3>Find all broken links on a page.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Collect the links, ask for each address with a HEAD request, and report every status of 400 or more.</p><p class="add"><b>Good to add:</b> Some servers don't accept HEAD. Then use GET.</p><details open><summary>Code</summary><div class="term plain"><pre>for (WebElement a : driver.findElements(By.cssSelector("a[href^='http']"))) {
+    String href = a.getDomProperty("href");
+    HttpURLConnection con = (HttpURLConnection) new URL(href).openConnection();
+    con.setRequestMethod("HEAD");
+    con.setConnectTimeout(5000);
+    con.setReadTimeout(5000);
+    int status = con.getResponseCode();
+    if (status &gt;= 400) System.out.println(status + "  " + href);
+}</pre></div></details></div></article>
+<article class="q must" data-q="code-1"><h3>Read a value from a web table.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Go through the rows, compare the name, and take the cell you need.</p><details open><summary>Code</summary><div class="term plain"><pre>static String priceOf(WebDriver driver, String product) {
+    for (WebElement row : driver.findElements(By.cssSelector("#prices tbody tr"))) {
+        List&lt;WebElement&gt; cells = row.findElements(By.tagName("td"));
+        if (cells.get(0).getText().equals(product)) return cells.get(1).getText();
+    }
+    throw new NoSuchElementException("No row for " + product);
+}</pre></div></details></div></article>
+<article class="q must" data-q="code-2"><h3>Check that a dropdown is sorted.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Read the texts, copy the list, sort the copy, and compare.</p><details open><summary>Code</summary><div class="term plain"><pre>Select select = new Select(driver.findElement(By.id("city")));
+List&lt;String&gt; shown = select.getOptions().stream().map(WebElement::getText).toList();
+List&lt;String&gt; sorted = shown.stream().sorted().toList();
+Assert.assertEquals(shown, sorted);</pre></div></details></div></article>
+<article class="q" data-q="code-3"><h3>Choose a suggestion while you type (auto-complete).</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Type, wait for the list, and click the one with the right text.</p><details open><summary>Code</summary><div class="term plain"><pre>driver.findElement(By.id("search")).sendKeys("mu");
+wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector(".suggestion")))
+        .stream()
+        .filter(s -&gt; s.getText().equals("Mug"))
+        .findFirst()
+        .orElseThrow()
+        .click();</pre></div></details></div></article>
+<article class="q" data-q="code-4"><h3>Click that tries again when the element is stale.</h3><button type="button" class="know" aria-pressed="false">I know it</button><button type="button" class="turn">Show the answer</button><div class="ans"><p>Search again each time, and stop after a few tries.</p><p class="add"><b>Good to add:</b> Say that you would first look for the reason the page changes.</p><details open><summary>Code</summary><div class="term plain"><pre>static void clickWithRetry(WebDriver driver, By locator) {
+    for (int attempt = 1; ; attempt++) {
+        try {
+            driver.findElement(locator).click();
+            return;
+        } catch (StaleElementReferenceException e) {
+            if (attempt == 3) throw e;
+        }
+    }
+}</pre></div></details></div></article>
+</section>
+                </div>
+            </div>
+        </div>
+
+        <div id="cards" class="view">
+            <p class="intro">Say your answer out loud, then turn the card. Cards you miss come back.</p>
+            <div class="tools"><button id="deck" aria-pressed="true">Must-know only</button></div>
+            <div id="flash" class="flash"></div>
+        </div>
+
+        <div id="practice" class="view">
+            <p class="intro">Interviewers love to say "write the XPath for this". Practise on a small page. What you match lights up.</p>
+            <div class="widget try" id="try"></div>
+            <div class="lab">
+                <div><h3>The page</h3><div class="page" id="shop"></div></div>
+                <div><h3>Its HTML</h3><div class="term plain"><pre>&lt;header&gt;
+  &lt;h1&gt;Paper Plane Shop&lt;/h1&gt;
+  &lt;a href="#"&gt;Home&lt;/a&gt;
+  &lt;a href="#"&gt;Terms and conditions&lt;/a&gt;
+&lt;/header&gt;
+&lt;form id="login"&gt;
+  &lt;label&gt;Email &lt;input type="text" name="email" class="field big"&gt;&lt;/label&gt;
+  &lt;label&gt;Password &lt;input type="password" name="pwd" class="field"&gt;&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="remember"&gt; Remember me&lt;/label&gt;
+  &lt;button type="submit" id="btn-8f3a-signin" class="btn primary"&gt;Sign in&lt;/button&gt;
+&lt;/form&gt;
+&lt;table id="prices"&gt;
+  &lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Notebook&lt;/td&gt;&lt;td&gt;120&lt;/td&gt;&lt;td&gt;&lt;button class="btn" data-testid="add-notebook"&gt;Add&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Mug&lt;/td&gt;&lt;td&gt;300&lt;/td&gt;&lt;td&gt;&lt;button class="btn" data-testid="add-mug"&gt;Add&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Backpack&lt;/td&gt;&lt;td&gt;1500&lt;/td&gt;&lt;td&gt;&lt;button class="btn" disabled&gt;Add&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p class="note"&gt;
+  Free delivery today
+&lt;/p&gt;</pre></div></div>
+            </div>
+        </div>
+
+        <div id="cheat" class="view">
+            <p class="intro">Your last look before the call. Click a line to copy it. <button class="link" id="testme" aria-pressed="false">Test me: hide the code</button></p>
+            <div class="grid">
+<div class="card cheat"><h3>CSS</h3><div><button>#email</button><span>id</span></div>
+<div><button>.btn</button><span>class</span></div>
+<div><button>input[name='email']</button><span>attribute</span></div>
+<div><button>form &gt; button</button><span>direct child</span></div>
+<div><button>form button</button><span>any level below</span></div>
+<div><button>h2 + p</button><span>the next brother</span></div>
+<div><button>button[id^='pay-']</button><span>starts with</span></div>
+<div><button>li:nth-child(2)</button><span>second child</span></div>
+</div><div class="card cheat"><h3>XPath</h3><div><button>//*[@id='email']</button><span>id</span></div>
+<div><button>//button[text()='Pay']</button><span>exact text</span></div>
+<div><button>//button[normalize-space()='Pay']</button><span>text without extra spaces</span></div>
+<div><button>//a[contains(text(),'Terms')]</button><span>part of the text</span></div>
+<div><button>//input[@type='text' and @name='q']</button><span>two rules</span></div>
+<div><button>//td[text()='Mug']/following-sibling::td[1]</button><span>cell to the right</span></div>
+<div><button>//input[@id='email']/ancestor::form</button><span>go up</span></div>
+<div><button>(//button)[last()]</button><span>the last one</span></div>
+</div><div class="card cheat"><h3>Browser</h3><div><button>driver.get(url);</button><span>open</span></div>
+<div><button>driver.getTitle();</button><span>title</span></div>
+<div><button>driver.getCurrentUrl();</button><span>address</span></div>
+<div><button>driver.navigate().refresh();</button><span>reload</span></div>
+<div><button>driver.manage().window().maximize();</button><span>big window</span></div>
+<div><button>driver.manage().deleteAllCookies();</button><span>clean start</span></div>
+<div><button>driver.quit();</button><span>the end</span></div>
+</div><div class="card cheat"><h3>Switch</h3><div><button>driver.switchTo().alert().accept();</button><span>alert</span></div>
+<div><button>driver.switchTo().frame("payment");</button><span>into a frame</span></div>
+<div><button>driver.switchTo().defaultContent();</button><span>out of all frames</span></div>
+<div><button>driver.switchTo().window(handle);</button><span>another window</span></div>
+</div><div class="card cheat"><h3>Wait for</h3><div><button>ExpectedConditions.visibilityOfElementLocated(by)</button><span>you can see it</span></div>
+<div><button>ExpectedConditions.elementToBeClickable(by)</button><span>visible and enabled</span></div>
+<div><button>ExpectedConditions.invisibilityOfElementLocated(by)</button><span>it's gone</span></div>
+<div><button>ExpectedConditions.textToBePresentInElementLocated(by, "Paid")</button><span>the text is there</span></div>
+<div><button>ExpectedConditions.urlContains("/thanks")</button><span>the page changed</span></div>
+<div><button>ExpectedConditions.numberOfWindowsToBe(2)</button><span>new window</span></div>
+</div><div class="card cheat"><h3>TestNG</h3><div><button>@Test(priority = 1)</button><span>order</span></div>
+<div><button>@Test(groups = "smoke")</button><span>group</span></div>
+<div><button>@Test(enabled = false)</button><span>switched off</span></div>
+<div><button>@Test(dependsOnMethods = "login")</button><span>needs another test</span></div>
+<div><button>@Test(invocationCount = 5)</button><span>run 5 times</span></div>
+<div><button>mvn test -Dtest=LoginTest</button><span>run one class</span></div>
+</div>            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        const SHOP = "<header>\n  <h1>Paper Plane Shop<\/h1>\n  <a href=\"#\">Home<\/a>\n  <a href=\"#\">Terms and conditions<\/a>\n<\/header>\n<form id=\"login\">\n  <label>Email <input type=\"text\" name=\"email\" class=\"field big\"><\/label>\n  <label>Password <input type=\"password\" name=\"pwd\" class=\"field\"><\/label>\n  <label><input type=\"checkbox\" name=\"remember\"> Remember me<\/label>\n  <button type=\"submit\" id=\"btn-8f3a-signin\" class=\"btn primary\">Sign in<\/button>\n<\/form>\n<table id=\"prices\">\n  <tr><th>Product<\/th><th>Price<\/th><th><\/th><\/tr>\n  <tr><td>Notebook<\/td><td>120<\/td><td><button class=\"btn\" data-testid=\"add-notebook\">Add<\/button><\/td><\/tr>\n  <tr><td>Mug<\/td><td>300<\/td><td><button class=\"btn\" data-testid=\"add-mug\">Add<\/button><\/td><\/tr>\n  <tr><td>Backpack<\/td><td>1500<\/td><td><button class=\"btn\" disabled>Add<\/button><\/td><\/tr>\n<\/table>\n<p class=\"note\">\n  Free delivery today\n<\/p>";
+        const TASKS = [{"ask": "Find the <strong>email<\/strong> field.", "kind": "", "answer": "input[name='email']", "ban": null}, {"ask": "Find the <strong>password<\/strong> field, by its type.", "kind": "", "answer": "input[type='password']", "ban": null}, {"ask": "Find <strong>both<\/strong> fields with the class <code>field<\/code>.", "kind": "", "answer": ".field", "ban": null}, {"ask": "Find the <strong>Sign in<\/strong> button. The middle part of its id changes on every visit.", "kind": "", "answer": "button[id$='-signin']", "ban": ["8f3a", "8f3a will be different tomorrow. Use the part that stays."]}, {"ask": "Find the link that <strong>contains<\/strong> the word Terms.", "kind": "xpath", "answer": "//a[contains(text(),'Terms')]", "ban": null}, {"ask": "Find the <strong>Add button of the Mug<\/strong>, with its test id.", "kind": "", "answer": "[data-testid='add-mug']", "ban": null}, {"ask": "Find the <strong>price<\/strong> of the Mug, starting from the word Mug.", "kind": "xpath", "answer": "//td[text()='Mug']/following-sibling::td[1]", "ban": ["300", "Prices change. Start from the word Mug."]}, {"ask": "Find the <strong>Add button<\/strong> in the row of the <strong>Notebook<\/strong>, without its test id.", "kind": "xpath", "answer": "//td[text()='Notebook']/following-sibling::td/button", "ban": ["testid", "Without the test id, please. Start from the word Notebook."]}, {"ask": "Find the <strong>whole row<\/strong> of the Backpack.", "kind": "xpath", "answer": "//td[text()='Backpack']/parent::tr", "ban": null}, {"ask": "Find the button that is <strong>disabled<\/strong>.", "kind": "", "answer": "button:disabled", "ban": null}, {"ask": "Find the <strong>last<\/strong> Add button of the page.", "kind": "xpath", "answer": "(//button)[last()]", "ban": null}, {"ask": "Find the note with <strong>exactly<\/strong> the text \"Free delivery today\". Careful, there are spaces around it.", "kind": "xpath", "answer": "//p[normalize-space()='Free delivery today']", "ban": ["contains", "Use the function that removes extra spaces."]}];
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+        const button = (text, f, cls) => { const b = make('button', cls, text); b.type = 'button'; b.onclick = f; return b; };
+        const pressed = b => b.getAttribute('aria-pressed') === 'true';
+
+        let toastTimer;
+        function toast(text) {
+            const t = $('#toast');
+            t.textContent = text;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+        function copyText(text) {
+            const fallback = () => {
+                const a = make('textarea');
+                a.value = text;
+                document.body.append(a);
+                a.select();
+                const ok = document.execCommand('copy');
+                a.remove();
+                toast(ok ? 'Copied' : 'Could not copy. Select the text instead.');
+            };
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied'), fallback);
+            else fallback();
+        }
+
+        // ---------- Questions: what I know, filters, hidden answers ----------
+        const qs = $$('.q'), parts = $$('.part');
+        let known = [];
+        try { known = JSON.parse(localStorage.getItem('selenium-known')) || []; } catch (e) { /* storage is off */ }
+        function draw() {
+            const n = qs.filter(q => known.includes(q.dataset.q)).length;
+            $('#count').textContent = 'You know ' + n + ' of ' + qs.length;
+            $('#fill').style.width = (100 * n / qs.length) + '%';
+            const words = $('#find').value.toLowerCase().split(/\s+/).filter(Boolean);
+            qs.forEach(q => {
+                const k = known.includes(q.dataset.q), b = $('.know', q), text = q.textContent.toLowerCase();
+                b.setAttribute('aria-pressed', k);
+                b.textContent = k ? 'Know it ✓' : 'I know it';
+                q.hidden = (pressed($('#only')) && !q.classList.contains('must')) || (pressed($('#left')) && k) || !words.every(w => text.includes(w));
+            });
+            parts.forEach(p => {
+                const all = $$('.q', p);
+                p.hidden = all.every(q => q.hidden);
+                $('.side a[href="#' + p.id + '"]').classList.toggle('done', all.every(q => known.includes(q.dataset.q)));
+            });
+            $('#none').hidden = parts.some(p => !p.hidden);
+        }
+        qs.forEach(q => {
+            $('.know', q).onclick = () => {
+                const id = q.dataset.q, on = !known.includes(id);
+                known = known.filter(k => k !== id).concat(on ? id : []);
+                try { localStorage.setItem('selenium-known', JSON.stringify(known)); } catch (e) { /* storage is off */ }
+                draw();
+                if (on && qs.every(x => known.includes(x.dataset.q))) { toast('You know them all. Good luck!'); if (window.paperStars) window.paperStars($('#count')); }
+            };
+            $('.turn', q).onclick = () => q.classList.add('open');
+        });
+        const toggle = (id, f) => { $(id).onclick = e => { const on = !pressed(e.target); e.target.setAttribute('aria-pressed', on); f(on); }; };
+        toggle('#only', draw);
+        toggle('#left', draw);
+        toggle('#quizme', on => { $('#questions').classList.toggle('quizme', on); qs.forEach(q => q.classList.remove('open')); });
+        $('#find').oninput = draw;
+        draw();
+
+        // ---------- Views ----------
+        const views = $$('.view').map(v => v.id);
+        function route() {
+            const id = location.hash.slice(1), part = parts.find(p => p.id === id);
+            const view = part ? 'questions' : views.includes(id) ? id : 'questions';
+            $$('.view').forEach(v => v.classList.toggle('active', v.id === view));
+            $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            $$('.side a').forEach(a => a.classList.toggle('active', !!part && a.hash === '#' + id));
+            if (!part) return false;
+            $('#pick').value = id;
+            if (part.hidden) { ['#only', '#left'].forEach(b => $(b).setAttribute('aria-pressed', false)); $('#find').value = ''; draw(); }
+            part.scrollIntoView();
+            return true;
+        }
+        window.addEventListener('hashchange', () => { if (!route()) window.scrollTo(0, $('.nav-toggle').offsetTop - 15); });
+        $$('.nav-btn').forEach(b => b.onclick = () => { location.hash = b.dataset.view; });
+        $('#pick').onchange = e => { location.hash = e.target.value; };
+        $$('.side a').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) route(); }));
+
+        // ---------- Quick cards ----------
+        (function () {
+            const box = $('#flash');
+            let list;
+            const fill = () => { list = qs.filter(q => !pressed($('#deck')) || q.classList.contains('must')); show(); };
+            const show = turned => {
+                box.replaceChildren();
+                const b = make('div', 'btns');
+                if (!list.length) { b.append(button('Again', fill)); box.append(make('h2', '', 'No cards left. You are ready!'), b); return; }
+                const q = list[0];
+                box.append(make('p', 'left', list.length + (list.length === 1 ? ' card' : ' cards') + ' left'), make('h2', '', $('h3', q).textContent));
+                if (!turned) b.append(button('Turn the card', () => { show(true); $('button', box).focus({ preventScroll: true }); }));
+                else {
+                    const a = $('.ans', q).cloneNode(true);
+                    a.style.textAlign = 'left';
+                    box.append(a);
+                    b.append(button('I knew it', () => { list.shift(); show(); }), button('Ask me again later', () => { list.push(list.shift()); show(); }));
+                }
+                box.append(b);
+            };
+            toggle('#deck', fill);
+            fill();
+        })();
+
+        // ---------- Locator practice ----------
+        (function () {
+            const box = $('#try'), root = $('#shop').attachShadow({ mode: 'open' });
+            root.innerHTML = SHOP;
+            const live = [...root.querySelectorAll('*')];
+            const style = make('style');
+            style.textContent = '*{font-family:inherit}h1{font-size:1.3rem;margin:.6em 0 .3em}a{margin-right:14px;color:#1a5fb4}form{margin:14px 0}label{display:block;margin:8px 0}input:not([type=checkbox]){padding:5px 8px;border:1px solid #777;border-radius:4px;max-width:60%}button{padding:5px 12px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5px 9px;text-align:left}.hit{outline:3px solid #d1341f;outline-offset:2px;background:#ffe45c}';
+            root.append(style);
+            root.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+            root.querySelector('form').onsubmit = e => e.preventDefault();
+            // Search in a separate copy, so a locator can never match the guide itself.
+            const doc = new DOMParser().parseFromString(SHOP, 'text/html'), twins = [...doc.body.querySelectorAll('*')];
+            const find = text => {
+                if (!/^[(/.]*\//.test(text)) return [...doc.querySelectorAll(text)];
+                const r = doc.evaluate(text, doc, null, 7, null);
+                return Array.from({ length: r.snapshotLength }, (_, i) => r.snapshotItem(i)).filter(n => n.nodeType === 1);
+            };
+            const bare = t => { const m = t.trim().match(/^(?:driver\.findElements?\()?By\.(?:xpath|cssSelector)\(\s*"(.*?)"\s*\)+;?$/); return m ? m[1] : t.trim(); };
+            let at = 0;
+            const left = make('p', 'left'), ask = make('p', 'ask'), form = make('form'), input = make('input'), msg = make('p', 'msg'), btns = make('div', 'btns');
+            input.setAttribute('aria-label', 'Your CSS or XPath locator');
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            input.setAttribute('autocapitalize', 'off');
+            msg.setAttribute('aria-live', 'polite');
+            const say = (t, win) => { msg.textContent = t; msg.classList.toggle('win', !!win); };
+            const light = found => live.forEach((e, i) => e.classList.toggle('hit', found.includes(twins[i])));
+            const load = () => {
+                const t = TASKS[at];
+                left.textContent = 'Task ' + (at + 1) + ' of ' + TASKS.length + (t.kind ? ' · XPath, please' : ' · CSS or XPath');
+                ask.innerHTML = t.ask;
+                input.value = '';
+                input.placeholder = t.kind ? '//tag[...]' : 'CSS or XPath';
+                light([]);
+                say('');
+            };
+            const check = e => {
+                e.preventDefault();
+                const t = TASKS[at], text = bare(input.value);
+                if (!text) { say('Type a locator first.'); return; }
+                let found;
+                try { found = find(text); } catch (x) { light([]); say('The browser can\'t read this. Check the brackets and quotes. Selenium would throw InvalidSelectorException.'); return; }
+                light(found);
+                const right = find(t.answer), ok = found.length === right.length && right.every(x => found.includes(x));
+                if (!found.length) { say('No match. In Selenium: NoSuchElementException.'); return; }
+                if (!ok) { say('You match ' + found.length + '. ' + (found.length > right.length ? 'That\'s too many. Be more exact.' : 'Not the right one yet.')); return; }
+                if (t.kind && !/\//.test(text)) { say('Right element! Now do it with XPath.'); return; }
+                if (t.ban && new RegExp(t.ban[0]).test(text)) { say(t.ban[1]); return; }
+                if (/^\/html/.test(text)) { say('It works today, but an absolute path breaks with every change. Start with //.'); return; }
+                say('Yes! ' + (at < TASKS.length - 1 ? 'Go to the next one.' : 'That was the last one. The whiteboard is yours.'), true);
+                if (window.paperStars) window.paperStars(msg);
+            };
+            const go = make('button', 'btn', 'Find');
+            form.append(input, go);
+            form.onsubmit = check;
+            btns.append(button('Show an answer', () => { input.value = TASKS[at].answer; light(find(input.value)); say('One way to do it. Others work too.'); }),
+                button('← Back', () => { at = (at + TASKS.length - 1) % TASKS.length; load(); }), button('Next →', () => { at = (at + 1) % TASKS.length; load(); }));
+            box.append(left, ask, form, msg, btns);
+            load();
+        })();
+
+        // ---------- Cheat sheet ----------
+        $$('.cheat button').forEach(b => b.onclick = () => {
+            if (b.closest('.hide') && !b.classList.contains('seen')) { b.classList.add('seen'); b.removeAttribute('aria-label'); } else copyText(b.textContent);
+        });
+        $('#testme').onclick = e => {
+            const on = !pressed(e.target);
+            e.target.setAttribute('aria-pressed', on);
+            e.target.textContent = on ? 'Show the code' : 'Test me: hide the code';
+            $$('.cheat').forEach(c => c.classList.toggle('hide', on));
+            $$('.cheat button').forEach(b => { b.classList.remove('seen'); if (on) b.setAttribute('aria-label', 'Hidden code. Click to show it.'); else b.removeAttribute('aria-label'); });
+        };
+    </script>
+    <script src="theme.js"></script>
+    <script>route();</script>
+</body>
+</html>

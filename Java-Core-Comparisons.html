@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sk t-cmp">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📖 Java Core Concepts - Complete Comparisons</title>
+    <title>Java Core Concepts - Complete Comparisons</title>
     <style>
         :root {
             --primary-color: #2980b9;
@@ -386,35 +386,43 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header" id="top">
-            <h1>📖 Java Core Concepts - Complete Comparisons</h1>
-            <p>Complete reference guide with side-by-side comparisons of core Java concepts.</p>
-            
-            <!-- Quick Navigation -->
-            <div class="quick-nav">
-                <h3>🚀 Quick Navigation</h3>
-                <div class="nav-grid">
-                    <a href="#oops-concepts" class="nav-item">🔹 OOPs Concepts</a>
-                    <a href="#classes-interfaces" class="nav-item">🔹 Classes & Interfaces</a>
-                    <a href="#keywords-modifiers" class="nav-item">🔹 Keywords & Modifiers</a>
-                    <a href="#memory-management" class="nav-item">🔹 Memory Management</a>
-                    <a href="#string-operations" class="nav-item">🔹 String Operations</a>
-                    <a href="#exception-handling" class="nav-item">🔹 Exception Handling</a>
-                    <a href="#concurrency" class="nav-item">🔹 Concurrency</a>
-                    <a href="#collections-comparison" class="nav-item">🔹 Collections</a>
-                </div>
+    <div class="header" id="top">
+        <div class="hero-in">
+            <div class="hero-text">
+                <a class="home" href="index.html">← All topics</a>
+                <h1>This or that?</h1>
+                <p>Java words that people mix up, sitting at one table and arguing about it.</p>
             </div>
+            <div class="hero-art" data-hero="cmp" aria-hidden="true"></div>
         </div>
+    </div>
+    <div class="container">
+
 
         <div class="content">
+<div class="quick-nav">
+                <h3>Quick Navigation</h3>
+                <div class="nav-grid">
+                    <a href="#oops-concepts" class="nav-item">OOPs Concepts</a>
+                    <a href="#classes-interfaces" class="nav-item">Classes & Interfaces</a>
+                    <a href="#keywords-modifiers" class="nav-item">Keywords & Modifiers</a>
+                    <a href="#memory-management" class="nav-item">Memory Management</a>
+                    <a href="#string-operations" class="nav-item">String Operations</a>
+                    <a href="#exception-handling" class="nav-item">Exception Handling</a>
+                    <a href="#concurrency" class="nav-item">Concurrency</a>
+                    <a href="#collections-comparison" class="nav-item">Collections</a>
+                </div>
+            </div>
+<div class="scene pencil guest"><h4>Mystery guest <small>Who is talking?</small></h4><script type="application/json">[["I run after try, even if there was an exception.", "finally"], ["I ask: is it the very same object?", "=="], ["I'm a sign on the method: something may fly out.", "throws"], ["I'm the warehouse where objects live.", "Heap"], ["I can sort your class without changing it.", "Comparator"], ["I'm the version of a method that a child class rewrote.", "Overriding"], ["Add one letter to me and you get a new object.", "String"], ["We share memory, and sometimes we fight over it.", "Thread"]]</script></div>
+
             
             <!-- OOPs Concepts Section -->
             <div class="category-section" id="oops-concepts">
                 <div class="category-header">
-                    <h2>🔹 Object-Oriented Programming Concepts</h2>
+                    <h2>Object-Oriented Programming Concepts</h2>
                     <p>Core OOPs principles and their relationships</p>
                 </div>
 
@@ -425,6 +433,16 @@
                 <h3>Encapsulation vs Abstraction</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Encapsulation" data-n="0">Encapsulation</div><p>I lock the data in a drawer. Nobody touches <code>balance</code> without asking <code>deposit()</code>.</p></div>
+<div class="say r"><div class="face" data-who="Abstraction" data-n="1">Abstraction</div><p>Nice drawer. I don't show people there is a drawer. They press "Pay" and it works.</p></div>
+<div class="say"><div class="face" data-who="Encapsulation" data-n="0">Encapsulation</div><p>So we both hide things.</p></div>
+<div class="say r"><div class="face" data-who="Abstraction" data-n="1">Abstraction</div><p>You hide data to protect it. I hide details to keep life simple.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Encapsulation = protect the data. Abstraction = show only what matters.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Encapsulation</th><th>Abstraction</th></tr></thead><tbody>
@@ -440,7 +458,8 @@
 <tr><td><strong>Code example</strong></td><td><code class="inline-code">private String name; public getName()</code></td><td><code class="inline-code">abstract void draw(); interface Shape{}</code></td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
         <div class="content-section">
@@ -448,6 +467,16 @@
                 <h3>Inheritance vs Polymorphism</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Inheritance" data-n="0">Inheritance</div><p>A <code>Dog</code> is an <code>Animal</code>, so it gets <code>eat()</code> for free. You're welcome.</p></div>
+<div class="say r"><div class="face" data-who="Polymorphism" data-n="1">Polymorphism</div><p>And when I call <code>sound()</code> on an <code>Animal</code>, the dog barks and the cat meows. Same call, different result.</p></div>
+<div class="say"><div class="face" data-who="Inheritance" data-n="0">Inheritance</div><p>You couldn't do that trick without me.</p></div>
+<div class="say r"><div class="face" data-who="Polymorphism" data-n="1">Polymorphism</div><p>Or without interfaces. I'm flexible.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Inheritance = share code. Polymorphism = one call, many behaviours.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Inheritance</th><th>Polymorphism</th></tr></thead><tbody>
@@ -463,14 +492,15 @@
 <tr><td><strong>Code example</strong></td><td><code class="inline-code">class Dog extends Animal</code></td><td><code class="inline-code">Animal a = new Dog(); a.sound();</code></td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- Classes & Interfaces Section -->
             <div class="category-section" id="classes-interfaces">
                 <div class="category-header">
-                    <h2>🔹 Classes & Interfaces</h2>
+                    <h2>Classes & Interfaces</h2>
                     <p>Understanding different class types and interface concepts</p>
                 </div>
             </div>
@@ -480,6 +510,16 @@
                 <h3>Abstract Class vs Interface</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Abstract Class" data-n="0">Abstract Class</div><p>I'm a half-built house. Walls are up, and you finish the kitchen.</p></div>
+<div class="say r"><div class="face" data-who="Interface" data-n="1">Interface</div><p>I'm a contract. I don't care how you build it, as long as there is a door.</p></div>
+<div class="say"><div class="face" data-who="Abstract Class" data-n="0">Abstract Class</div><p>I can keep state in normal fields. Can you?</p></div>
+<div class="say r"><div class="face" data-who="Interface" data-n="1">Interface</div><p>No. But a class can sign many contracts, and it can have only one parent.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Shared code and state: abstract class. A promise that many classes can keep: interface.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Abstract Class</th><th>Interface</th></tr></thead><tbody>
@@ -502,14 +542,15 @@
 <tr><td><strong>Example</strong></td><td><code class="inline-code">abstract class Animal { abstract void sound(); void sleep() {...} }</code></td><td><code class="inline-code">interface Drawable { void draw(); default void resize() {...} }</code></td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- Keywords & Modifiers Section -->
             <div class="category-section" id="keywords-modifiers">
                 <div class="category-header">
-                    <h2>🔹 Keywords & Modifiers</h2>
+                    <h2>Keywords & Modifiers</h2>
                     <p>Access control and special keywords in Java</p>
                 </div>
             </div>
@@ -519,6 +560,16 @@
                 <h3>public vs protected vs default vs private</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="private" data-n="0">private</div><p>My room. Only I go in.</p></div>
+<div class="say r"><div class="face" data-who="default" data-n="1">default</div><p>My house. Everyone in the package lives here.</p></div>
+<div class="say"><div class="face" data-who="protected" data-n="2">protected</div><p>The house, plus my children who moved to another city.</p></div>
+<div class="say r"><div class="face" data-who="public" data-n="3">public</div><p>The park. Come in, everybody!</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Start with <code>private</code>. Open the door only when someone really needs to come in.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th><code class="inline-code">public</code></th><th><code class="inline-code">protected</code></th><th><code class="inline-code">default</code></th><th><code class="inline-code">private</code></th></tr></thead><tbody>
@@ -534,14 +585,15 @@
 <tr><td><strong>Real-life Analogy</strong></td><td>Public park - anyone can enter</td><td>Family house - family + invited guests</td><td>Office building - employees only</td><td>Personal diary - owner only</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- Exception Handling Section -->
             <div class="category-section" id="exception-handling">
                 <div class="category-header">
-                    <h2>🔹 Exception Handling</h2>
+                    <h2>Exception Handling</h2>
                     <p>Exception management and error handling mechanisms</p>
                 </div>
             </div>
@@ -551,6 +603,16 @@
                 <h3>throw vs throws</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="throw" data-n="0">throw</div><p>Catch! Here is a real exception object, right now.</p></div>
+<div class="say r"><div class="face" data-who="throws" data-n="1">throws</div><p>I only put a sign on the door: "This method may throw things."</p></div>
+<div class="say"><div class="face" data-who="throw" data-n="0">throw</div><p>I live inside the method.</p></div>
+<div class="say r"><div class="face" data-who="throws" data-n="1">throws</div><p>I live in the signature. And the caller must read my sign if the exception is checked.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> <code>throw</code> does it. <code>throws</code> warns about it.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th><code class="inline-code">throw</code> keyword</th><th><code class="inline-code">throws</code> keyword</th></tr></thead><tbody>
@@ -569,7 +631,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Actually throwing a ball</td><td>Warning sign: "This area may have falling rocks"</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
         <div class="content-section">
@@ -577,6 +640,16 @@
                 <h3>Exception vs Error</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Exception" data-n="0">Exception</div><p>File not found? Fine. Ask the user for another one and carry on.</p></div>
+<div class="say r"><div class="face" data-who="Error" data-n="1">Error</div><p>The memory is full. There is no "carry on".</p></div>
+<div class="say"><div class="face" data-who="Exception" data-n="0">Exception</div><p>So nobody should catch you?</p></div>
+<div class="say r"><div class="face" data-who="Error" data-n="1">Error</div><p>Almost never. What would you do with me? Fix the cause instead.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Exception = your program can deal with it. Error = the JVM is in trouble.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Exception</th><th>Error</th></tr></thead><tbody>
@@ -595,7 +668,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Traffic jam - inconvenient but manageable</td><td>Bridge collapse - serious infrastructure failure</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -604,6 +678,16 @@
                 <h3>final vs finally vs finalize</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="final" data-n="0">final</div><p>I mean no: no new value, no override, no subclass.</p></div>
+<div class="say r"><div class="face" data-who="finally" data-n="1">finally</div><p>I mean always: I run after <code>try</code>, whatever happens. Well, unless someone calls <code>System.exit()</code>.</p></div>
+<div class="say"><div class="face" data-who="finalize" data-n="2">finalize</div><p>I mean... maybe. The garbage collector may call me. Or not.</p></div>
+<div class="say r"><div class="face" data-who="finally" data-n="1">finally</div><p>That is why you are deprecated, friend. Use try-with-resources.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> <code>final</code> = can't change. <code>finally</code> = always runs. <code>finalize</code> = don't use.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th><code class="inline-code">final</code></th><th><code class="inline-code">finally</code></th><th><code class="inline-code">finalize</code></th></tr></thead><tbody>
@@ -622,14 +706,15 @@
 <tr><td><strong>Real-life Analogy</strong></td><td>Permanent ink - cannot be changed</td><td>Always washing hands after eating</td><td>Unreliable janitor - may or may not show up</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- String Operations Section -->
             <div class="category-section" id="string-operations">
                 <div class="category-header">
-                    <h2>🔹 String Operations</h2>
+                    <h2>String Operations</h2>
                     <p>String handling, comparison, and manipulation</p>
                 </div>
             </div>
@@ -639,6 +724,16 @@
                 <h3>== vs equals()</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="==" data-n="0">==</div><p>Are these two the very same object? Same address?</p></div>
+<div class="say r"><div class="face" data-who="equals()" data-n="1">equals()</div><p>I don't care about addresses. Do they mean the same thing?</p></div>
+<div class="say"><div class="face" data-who="==" data-n="0">==</div><p>For <code>int</code>, I compare the values, and I'm perfect.</p></div>
+<div class="say r"><div class="face" data-who="equals()" data-n="1">equals()</div><p>For a <code>String</code>, please leave it to me. You have caused enough bugs.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Objects: use <code>equals()</code>. Primitives: use <code>==</code>.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th><code class="inline-code">==</code> (operator)</th><th><code class="inline-code">.equals()</code> (method)</th></tr></thead><tbody>
@@ -655,7 +750,8 @@
 <tr><td><strong>Example</strong></td><td><code class="inline-code">s1 == s2</code> → false (different objects)</td><td><code class="inline-code">s1.equals(s2)</code> → true (same content)</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -664,6 +760,16 @@
                 <h3>String vs StringBuilder vs StringBuffer</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="String" data-n="0">String</div><p>I never change. Add a letter, and you get a brand new me.</p></div>
+<div class="say r"><div class="face" data-who="StringBuilder" data-n="1">StringBuilder</div><p>I'm a whiteboard. Write, erase, write. Fast!</p></div>
+<div class="say"><div class="face" data-who="StringBuffer" data-n="2">StringBuffer</div><p>I'm a whiteboard with a lock. One person at a time, please.</p></div>
+<div class="say r"><div class="face" data-who="StringBuilder" data-n="1">StringBuilder</div><p>Very safe. Very slow. Most code has one writer, so it picks me.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Text that stays: String. Building text in a loop: StringBuilder.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th><code class="inline-code">String</code></th><th><code class="inline-code">StringBuilder</code></th><th><code class="inline-code">StringBuffer</code></th></tr></thead><tbody>
@@ -680,7 +786,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Stone tablet - permanent, create new for changes</td><td>Whiteboard - easy to modify, single user</td><td>Shared whiteboard with lock - safe for multiple users</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -689,6 +796,16 @@
                 <h3>Checked vs Unchecked Exception</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Checked" data-n="0">Checked</div><p>The compiler won't let you ignore me. Handle me, or declare me.</p></div>
+<div class="say r"><div class="face" data-who="Unchecked" data-n="1">Unchecked</div><p>I say nothing until the program runs. Then: <code>NullPointerException</code>!</p></div>
+<div class="say"><div class="face" data-who="Checked" data-n="0">Checked</div><p>I am about bad luck, like a missing file.</p></div>
+<div class="say r"><div class="face" data-who="Unchecked" data-n="1">Unchecked</div><p>I am about bad code. Don't catch me. Fix the bug.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Checked = plan for it. Unchecked = usually a bug to fix.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Checked Exception</th><th>Unchecked Exception</th></tr></thead><tbody>
@@ -705,7 +822,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Weather forecast - plan for expected rain</td><td>Forgetting keys - programming mistake</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -714,6 +832,16 @@
                 <h3>Overloading vs Overriding</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Overloading" data-n="0">Overloading</div><p>Same name, different parameters: <code>print(int)</code>, <code>print(String)</code>. The compiler picks.</p></div>
+<div class="say r"><div class="face" data-who="Overriding" data-n="1">Overriding</div><p>Same name, same parameters, new body in the child class. The JVM picks while running.</p></div>
+<div class="say"><div class="face" data-who="Overloading" data-n="0">Overloading</div><p>So I'm decided early.</p></div>
+<div class="say r"><div class="face" data-who="Overriding" data-n="1">Overriding</div><p>And I'm decided late, by the real object.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> OverLOADing = more versions. OverRIDing = replace the parent's version.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Method Overloading</th><th>Method Overriding</th></tr></thead><tbody>
@@ -730,14 +858,15 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Swiss Army knife - same tool, different functions</td><td>Child improving parent's recipe with own style</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- Collections Comparison Section -->
             <div class="category-section" id="collections-comparison">
                 <div class="category-header">
-                    <h2>🔹 Collections Framework</h2>
+                    <h2>Collections Framework</h2>
                     <p>Collection interfaces and utility comparisons</p>
                 </div>
             </div>
@@ -747,6 +876,16 @@
                 <h3>Comparable vs Comparator</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Comparable" data-n="0">Comparable</div><p>I live inside the class. I give it one natural order: <code>compareTo(other)</code>.</p></div>
+<div class="say r"><div class="face" data-who="Comparator" data-n="1">Comparator</div><p>I stand outside and judge: by name today, by salary tomorrow.</p></div>
+<div class="say"><div class="face" data-who="Comparable" data-n="0">Comparable</div><p>But I can't be changed without editing the class.</p></div>
+<div class="say r"><div class="face" data-who="Comparator" data-n="1">Comparator</div><p>That's why people call me for classes they don't own.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> One natural order: Comparable. Many orders: Comparator.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Comparable Interface</th><th>Comparator Interface</th></tr></thead><tbody>
@@ -764,7 +903,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>People naturally sorted by age</td><td>Sort people by name, salary, height as needed</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -773,6 +913,16 @@
                 <h3>this vs super</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="this" data-n="0">this</div><p>Me. The object we are standing in.</p></div>
+<div class="say r"><div class="face" data-who="super" data-n="1">super</div><p>My parent's version of things.</p></div>
+<div class="say"><div class="face" data-who="this" data-n="0">this</div><p><code>this()</code> calls another constructor of mine.</p></div>
+<div class="say r"><div class="face" data-who="super" data-n="1">super</div><p><code>super()</code> calls the parent's. The parent must be built first.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> <code>this</code> = my own. <code>super</code> = my parent's.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th><code class="inline-code">this</code> keyword</th><th><code class="inline-code">super</code> keyword</th></tr></thead><tbody>
@@ -790,14 +940,15 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Pointing to yourself ("I will do this")</td><td>Referring to your parent ("My parent taught me this")</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- Memory Management Section -->
             <div class="category-section" id="memory-management">
                 <div class="category-header">
-                    <h2>🔹 Memory Management</h2>
+                    <h2>Memory Management</h2>
                     <p>Memory allocation, garbage collection, and references</p>
                 </div>
             </div>
@@ -807,6 +958,16 @@
                 <h3>Heap vs Stack Memory</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Stack" data-n="0">Stack</div><p>I'm quick and tidy. A method starts, I add a plate. It ends, I remove the plate.</p></div>
+<div class="say r"><div class="face" data-who="Heap" data-n="1">Heap</div><p>I'm the big warehouse. All the objects live here.</p></div>
+<div class="say"><div class="face" data-who="Stack" data-n="0">Stack</div><p>I only hold the ticket that says where the object is.</p></div>
+<div class="say r"><div class="face" data-who="Heap" data-n="1">Heap</div><p>And when nobody has a ticket any more, the garbage collector takes it away.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Stack = method calls and references. Heap = the objects.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Stack Memory</th><th>Heap Memory</th></tr></thead><tbody>
@@ -822,7 +983,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Stack of plates - add/remove from top only</td><td>Warehouse storage - items placed anywhere, cleaned periodically</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -831,6 +993,16 @@
                 <h3>String Pool vs Heap String</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Pool" data-n="0">Pool</div><p>Someone wrote "java" before? Here, share the same one.</p></div>
+<div class="say r"><div class="face" data-who="new String()" data-n="1">new String()</div><p>No sharing! I always want my own copy.</p></div>
+<div class="say"><div class="face" data-who="Pool" data-n="0">Pool</div><p>Then <code>==</code> between us says false, even with the same letters.</p></div>
+<div class="say r"><div class="face" data-who="new String()" data-n="1">new String()</div><p>So what? <code>equals()</code> says true.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Literals share. <code>new</code> never shares. Compare with <code>equals()</code>.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>String Pool (String Literal)</th><th>Heap String (new String())</th></tr></thead><tbody>
@@ -848,14 +1020,15 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Library book - shared, multiple readers</td><td>Personal copy - owned individually</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
             <!-- Concurrency Section -->
             <div class="category-section" id="concurrency">
                 <div class="category-header">
-                    <h2>🔹 Concurrency & Threading</h2>
+                    <h2>Concurrency & Threading</h2>
                     <p>Multi-threading, synchronization, and concurrent programming</p>
                 </div>
             </div>
@@ -865,6 +1038,16 @@
                 <h3>Process vs Thread</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Process" data-n="0">Process</div><p>I have my own house, my own kitchen, my own memory.</p></div>
+<div class="say r"><div class="face" data-who="Thread" data-n="1">Thread</div><p>We are flatmates. We share one kitchen.</p></div>
+<div class="say"><div class="face" data-who="Process" data-n="0">Process</div><p>If I burn my kitchen, the neighbours are fine.</p></div>
+<div class="say r"><div class="face" data-who="Thread" data-n="1">Thread</div><p>If one of us breaks the kitchen, we all go hungry. But talking is easy here!</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Process = own memory. Threads = shared memory, so be careful.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Process</th><th>Thread</th></tr></thead><tbody>
@@ -882,7 +1065,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Separate houses - completely independent</td><td>Rooms in same house - shared utilities</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -891,6 +1075,16 @@
                 <h3>Synchronized Method vs Synchronized Block</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Method" data-n="0">Method</div><p>I lock the whole flat while one person washes a cup.</p></div>
+<div class="say r"><div class="face" data-who="Block" data-n="1">Block</div><p>I lock only the sink.</p></div>
+<div class="say"><div class="face" data-who="Method" data-n="0">Method</div><p>I'm simple. One word and you're done.</p></div>
+<div class="say r"><div class="face" data-who="Block" data-n="1">Block</div><p>I'm faster for everyone else, and you choose the lock.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Lock as little as you can, for as short as you can.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Synchronized Method</th><th>Synchronized Block</th></tr></thead><tbody>
@@ -908,7 +1102,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Locking entire room for one activity</td><td>Locking only the safe while room remains accessible</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -917,6 +1112,16 @@
                 <h3>Enumeration vs Iterator vs ListIterator</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Enumeration" data-n="0">Enumeration</div><p>In my day, we only looked. Forward. No touching.</p></div>
+<div class="say r"><div class="face" data-who="Iterator" data-n="1">Iterator</div><p>I go forward too, but I can <code>remove()</code> safely as I walk.</p></div>
+<div class="say"><div class="face" data-who="ListIterator" data-n="2">ListIterator</div><p>Forward, backward, add, change, remove. Lists only, though.</p></div>
+<div class="say"><div class="face" data-who="Enumeration" data-n="0">Enumeration</div><p>Show-off.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Removing while you loop? Use the Iterator's own <code>remove()</code>.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Enumeration (Legacy)</th><th>Iterator</th><th>ListIterator</th></tr></thead><tbody>
@@ -934,7 +1139,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Old-style book reading - page by page forward</td><td>Modern e-reader - forward with bookmark removal</td><td>Advanced editor - navigate both ways, edit content</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
 
@@ -943,6 +1149,16 @@
                 <h3>WeakReference vs SoftReference vs StrongReference</h3>
             </div>
             <div class="section-body">
+<div class="scene"><h4>Tonight's argument <small></small></h4>
+<div class="say"><div class="face" data-who="Strong" data-n="0">Strong</div><p>I'm holding on. The garbage collector can't have it.</p></div>
+<div class="say r"><div class="face" data-who="Soft" data-n="1">Soft</div><p>I hold on until memory is nearly full. Good for caches.</p></div>
+<div class="say"><div class="face" data-who="Weak" data-n="2">Weak</div><p>I don't hold on at all. Next clean-up, it may go.</p></div>
+<div class="say"><div class="face" data-who="Strong" data-n="0">Strong</div><p>And that is how I cause memory leaks. Sorry.</p></div>
+</div>
+
+<div class="sticky"><b>Stick this on your monitor:</b> Strong = keep. Soft = keep if there's room. Weak = let it go.</div>
+<details class="serious"><summary>Show the full table</summary>
+
                 <div class="content-table-wrapper">
                     <table class="content-table">
 <thead><tr><th>Feature</th><th>Strong Reference</th><th>Soft Reference</th><th>Weak Reference</th></tr></thead><tbody>
@@ -960,7 +1176,8 @@
 <tr><td><strong>Real-life analogy</strong></td><td>Important documents in safe - never discarded</td><td>Magazines - kept until space needed</td><td>Sticky notes - removed at next cleanup</td></tr>
 </tbody></table>
                 </div>
-            </div>
+            </details>
+</div>
         </div>
         
         </div>
@@ -985,5 +1202,6 @@
             }
         });
     </script>
+    <script src="theme.js"></script>
 </body>
 </html>
