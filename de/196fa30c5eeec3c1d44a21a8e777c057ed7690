@@ -1,0 +1,23 @@
+Git-Practical-Guide.html
+  s_dd0b5ae6e65f6c::t_c03216676b5f2c 1-1118
+README.md
+  s_dd0b5ae6e65f6c::t_5df4dcc33777dc 91-101,125,225,228
+index.html
+  s_dd0b5ae6e65f6c::t_935a72d10d72b3 328,508-527
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de196fa30c5eeec3c1d44a21a8e777c057ed7690",
+  "prompts": {},
+  "sessions": {
+    "s_dd0b5ae6e65f6c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03f7664c-2d9e-4891-bb1f-793ca7e0ee34",
+        "model": "unknown"
+      },
+      "human_author": "bhanu <bhanupratap.singh@1mg.com>"
+    }
+  }
+}
